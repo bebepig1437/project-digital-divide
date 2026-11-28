@@ -28,7 +28,7 @@ export default function About() {
       <section className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-20">
         <div className="absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-brand-pale/8" aria-hidden="true" />
       <div className="container-content relative">
-        <div className="mx-auto mb-6 max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <span className="eyebrow">The Team</span>
           <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl">
             Who we are
@@ -41,7 +41,7 @@ export default function About() {
     </section>
 
     {/* ---- Team horizon expander ---- */}
-    <div className="container-content relative mt-2 sm:mt-4 mb-8 sm:mb-10">
+    <div className="container-content relative">
       <TeamHorizonExpander />
     </div>
 

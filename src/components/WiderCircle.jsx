@@ -6,24 +6,21 @@ import { contributors, partners, sponsors } from '../data/contributors'
 const SPONSOR_TYPES = ['School', 'Business', 'Partner']
 
 export default function WiderCircle() {
+  // One or two contributors get wide cards on desktop; more than that falls
+  // back to the four-up grid so the section still scales.
+  const wideCards = contributors.length <= 2
+
   return (
-    <section className="py-16 sm:py-20" aria-labelledby="wider-circle-heading">
+    <section className="pt-16 sm:pt-20 pb-10 sm:pb-20" aria-labelledby="wider-circle-heading">
       <div className="container-content">
-        <div>
-          <h2 id="wider-circle-heading" className="text-3xl font-bold leading-tight sm:text-4xl">Outreach &amp; volunteers</h2>
-          <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">
-            We rely on student leads who coordinate outreach at their schools, parents who help
-            with pickups and logistics, and friends who volunteer their time to keep the work
-            going.
-          </p>
-        </div>
+        <h2 id="wider-circle-heading" className="text-3xl font-bold leading-tight sm:text-4xl">Outreach &amp; volunteers</h2>
 
         {contributors.length > 0 && (
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-4 lg:grid-cols-4">
+          <div className={`mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 ${wideCards ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
             {contributors.map((person, i) => (
               <Reveal key={person.name || person.role} delay={i * 40} className="h-full">
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-surface shadow-sm">
-                  <div className="aspect-[9/8] w-full overflow-hidden bg-raised">
+                <article className={`flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-surface shadow-sm ${wideCards ? 'lg:flex-row' : ''}`}>
+                  <div className={`aspect-[9/8] w-full overflow-hidden bg-raised ${wideCards ? 'lg:aspect-auto lg:w-[42%] lg:shrink-0' : ''}`}>
                     {person.photo ? (
                       <img
                         src={person.photo}
@@ -42,10 +39,10 @@ export default function WiderCircle() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-brand-cyan">
                       {person.name ? person.role : 'Contributor'}
                     </p>
-                    <h3 className="mt-1 font-display text-lg font-bold leading-tight tracking-tight text-heading">
+                    <h3 className="mt-1.5 font-display text-lg font-bold leading-tight tracking-tight text-heading">
                       {person.name || person.role}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
                       {person.contribution}
                     </p>
                     {person.link && (
@@ -63,12 +60,12 @@ export default function WiderCircle() {
           </div>
         )}
 
-                  <div className="mt-8 sm:mt-10">
+          <div className="mt-12 sm:mt-14">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-xl font-bold leading-tight sm:text-2xl">Districts &amp; sponsors</h3>
           </div>
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map((partner, i) => (
               <Reveal key={partner.name} delay={i * 40} className="h-full">
                 <div className="flex h-full flex-col rounded-2xl border border-line/10 bg-surface p-4 shadow-sm">
@@ -78,11 +75,11 @@ export default function WiderCircle() {
                   >
                     {partner.short || partner.name.slice(0, 2).toUpperCase()}
                   </span>
-                  <p className="mt-2.5 font-display text-sm font-bold text-heading sm:text-base">
+                  <p className="mt-3 font-display text-sm font-bold text-heading sm:text-base">
                     {partner.name}
                   </p>
                   {partner.note && (
-                    <p className="mt-1 text-sm leading-relaxed text-muted">
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
                       {partner.note}
                     </p>
                   )}
@@ -123,10 +120,10 @@ export default function WiderCircle() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-teal dark:text-brand-cyan">
                   Open
                 </p>
-                <p className="mt-1.5 font-display text-sm font-bold text-heading sm:text-base">
+                <p className="mt-2 font-display text-sm font-bold text-heading sm:text-base">
                   Sponsor types
                 </p>
-                <ul className="mt-2.5 space-y-0.5 text-sm text-muted">
+                <ul className="mt-3 space-y-0.5 text-sm text-muted">
                   {SPONSOR_TYPES.map((type) => (
                     <li key={type}>{type}</li>
                   ))}

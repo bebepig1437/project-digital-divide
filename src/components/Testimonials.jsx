@@ -5,7 +5,7 @@ import Reveal from './Reveal'
 export default function Testimonials({
   items,
   title = 'In their words',
-  className = 'border-t border-line/10 bg-wash py-20',
+  className = 'border-t border-line/10 bg-wash py-16 sm:py-20',
 }) {
   if (!items?.length) return null
 

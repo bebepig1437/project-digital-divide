@@ -60,21 +60,30 @@ export default function WiderCircle() {
           </div>
         )}
 
-          <div className="mt-12 sm:mt-14">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-xl font-bold leading-tight sm:text-2xl">Districts &amp; sponsors</h3>
-          </div>
+        <div className="mt-12 sm:mt-14">
+          <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Districts &amp; sponsors</h2>
 
-          <div className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map((partner, i) => (
               <Reveal key={partner.name} delay={i * 40} className="h-full">
                 <div className="flex h-full flex-col rounded-2xl border border-line/10 bg-surface p-4 shadow-sm">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand-teal/20 bg-brand-pale/40 font-display text-xs font-bold tracking-tight text-heading"
-                  >
-                    {partner.short || partner.name.slice(0, 2).toUpperCase()}
-                  </span>
+                  <div className="flex h-10 items-center">
+                    {partner.logo ? (
+                      <img
+                        src={partner.logo}
+                        alt=""
+                        loading="lazy"
+                        className="h-10 w-auto max-w-[8rem] object-contain object-left"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand-teal/20 bg-brand-pale/40 font-display text-xs font-bold tracking-tight text-heading"
+                      >
+                        {partner.short || partner.name.slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                  </div>
                   <p className="mt-3 font-display text-sm font-bold text-heading sm:text-base">
                     {partner.name}
                   </p>

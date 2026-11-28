@@ -68,7 +68,7 @@ export default function Home() {
       {/* ---- Banner (Hero) ---- */}
       <section ref={heroRef} className="hero-banner-bg relative overflow-hidden text-white">
         <BirdPets containerRef={heroRef} landmarkRef={h1Ref} count={birdCount} seed={birdSeed} />
-        <div className="container-content relative z-10 py-20 text-center sm:py-28">
+        <div className="container-content relative z-10 py-20 text-center">
 
           <img
             src="/PDD2048light.jpg"
@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* ---- Mission & Objectives ---- */}
-      <section id="mission" className="bg-canvas py-20 sm:py-28">
+      <section id="mission" className="bg-canvas py-20">
         <div className="container-content grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
           <Reveal>
             <span className="eyebrow">The problem</span>

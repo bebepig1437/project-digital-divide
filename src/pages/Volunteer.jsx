@@ -58,7 +58,7 @@ export default function Volunteer() {
         <meta name="twitter:title" content="Volunteer | Project Digital Divide" />
         <meta name="twitter:description" content="Join our student-led team bridging the digital divide in Houston. Help test laptops, mentor students at build workshops, connect with local schools, or build tracking software." />
       </Helmet>
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-canvas pt-16 pb-12 sm:pt-20 sm:pb-16">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-canvas pt-16 pb-12 sm:pt-20 sm:pb-20">
         <div className="container-content max-w-3xl text-center">
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl">Join the team</h1>
           <p className="mt-5 text-lg font-medium leading-relaxed text-heading/85 sm:text-xl sm:leading-relaxed">
@@ -67,7 +67,7 @@ export default function Volunteer() {
         </div>
       </section>
 
-      <section className="bg-canvas pb-20 sm:pb-28">
+      <section className="bg-canvas pb-20">
         <div className="container-content max-w-2xl">
           {status === 'success' ? (
             <Reveal>

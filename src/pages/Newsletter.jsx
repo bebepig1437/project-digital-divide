@@ -2,9 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import { posts, formatDate } from '../lib/posts'
-import { testimonials } from '../data/testimonials'
 import Reveal from '../components/Reveal'
-import Testimonials from '../components/Testimonials'
 
 export default function Newsletter() {
   const meta = [
@@ -27,7 +25,7 @@ export default function Newsletter() {
         <meta name="twitter:title" content="News & Updates | Project Digital Divide" />
         <meta name="twitter:description" content="Notes from the three of us on what we're fixing, what broke, and what we learned." />
       </Helmet>
-      <section className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16">
+      <section className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-20">
         <div className="absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-brand-pale/8" aria-hidden="true" />
         <div className="container-content max-w-3xl text-center relative">
           <span className="eyebrow">Field Dispatches</span>
@@ -38,7 +36,7 @@ export default function Newsletter() {
         </div>
       </section>
 
-      <section className="bg-canvas pb-20 sm:pb-28">
+      <section className="bg-canvas pb-20">
         <div className="container-content max-w-3xl">
           {posts.length === 0 ? (
             <div className="rounded-3xl border border-line/15 bg-brand-pale/10 p-12 text-center text-muted">

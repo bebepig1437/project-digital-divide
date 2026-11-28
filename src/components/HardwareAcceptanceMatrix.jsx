@@ -17,7 +17,7 @@ const models = [
 
 export default function HardwareAcceptanceMatrix() {
   return (
-    <section className="border-t border-line/10 bg-brand-pale/10 py-16 sm:py-24">
+    <section className="border-t border-line/10 bg-brand-pale/10 py-16 sm:py-20">
       <div className="container-content">
         <Reveal>
           <span className="eyebrow">Hardware &amp; Distribution</span>

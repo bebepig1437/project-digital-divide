@@ -34,11 +34,13 @@ export const partners = [
   {
     name: 'Alvin ISD',
     short: 'AISD',
+    logo: '/partners/alvin-isd.png',
     note: 'Donated 100 Dell Latitude 3130 laptops in 2026, our first big batch.',
   },
   {
     name: 'Klein ISD',
     short: 'KISD',
+    logo: '/partners/klein-isd.png',
     note: 'Offered up to 100 Lenovo 500e Chromebooks for a future batch. We’re still coordinating the details, so nothing’s confirmed yet.',
   },
 ]

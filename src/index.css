@@ -290,13 +290,13 @@
 
   /* Markdown styling for newsletter posts */
   .prose-pdd {
-    @apply text-[17px] leading-relaxed text-ink;
+    @apply text-base leading-relaxed text-ink;
   }
   .prose-pdd h2 {
-    @apply mt-10 mb-3 text-2xl;
+    @apply mt-10 mb-3 text-3xl font-bold leading-tight;
   }
   .prose-pdd h3 {
-    @apply mt-8 mb-2 text-xl;
+    @apply mt-8 mb-2 text-2xl font-bold leading-tight;
   }
   .prose-pdd p {
     @apply my-4 text-muted;

@@ -27,7 +27,7 @@ export default class ErrorBoundary extends React.Component {
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600">
               <AlertTriangle size={32} />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-heading">
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-heading">
               Something went wrong
             </h1>
             <p className="mt-3 text-sm text-muted leading-relaxed">

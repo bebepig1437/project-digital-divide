@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import TeamHorizonExpander from '../components/TeamHorizonExpander'
+import WiderCircle from '../components/WiderCircle'
 import Testimonials from '../components/Testimonials'
 import { aboutTestimonials } from '../data/testimonials'
 
@@ -28,11 +29,11 @@ export default function About() {
         <div className="absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-brand-pale/8" aria-hidden="true" />
       <div className="container-content relative">
         <div className="mx-auto mb-6 max-w-3xl text-center">
-          <span className="eyebrow eyebrow-small">The Team</span>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+          <span className="eyebrow">The Team</span>
+          <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl">
             Who we are
           </h1>
-          <p className="mt-5 text-lg font-medium leading-relaxed text-heading/85 sm:text-xl">
+          <p className="mt-5 text-lg font-medium leading-relaxed text-heading/85 sm:text-xl sm:leading-relaxed">
             We're three high schoolers in Pearland, Texas. We got tired of seeing good laptops sit in closets, so we clean them up and get them to kids who need one.
           </p>
         </div>
@@ -43,6 +44,8 @@ export default function About() {
     <div className="container-content relative mt-2 sm:mt-4 mb-8 sm:mb-10">
       <TeamHorizonExpander />
     </div>
+
+    <WiderCircle />
 
     <Testimonials items={aboutTestimonials} />
     </>

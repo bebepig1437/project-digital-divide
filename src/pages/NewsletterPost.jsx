@@ -13,7 +13,7 @@ export default function NewsletterPost() {
   if (!post) {
     return (
       <section className="container-content py-28 text-center">
-        <h1 className="text-3xl">Post not found</h1>
+        <h1 className="text-4xl leading-tight sm:text-5xl">Post not found</h1>
         <Link to="/newsletter" className="btn-primary mt-6">Back to newsletter</Link>
       </section>
     )
@@ -57,10 +57,10 @@ export default function NewsletterPost() {
               {formatDate(post.date)}
             </time>
           </div>
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-heading sm:text-4xl md:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-heading sm:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-4 text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
             {post.excerpt}
           </p>
         </header>

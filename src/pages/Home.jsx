@@ -86,7 +86,7 @@ export default function Home() {
           >
             Project Digital Divide
           </h1>
-          <p className="hero-reveal mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/90">
+          <p className="hero-reveal mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl sm:leading-relaxed">
             Three high schoolers in Pearland who fix up old school laptops and get them to kids in Houston who need one.
           </p>
           <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -111,10 +111,10 @@ export default function Home() {
         <div className="container-content grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
           <Reveal>
             <span className="eyebrow">The problem</span>
-            <h2 className="mt-4 text-3xl font-bold text-heading sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-heading sm:text-4xl">
 Laptops sit in closets while students go without. We <span className="text-gradient">connect the two.</span>
             </h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
               <p>
                 Districts replace laptops every few years, and good ones often get sold or recycled. Meanwhile, some kids nearby do their homework on a parent's phone.
               </p>
@@ -129,11 +129,11 @@ Most of them still work. We clean them, set them up, and get them to students th
             <div className="relative overflow-hidden rounded-3xl border border-line/15 bg-brand-pale/15 p-7 shadow-sm transition-all duration-300 hover:shadow-md sm:p-8">
               <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-slate via-brand-teal to-brand-cyan" />
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-heading">What we do</h3>
+                <h3 className="text-xl font-bold leading-tight text-heading">What we do</h3>
               </div>
               <ul className="mt-5 space-y-3.5">
                 {objectives.map((o) => (
-                  <li key={o} className="flex gap-3 text-[15px] text-ink">
+                  <li key={o} className="flex gap-3 text-base text-ink">
                     <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-teal/15 text-brand-teal shadow-xs">
                       <Check size={13} strokeWidth={3} />
                     </span>

@@ -21,7 +21,7 @@ export default function HardwareAcceptanceMatrix() {
       <div className="container-content">
         <Reveal>
           <span className="eyebrow">Hardware &amp; Distribution</span>
-          <h2 className="mt-4 text-3xl font-bold text-heading sm:text-4xl">How laptops reach students</h2>
+          <h2 className="mt-4 text-3xl font-bold leading-tight text-heading sm:text-4xl">How laptops reach students</h2>
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
@@ -29,7 +29,7 @@ export default function HardwareAcceptanceMatrix() {
             <figure>
               <img
                 src="/bench-joshua.jpg"
-                alt="Joshua De Leon testing laptops at the bench"
+                alt="Joshua de Leon testing laptops at the bench"
                 width="1600"
                 height="1066"
                 loading="lazy"
@@ -43,7 +43,7 @@ export default function HardwareAcceptanceMatrix() {
           </Reveal>
 
           <Reveal delay={120}>
-            <h3 className="text-lg font-bold text-heading">Three ways to place a laptop</h3>
+            <h3 className="text-xl font-bold leading-tight text-heading">Three ways to place a laptop</h3>
             <ol className="mt-4 space-y-5">
               {models.map((m, i) => (
                 <li key={m.label} className="flex gap-4">
@@ -52,7 +52,7 @@ export default function HardwareAcceptanceMatrix() {
                   </span>
                   <div>
                     <p className="font-semibold text-heading">{m.label}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted">{m.detail}</p>
+                    <p className="mt-0.5 text-base leading-relaxed text-muted">{m.detail}</p>
                   </div>
                 </li>
               ))}

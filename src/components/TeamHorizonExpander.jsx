@@ -74,11 +74,11 @@ export default function TeamHorizonExpander() {
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-brand-cyan sm:text-sm">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-brand-cyan">
                       {member.role || member.focus}
                     </p>
                   </div>
-                  <h3 className="mt-2 sm:mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                  <h3 className="mt-2 sm:mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
                     {member.name}
                   </h3>
                   <p className="mt-4 sm:mt-5 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base sm:leading-relaxed">

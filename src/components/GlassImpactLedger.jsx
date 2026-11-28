@@ -17,7 +17,7 @@ export default function GlassImpactLedger() {
       <div className="container-content">
         <Reveal>
           <span className="eyebrow">The pilot</span>
-          <h2 className="mt-4 text-3xl font-bold text-heading sm:text-4xl">The pilot in four numbers</h2>
+          <h2 className="mt-4 text-3xl font-bold leading-tight text-heading sm:text-4xl">The pilot in four numbers</h2>
           <p className="mt-2 text-sm text-muted">Last updated {lastUpdated}</p>
         </Reveal>
 

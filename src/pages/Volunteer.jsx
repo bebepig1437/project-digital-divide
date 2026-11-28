@@ -60,8 +60,8 @@ export default function Volunteer() {
       </Helmet>
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-canvas pt-16 pb-12 sm:pt-20 sm:pb-16">
         <div className="container-content max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-heading sm:text-5xl">Join the team</h1>
-          <p className="mt-5 text-lg font-medium text-heading/85 sm:text-xl">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl">Join the team</h1>
+          <p className="mt-5 text-lg font-medium leading-relaxed text-heading/85 sm:text-xl sm:leading-relaxed">
             Tell us what you can do and when you&apos;re free. We&apos;ll reply by email.
           </p>
         </div>
@@ -73,8 +73,8 @@ export default function Volunteer() {
             <Reveal>
               <div className="flex flex-col items-center gap-3 rounded-3xl border border-brand-teal/20 bg-brand-pale/10 p-10 text-center shadow-sm">
                 <CheckCircle2 className="text-brand-teal/70" size={44} />
-                <h2 className="text-2xl font-bold text-heading">Thanks — we got it.</h2>
-                <p className="max-w-sm text-muted">
+                <h2 className="text-2xl font-bold leading-tight text-heading sm:text-3xl">Thanks — we got it.</h2>
+                <p className="max-w-sm text-base leading-relaxed text-muted">
                   Thanks! One of us will email you back soon.
                 </p>
                 <button

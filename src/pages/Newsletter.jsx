@@ -31,8 +31,8 @@ export default function Newsletter() {
         <div className="absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-brand-pale/40 via-brand-pale/20 to-brand-pale/8" aria-hidden="true" />
         <div className="container-content max-w-3xl text-center relative">
           <span className="eyebrow">Field Dispatches</span>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-heading sm:text-5xl">News &amp; updates</h1>
-          <p className="mt-5 text-lg font-medium text-heading/85 sm:text-xl">
+          <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl">News &amp; updates</h1>
+          <p className="mt-5 text-lg font-medium leading-relaxed text-heading/85 sm:text-xl sm:leading-relaxed">
             Notes from the three of us on what we're fixing, what broke, and what we learned.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function Newsletter() {
                         {formatDate(post.date)}
                       </time>
                     </div>
-                    <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-heading transition-colors group-hover:text-brand-teal dark:group-hover:text-brand-pale sm:text-3xl">
+                    <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-teal dark:group-hover:text-brand-pale sm:text-3xl">
                       {post.title}
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-muted">

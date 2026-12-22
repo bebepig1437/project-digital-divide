@@ -1,11 +1,11 @@
 import Reveal from './Reveal'
 
 // Update this date whenever the numbers below change.
-const lastUpdated = 'November 9, 2026'
+const lastUpdated = 'December 22, 2026'
 
 // Only verified figures show a value. Anything not yet counted reads "In progress".
 const numbers = [
-  { value: '100', label: 'Laptops received from Alvin ISD' },
+  { value: '200', label: 'Laptops sourced from Alvin and Klein ISD' },
   { value: 'In progress', label: 'Devices deployed' },
   { value: 'In progress', label: 'Workshops run' },
   { value: '$12', label: 'Unit cost per laptop, cleaning included' },

@@ -1,6 +1,6 @@
 # Project Digital Divide - Website Handoff
 
-Last updated: December 23, 2026 (after the "Clean Workshop" pass and its neutral palette revision)
+Last updated: December 23, 2026 (after the "Clean Workshop" pass, its neutral palette revision, and the 390 px light and dark visual reviews)
 
 - Repo: https://github.com/projectdigitaldivide/website (owner: `projectdigitaldivide` organization, public)
 - Live site: https://www.projectdigitaldivide.org (canonical host). https://projectdigitaldivide.org redirects (HTTP 308) to `www`.
@@ -23,7 +23,7 @@ This is the handoff for the website. Read it before changing anything. It is the
 | Item | Value |
 | --- | --- |
 | Default branch on GitHub | `main` - holds the December design passes, the SEO fixes, the first-meeting video, the hand truck photo, the Search Console token, these docs, the clean workshop pass, and its neutral palette revision |
-| Latest state | The clean workshop pass and its neutral palette revision are on `main` (latest commit subject: `polish(clean-workshop): switch to neutral 90/10 palette, hairline frames, open stat row`, on `586e947`; see the changelog). No branch was invented for it. |
+| Latest state | The clean workshop pass, its neutral palette revision, and the dark-mode and 390 px review fixes are on `main` (latest code commit subject: `fix(mobile-dark): align Numbers stat labels and size partner logos before load`, on `322a0c4`). The 390 px light-mode and Home dark-mode review found no defects and added docs only (`docs: record 390 px light-mode and Home dark-mode reviews`). No branch was invented for it. See the changelog. |
 | Branches on GitHub | `main` only. Session working branches, including `freebuff/5d956d327c560313e63e9e05` and `freebuff/1ee9c8d570a6b5ee50db09bd`, were merged and deleted on December 23, 2026 |
 | Pull requests | PR #1 through PR #4 merged. No open PRs. |
 | Production deployment | Vercel production deploy for `16c56cf` created 2026-12-23 15:08:49 UTC; later commits on `main` deploy on push. The clean workshop pass and its neutral revision have not been checked on the live domain (see Checks). |
@@ -120,6 +120,10 @@ Recent history (newest first):
 
 | Commit | Date (UTC) | What it does |
 | --- | --- | --- |
+| (this docs commit) | 2026-12-23 | `docs: record 390 px light-mode and Home dark-mode reviews` - docs-only; the review found no defects |
+| `322a0c4` | 2026-12-23 | `fix(mobile-dark): align Numbers stat labels and size partner logos before load` - `StatGrid` value min-heights, `logoWidth`/`logoHeight` on partner and batch logos |
+| `be7f61a` | 2026-12-23 | `fix(dark): keep partner logos readable on dark cards` - `.logo-mark` white plate in dark mode |
+| `7483dfe` | 2026-12-23 | `docs: record neutral revision commit hash` |
 | `586e947` | 2026-12-23 | `polish(clean-workshop): switch to neutral 90/10 palette, hairline frames, open stat row` - neutral revision (supersedes the first build's colors, frames, pills, stat cards, and buttons) |
 | `60692aa` | 2026-12-23 | `polish(clean-workshop): fix 320px donate overflow, link contrast, and Numbers hand truck photo` (first-build polish) |
 | `240fc24` | 2026-12-23 | Merge the clean workshop pass into `main` (palette, Home rebuild, Numbers, Donate, About glass cards, Volunteer, framed photos) |
@@ -285,6 +289,14 @@ Run for the 390 px dark-mode page review (December 23, 2026, local dev server, h
 - Two issues fixed: (1) on Numbers, labels under the compact `In progress` stat sat 6 px higher than the neighbor column (305 vs 311); `StatGrid` value variants now carry `min-h-[2.25rem] sm:min-h-[2.375rem]` and labels align (370/370 and 483/483 at 390 px). (2) partner/batch logos had no intrinsic size, so the dark white plate collapsed to an 8 px sliver before the lazy image loaded; `partners` and `batches` now carry `logoWidth`/`logoHeight`, passed as `width`/`height` on the `<img>`. Boxes measure 40x40 and 51x40 in dark (40 px row) and 36x36 / 49x36 transparent in light, before and after load.
 - Verified after the fixes: all About and Numbers images load after scroll (no broken images); lazy images only looked empty in the first capture because the screenshot script scrolled faster than they loaded. Donate, Newsletter, and both posts had no defects.
 
+Run for the 390 px light-mode page review and the Home 390 px dark-mode review (December 23, 2026, local dev server, headless Chromium at 390x844):
+
+- Full-page light screenshots viewed for `/about`, `/numbers`, `/donate`, `/newsletter`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome`; full-page dark screenshot viewed for `/` (Home). 2x crops checked the key regions: About (leaders, sponsor card, quote, open leader dialog), Numbers (stat row, cards 2-3, OS notes, open value `<details>`), Donate (card 1, contact form bottom), Newsletter (earlier post), both posts (top and bottom), and Home dark (hero, stats, What We Do, latest posts, navy action block, footer, open mobile menu). No defects found, so this pass has no code changes.
+- All seven views: no horizontal overflow (scrollWidth - innerWidth = -15), no console or page errors, no clipped text, no broken images after scroll. On `/newsletter` at 390 px the earlier-post thumbnail `/bench-joshua.jpg` stays unloaded because it is `hidden sm:block` (shown from 640 px up).
+- Home dark: body background `rgb(14, 27, 31)`, h1 `rgb(243, 244, 246)`, theme-color `#0E1B1F`, 5 sections, dark logo `/PDD2048dark.jpeg`, stats 2x2 with aligned labels, and the navy action block `#2D556E` above the `#0B171B` footer. The open mobile menu is 349 px tall and fits the viewport; links are 48 px tall, the active Home link uses heading color with the accent underline, and the Volunteer button is `rgb(77, 183, 169)` with `rgb(14, 27, 31)` text.
+- About leader dialog at 390 px light: 343x728 inside the 390x844 viewport, glass `rgba(255, 255, 255, 0.68)` with `backdrop-filter: blur(18px) saturate(1.6)`, inner content scrolls (834 vs 726 px), the close button is visible, "Show baby photo" sets `aria-pressed="true"` and swaps the alt to "Michelle Truong as a young child", and Esc closes the dialog with focus back on "Read more about Michelle Truong". The open light mobile menu shows the active About link underlined in accent and the navy Volunteer button with white text.
+- Numbers light: the stat labels under `In progress` and `school districts` sit on the same line; the value `<details>` opens to 1156 px with no clipped content or overflow.
+
 Not checked in this pass:
 
 - Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY` and a verified sender). Only UI state and validation were exercised.
@@ -293,7 +305,7 @@ Not checked in this pass:
 - Emulated `prefers-reduced-transparency`, `prefers-contrast`, and `prefers-reduced-motion` in a browser; the CSS rules are present but were not exercised in Playwright.
 - First-meeting video playback with sound. Nobody listened to the audio in the workspace.
 - Real HTTP 404 status codes on Vercel (the SPA rewrite returns 200 with the noindex page).
-- Home at 390 px in dark mode (this pass viewed About, Numbers, Donate, Newsletter, and both posts at 390 px dark; Home was viewed in light at 390 and dark at 1440).
+- Real phones or tablets; views were emulated at 390x844 in headless Chromium only.
 
 ## Open items and follow-ups
 
@@ -368,6 +380,7 @@ Do not break:
 - **December 23, 2026 (neutral palette revision):** The first clean-workshop build's mint-tinted surfaces, borders, pills, accent dashes, boxed stats, and `#278693` buttons read as clinical, so the palette and shapes were replaced while the layout stayed. New tokens: light canvas `#FAF9F6`, wash `#F4F4F5`, surface `#FFFFFF`, heading `#11181C`, ink `#4B5563`, muted `#656E7A`, line `#E4E4E7`, focus `#2D556E`; dark canvas `#0E1B1F`, wash `#132227`, surface `#17282E`, raised `#1C3038`, heading `#F3F4F6`, ink `#9FB1B8`, muted `#80969E`, line `#263940`, focus `#4DB7A9`. Removed `--c-frame-shadow`, `.hero-wash`, `.accent-bar`, `.stat-card`, `.stat-value`, `.stat-bar`. Added `.link-accent` and brand keys `navy #2D556E`, `navyDeep #1F3F52`, `accent #4DB7A9`, `accentSoft #67C9BD`. Buttons are `rounded-lg` 8px: primary navy `#2D556E` with white text in light (7.9:1) and accent `#4DB7A9` with dark text in dark (7.2:1); secondary hairline surface. `.photo-frame` is `rounded-[10px]`, 1px `border-line`, soft neutral shadow (offset shadow removed), inner `rounded-[6px]`, captions `text-muted`. `.status-tag` and `.role-pill` are `rounded-md`; `status-done` is accent with `#0E1B1F` text in both themes; role labels neutral. `StatGrid` is an open row with hairline dividers. Navbar active link is plain semibold text with a 2px accent underline (no pill). Home hero has no wash band, accent bar, or photo panel; `BirdPets` are `text-brand-accent`. The Home action footer is one full-width navy `#2D556E` block with translucent cards and white/outlined buttons; the footer is `#1F3F52` in light and `#0B171B` in dark. Page headers are plain canvas. Glass leader dialog kept with adjusted tokens (20px radius, `rgba(255,255,255,0.68)` light / `rgba(23,40,46,0.72)` dark, `#4DB7A9`/`#2D556E` backdrop); About play button navy (dark accent); Volunteer radio options `rounded-lg` (selected navy, dark accent); email links get `[overflow-wrap:anywhere]`; theme-color `#FAF9F6` / `#0E1B1F`. Commit subject: `polish(clean-workshop): switch to neutral 90/10 palette, hairline frames, open stat row` (on `586e947`).
 - **December 23, 2026 (dark-mode page review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, and both posts in dark mode at 1440 px (full-page screenshots). Added `.logo-mark` for partner/batch logos (About, Numbers) so dark-navy logos sit on a small white plate in dark mode; light mode unchanged. Commit subject `fix(dark): keep partner logos readable on dark cards`.
 - **December 23, 2026 (390 px dark-mode page review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, and both posts at 390x844 in dark mode. Fixed stat label alignment on Numbers (`StatGrid` value min-heights) and logo sizing before lazy load (`logoWidth`/`logoHeight` in `partners` and `batches`, passed to `width`/`height` on the logo images). Commit subject `fix(mobile-dark): align Numbers stat labels and size partner logos before load`.
+- **December 23, 2026 (390 px light-mode page review and Home dark-mode review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` in light mode at 390x844, and Home in dark mode at 390x844. No defects found; docs-only commit `docs: record 390 px light-mode and Home dark-mode reviews`.
 - **Open after this pass:** HCB giving URL, valuation sheet confirmation, three Numbers photos, live-domain check, form end-to-end test (see Open items).
 
 ## For an AI agent or a new maintainer

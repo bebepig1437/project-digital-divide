@@ -27,7 +27,7 @@ export const seo = {
   numbers: {
     title: 'Numbers | Project Digital Divide',
     description:
-      'Numbers behind Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, what each model is worth, and the operating systems we test on the bench.',
+      'Numbers behind Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, and what each model is worth. We also list the operating systems we test on the bench.',
     path: '/numbers',
   },
   volunteer: {

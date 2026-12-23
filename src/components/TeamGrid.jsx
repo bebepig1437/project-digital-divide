@@ -62,7 +62,7 @@ export default function TeamGrid() {
                 <span className="role-pill">{m.focus}</span>
                 <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight">{m.name}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{m.hook}</p>
-                <span className="mt-auto pt-4 text-sm font-semibold text-brand-teal dark:text-brand-cyan">
+                <span className="mt-auto pt-4 text-sm font-semibold text-brand-slate dark:text-brand-cyan">
                   Read more +
                 </span>
               </div>

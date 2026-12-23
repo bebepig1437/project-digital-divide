@@ -6,47 +6,58 @@ Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff o
 
 ### 9.1 Where the photos came from (and why not Instagram)
 
-- **LinkedIn** (`https://www.linkedin.com/company/project-digital-divide/posts/`). The public company posts page loads without a login and holds 3 posts with 13 real photos at 800 px wide (800x533; klein-pickup-3 is 800x531). The larger LinkedIn variants (`feedshare-shrink_1280` and similar) return 403, so 800 px is the largest copy available there. The build session pulled 12 of the photos into the site (`.freebuff/photos/li_01.jpg` ... `li_12.jpg`, gitignored). On December 23, 2026 the missing 13th photo (the last photo in the November 14 intro post) was added to the repo as `public/photos/alvin-pickup-hand-truck.jpg` and is now used in the Welcome post and the Hardware photo log. All 13 photos are in `public/` and shown in the album at `public/photos/README.md`, which also lists the team photos, logos, and the file and raw-link paths for each image.
+- **LinkedIn** (`https://www.linkedin.com/company/project-digital-divide/posts/`). The public company posts page loads without a login and holds 3 posts with 13 real photos at 800 px wide (800x533; klein-pickup-3 is 800x531). The larger LinkedIn variants (`feedshare-shrink_1280` and similar) return 403, so 800 px is the largest copy available there. The build session pulled 12 of the photos into the site (`.freebuff/photos/li_01.jpg` ... `li_12.jpg`, gitignored). On December 23, 2026 the missing 13th photo (the last photo in the November 14 intro post) was added to the repo as `public/photos/alvin-pickup-hand-truck.jpg`. All 13 photos are in `public/` and shown in the album at `public/photos/README.md`, which also lists the team photos, logos, and the file and raw-link paths for each image.
 - **Instagram** (`https://www.instagram.com/projectdigitaldivide/`). The profile page returns a login wall to logged-out requests and exposes no post photos, so photos cannot be pulled from it programmatically. If Instagram photos are wanted, export them by hand and add them through `src/data/photos.js`.
 
 Decision on record: **use LinkedIn** for photos from the project's posts; it is public, holds full photos, and the post text gives true context for captions.
 
 ### 9.2 File list and where each photo is used
 
-| File | What it shows | Source | Used in |
+| File | What it shows | Source | Used in (clean workshop pass) |
 | --- | --- | --- | --- |
-| `/news/klein-pickup-1.jpg` | Four people holding laptops outside the Klein ISD warehouse | LinkedIn li_01 | Klein post intro, Home photo roll, About strip, Hardware photo log |
-| `/news/klein-pickup-2.jpg` | The team with the loaded car after the Klein ISD pickup | LinkedIn li_02 | Home hero, Klein post lead + body, Newsletter featured card, Home latest posts |
-| `/news/klein-pickup-3.jpg` | Trunk packed with Lenovo 500e Gen 3 Chromebooks and chargers | LinkedIn li_03 | Klein post closing photo, Hardware photo log |
-| `/photos/alvin-pickup-loading.jpg` | Three team members loading a box of Dell Latitude 3130s into a car | LinkedIn li_09 | Welcome post, Home photo roll (large tile), Hardware photo log |
-| `/photos/alvin-pickup-trunk.jpg` | A box of Dell Latitude 3130s in the trunk | LinkedIn li_10 | Hardware photo log |
-| `/photos/laptop-stacks.jpg` | Stacks of Dell Latitude 3130s on the floor, one open and booting | LinkedIn li_12 | Welcome post, Home photo roll |
-| `/photos/michelle-holding-laptops.jpg` | Michelle holding two cleaned Dell Latitude 3130s | LinkedIn li_04 | Welcome post, Home photo roll, About strip |
-| `/photos/michelle-laughing.jpg` | Michelle laughing beside an open laptop during a build session | LinkedIn li_07 | Home photo roll |
-| `/photos/joshua-working-laptop.jpg` | Joshua working on a Dell laptop at a table | LinkedIn li_08 | Home photo roll |
-| `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | About strip |
-| `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | Home photo roll |
-| `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Home photo roll ("The end of a long build session.") |
-| `/photos/alvin-pickup-hand-truck.jpg` | A hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Welcome post, Hardware photo log |
+| `/news/klein-pickup-1.jpg` | Four people holding laptops outside the Klein ISD warehouse | LinkedIn li_01 | Klein post cover (`image` frontmatter) + body photo |
+| `/news/klein-pickup-2.jpg` | The team with the loaded car / open trunk after the Klein ISD pickup | LinkedIn li_02 | Home hero (photo frame) + Klein post body |
+| `/news/klein-pickup-3.jpg` | Trunk packed with Lenovo 500e Gen 3 Chromebooks and chargers | LinkedIn li_03 | Numbers inventory card for the Lenovo 500e Gen 3 + Klein post body |
+| `/photos/alvin-pickup-loading.jpg` | Three team members loading a box of Dell Latitude 3130s into a car | LinkedIn li_09 | Welcome post body |
+| `/photos/alvin-pickup-trunk.jpg` | A box of Dell Latitude 3130s in the trunk | LinkedIn li_10 | Donate page, "Chip in for parts" card |
+| `/photos/alvin-pickup-hand-truck.jpg` | Hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Welcome post body, Numbers "Where it came from" |
+| `/photos/laptop-stacks.jpg` | Stacks of Dell Latitude 3130s on the floor, one open and booting | LinkedIn li_12 | Numbers inventory card for the Dell Latitude 3130 + Welcome post body |
+| `/photos/michelle-holding-laptops.jpg` | Michelle holding two cleaned Dell Latitude 3130s | LinkedIn li_04 | About gallery strip (first, `.tilt-l`) + Welcome post body |
+| `/photos/michelle-laughing.jpg` | Michelle laughing beside an open laptop during a build session | LinkedIn li_07 | Volunteer page (photo frame beside "Where you can help") |
+| `/photos/joshua-working-laptop.jpg` | Joshua working on a Dell laptop at a table | LinkedIn li_08 | Home "What we do" (WhatWeDo bench photo) |
+| `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | About gallery strip (second) |
+| `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | About gallery strip (third, `.tilt-r`) |
+| `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Not on a page today (kept in `photos.js` and the album) |
+| `/bench-joshua.jpg` | Joshua at the bench with three laptops running different systems | Repo asset | Welcome post cover (Home "Latest" card + article lead) |
 
-Older assets already in the repo: `/bench-joshua.jpg` (Welcome lead photo and Home bench section), `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png`, `/team/*` headshots and baby photos.
+Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch cards and About partner cards), `/team/*` headshots and baby photos, `/media/first-meeting-poster.jpg` (video poster).
 
 Album: `public/photos/README.md` shows every photo in `public/` (the 13 LinkedIn photos, bench photo, video poster, team photos, and logos) with captions, file paths, and direct link patterns. GitHub renders it when you open `public/photos/`. Vite copies it into `dist/photos/README.md` with the rest of `public/`.
 
-Galleries in `src/data/photos.js`:
+Data in `src/data/photos.js`:
 
-- `homeGallery` (8): alvinLoading, kleinWarehouse, michelleLaptops, laptopStacks, joshuaWorking, michelleLaughing, josephStacks, asleepOnLaptops.
-- `aboutGallery` (3): kleinWarehouse, michelleLaptops, joshuaCoffee.
-- `hardwareGallery` (5): alvinLoading, alvinTrunk, kleinWarehouse, kleinTrunk, alvinHandTruck.
-- Post photos: Klein post has 3 (pickup-1, pickup-2, pickup-3); Welcome post has 5 (lead `/bench-joshua.jpg` plus alvin-pickup-loading, alvin-pickup-hand-truck, michelle-holding-laptops, laptop-stacks).
+- `photos`: record map with `src`, `alt`, `caption` for the 13 photos above (keys: kleinWarehouse, kleinCar, kleinTrunk, alvinLoading, alvinTrunk, alvinHandTruck, laptopStacks, michelleLaptops, michelleLaughing, joshuaWorking, joshuaCoffee, josephStacks, asleepOnLaptops).
+- `aboutGallery` (3): `michelleLaptops`, `joshuaCoffee`, `josephStacks`.
+- `homeGallery` and `hardwareGallery` were removed with the Home photo roll and the Hardware photo log. Numbers uses per-card photos from `inventoryCards` in `inventory.js`, plus `photos.alvinHandTruck` in "Where it came from" (`Numbers.jsx` imports the `photos` map).
+- Post photos: Klein post has 3 (pickup-1, pickup-2, pickup-3) and its cover is pickup-1; Welcome post has 5 (cover `/bench-joshua.jpg` plus alvin-pickup-loading, alvin-pickup-hand-truck, michelle-holding-laptops, laptop-stacks).
 
 ### 9.3 Photo rules
 
-- Real photos only. Captions must be true to the frame: plain, sentence case, one or two short lines. Alt text describes the frame for someone who cannot see it; the caption adds context or date. Alt text and caption live in `src/data/photos.js` (gallery photos) or in the Markdown image line (post photos, where the quoted title becomes the caption).
-- Treatment: `aspect-[3/2] w-full rounded-[4px] border border-line/15 object-cover` (the bench photo uses `aspect-[4/3]`; team photos `aspect-[4/5]`; contributor photos `aspect-[4/3]`).
-- Below-the-fold images use `loading="lazy"`. The Home hero image has `width="800" height="533"`. Keep dimensions in sync if the aspect ratio changes.
-- 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 13 current files total 993,598 bytes, about 1 MB, together).
+- Real photos only. Captions must be true to the frame: plain, sentence case, one or two short lines. Alt text describes the frame for someone who cannot see it; the caption adds context or date. Alt text and caption live in `src/data/photos.js` (gallery photos), in `inventoryCards` (Numbers photos), or in the Markdown image line / frontmatter (post photos).
+- Treatment: the **`.photo-frame`** system for every page photo: `rounded-[14px] border-[1.5px] border-line bg-surface p-2 sm:p-2.5` with `box-shadow: 6px 6px 0 rgb(var(--c-frame-shadow))` (`#A3E8DE` light, `#1A5C75` dark), image `rounded-[8px]`, caption inside the frame (`figcaption` at 13px ink). Markdown figures get the same frame through `.prose-pdd figure`. Crops: hero and newsletter cards `aspect-[3/2]`; WhatWeDo and Donate/Volunteer `aspect-[4/3]`; About gallery, team cards, and dialog photo `aspect-[4/5]`; contributor photos square (`aspect-square`); Numbers cards `aspect-[4/3]`.
+- Below-the-fold images use `loading="lazy"`. The Home hero image keeps `width="800" height="533"`. Keep dimensions in sync if the aspect ratio changes.
+- About gallery tilts: first and third photos use `.tilt-l` / `.tilt-r` (1 degree), straighten on hover, none under 640px or reduced motion.
+- Distinct shots: Hero = `klein-pickup-2.jpg`; Klein newsletter card = `klein-pickup-1.jpg`; Welcome card = `bench-joshua.jpg`; About = `aboutGallery` + video poster. Keep those distinct when swapping photos.
+- 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 13 LinkedIn files total about 1 MB together).
 - Do not add stock photos, AI-generated images, or composites of the team.
+
+**Photos still needed for the Numbers page.** The clean workshop review asks for three new bright-light phone photos on a clean desk:
+
+1. an open Dell Latitude 3130 - replace `/photos/laptop-stacks.jpg` on the `dell-3130` card (or add a new path);
+2. a stack of Lenovo 500e Gen 3 Chromebooks - replace `/news/klein-pickup-3.jpg` on the `lenovo-500e` card;
+3. a clean flat-lay of coiled Dell 65W + Lenovo 45W USB-C chargers - add it as the `photo` on the `chargers` card and remove the `PhotoPlaceholder` for that card.
+
+Keep the new files under `public/photos/` (for example `/photos/numbers-dell-3130.jpg`, `/photos/numbers-lenovo-500e.jpg`, `/photos/numbers-chargers.jpg`) and update `photo`, `photoAlt`, and `photoCaption` in `inventoryCards`.
 
 ### 9.4 First-meeting video
 
@@ -65,27 +76,43 @@ Added December 23, 2026 (commit `7b51fc1`). The team supplied `9V0A8854.mov` thr
     public/media/first-meeting.mp4
   ```
 
-- Poster: `/media/first-meeting-poster.jpg` (`public/media/first-meeting-poster.jpg`, 46 KB, 1280x720, same 16:9 aspect). Frame at 3.6 s, where Michelle is smiling at the camera; the 2 s frame is softer. Command: `ffmpeg -ss 00:00:03.6 -i public/media/first-meeting.mp4 -frames:v 1 -q:v 3 public/media/first-meeting-poster.jpg`.
-- Embed: `src/pages/About.jsx`, in a `<figure>` between the photo strip and the team section (`TeamHorizonExpander`), inside its own `container-content` section:
+- Poster: `/media/first-meeting-poster.jpg` (`public/media/first-meeting-poster.jpg`, 46 KB, 1280x720, same 16:9 aspect). Frame at 3.6 s, where Michelle is smiling at the camera; the 2 s frame is softer. Command: `ffmpeg -ss 00:00:03.6 -i public/media/first-meeting.mp4 -frames:v 1 -q:v 3 public/media/first-meeting-poster.jpg`. This poster is the custom thumbnail; no separate poster image was made.
+- Embed (clean workshop pass): `src/pages/About.jsx`, in a wash band between the About gallery strip and `TeamGrid`. Two columns on `lg`: left is the copy (accent bar, h2 "First meeting, 2026.", a short blurb, "Read the newsletter" link); right is a `.photo-frame` holding the video and a centered teal play button overlay:
 
   ```jsx
-  <figure>
-    <video
-      controls
-      playsInline
-      preload="metadata"
-      poster="/media/first-meeting-poster.jpg"
-      className="aspect-video w-full rounded-[4px] border border-line/15"
-    >
-      <source src="/media/first-meeting.mp4" type="video/mp4" />
-    </video>
-    <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
-      First meeting, 2026.
-    </figcaption>
+  <figure className="photo-frame">
+    <div className="relative">
+      <video
+        ref={videoRef}
+        controls
+        playsInline
+        preload="metadata"
+        poster="/media/first-meeting-poster.jpg"
+        className="aspect-video"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+      >
+        <source src="/media/first-meeting.mp4" type="video/mp4" />
+      </video>
+      {!playing && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[8px] bg-brand-slate/15">
+          <button
+            type="button"
+            onClick={() => videoRef.current?.play()}
+            aria-label="Play the first meeting video"
+            className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal text-white ... dark:bg-brand-cyan dark:text-canvas"
+          >
+            <Play size={26} className="ml-1" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </div>
+    <figcaption>First meeting, 2026.</figcaption>
   </figure>
   ```
 
-  No autoplay, no loop, no muted autoplaying background video.
+  The overlay wrapper is `pointer-events-none` so the native video controls stay usable while it shows; only the play button itself takes pointer events. `playing` comes from `useState(false)` and flips on `onPlay`/`onPause`/`onEnded`, so the button hides while the video plays and returns when paused or ended. No autoplay, no loop, no muted autoplaying background video.
 - Captions: none. The audio track is continuous music with a steady beat (no speech-like gaps in the spectrogram), so no one speaks on camera. Nobody in the build workspace listened to the audio; add a transcript or WebVTT captions if someone does speak.
-- Checks: ffmpeg decode exits 0; `moov` comes before `mdat`; on `/about` at 1440 and 390 px in light and dark mode the player shows the poster, `readyState` 4, `videoWidth` 1280, the caption "First meeting, 2026.", and sits just above "Three leads, one bench." No horizontal overflow at 390 px.
-- Live deploy check (December 23, 2026, after the Vercel production deploy): `/media/first-meeting.mp4` on `https://www.projectdigitaldivide.org` returns 200 with `content-type: video/mp4` and 9,174,510 bytes; `/media/first-meeting-poster.jpg` returns 200 with `content-type: image/jpeg`.
+- Checks: ffmpeg decode exits 0; `moov` comes before `mdat`; earlier check on `/about` at 1440 and 390 px in light and dark mode showed the poster, `readyState` 4, `videoWidth` 1280, and no horizontal overflow. Clean workshop sweep confirmed on `/about`: `controls` and `preload="metadata"` present, poster `/media/first-meeting-poster.jpg`, figcaption "First meeting, 2026.", play button `aria-label`, and no console errors; actual playback with sound was not exercised.
+- Live deploy check from the earlier pass: `/media/first-meeting.mp4` on `https://www.projectdigitaldivide.org` returns 200 with `content-type: video/mp4` and 9,174,510 bytes; `/media/first-meeting-poster.jpg` returns 200 with `content-type: image/jpeg`. (Not rechecked after the clean workshop pass.)

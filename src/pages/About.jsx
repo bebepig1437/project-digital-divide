@@ -72,7 +72,7 @@ export default function About() {
             </p>
             <Link
               to="/newsletter"
-              className="mt-5 inline-flex text-sm font-semibold text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+              className="mt-5 inline-flex text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
             >
               Read the newsletter
             </Link>

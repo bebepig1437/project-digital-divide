@@ -9,11 +9,17 @@ const parts = [
   { price: '$25', label: 'SSD' },
 ]
 
+const wishlistItems = ['Chargers', 'Batteries', 'SSDs', 'Cleaning supplies']
+const dropItems = ['Model', 'Count', 'Pickup location']
+
+const chipClass =
+  'rounded-full border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading'
+
 const linkClass =
-  'font-medium text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+  'font-medium text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate [overflow-wrap:anywhere] dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
 
 const cardClass =
-  'flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6'
+  'flex h-full min-w-0 flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6'
 
 export default function Donate() {
   const hcbExternal = Boolean(donate.hcbUrl)
@@ -58,7 +64,7 @@ export default function Donate() {
                   key={p.label}
                   className="inline-flex items-baseline gap-1.5 rounded-full border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading"
                 >
-                  <span className="font-mono tabular-nums text-brand-teal dark:text-brand-cyan">
+                  <span className="font-mono tabular-nums text-brand-slate dark:text-brand-cyan">
                     {p.price}
                   </span>
                   {p.label}
@@ -85,6 +91,13 @@ export default function Donate() {
             <p className="mt-2 text-base leading-relaxed text-muted">
               The small supplies we go through fastest. One button opens the list.
             </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {wishlistItems.map((item) => (
+                <li key={item} className={chipClass}>
+                  {item}
+                </li>
+              ))}
+            </ul>
             <div className="mt-auto pt-6">
               <a
                 href={donate.wishlistUrl}
@@ -106,6 +119,13 @@ export default function Donate() {
               Retiring gear at a school or business? Tell us the model, the count, and roughly where
               you are.
             </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {dropItems.map((item) => (
+                <li key={item} className={chipClass}>
+                  {item}
+                </li>
+              ))}
+            </ul>
             <p className="mt-3 text-base leading-relaxed text-muted">
               Email{' '}
               <a href={`mailto:${site.email}`} className={linkClass}>

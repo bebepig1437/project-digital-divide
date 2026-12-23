@@ -8,34 +8,36 @@ Use only real facts on the site. Never invent numbers, quotes, specs, or events.
 
 - Project Digital Divide is a student-run laptop program in Pearland, Texas. Students refurbish laptops retired by school districts and get them to Greater Houston students at no cost to families.
 - Three active leads (About page, `src/data/team.js`):
-  - Michelle Truong - Narrative & Workshops
-  - Joseph Hu - Operations & Web
-  - Joshua de Leon - Hardware & Systems
+  - Michelle Truong - Narrative & Workshops. Hook: "Asked Alvin ISD for retired laptops and stayed on the thread for four months."
+  - Joseph Hu - Operations & Web. Hook: "Keeps the batches moving, volunteers onboarded, and this website standing."
+  - Joshua de Leon - Hardware & Systems. Hook: "Runs the bench where every laptop gets checked, fixed, and tested."
   - Two inactive leads stay in `team.js` with `active: false`: Sahil Mohammed, Kaleb Wu.
 - Wider circle (`src/data/contributors.js`): Evelyn Kamal (Klein ISD Outreach Lead), Rico de Leon (parent volunteer). Sponsors list is empty; the page shows a "Be our first sponsor" block.
 - Partners and batches:
-  - Alvin ISD - 100 Dell Latitude 3130 laptops (4 GB RAM) and 100 Dell 65W USB-C chargers. Collected in 2026 (first batch).
+  - Alvin ISD - 100 Dell Latitude 3130 laptops (Intel Pentium Silver, 4 GB single-channel RAM, 128 GB SSD) and 100 Dell 65W USB-C chargers. Collected in 2026 (first batch).
   - Klein ISD - 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers. Collected in December 2026 (second batch).
 - Totals: 400 items from 2 school districts (200 laptops and 200 chargers).
 - Pilot status: 200 laptops sourced, $12 unit cost per laptop including cleaning, devices deployed "In progress", workshops run "In progress". Inventory last updated December 23, 2026.
 - Three placement models: Build It, Keep It (three-hour weekend workshops); counselor referrals through school staff; community lending (two-week loans through a library or community center).
+- Bench notes (`bench` in `src/data/inventory.js`): on the Dell Latitude 3130 the team is testing Lubuntu, Linux Mint Xfce, ChromeOS, Raspberry Pi, and mini Windows 11; it checks cold boot time, memory with eight open browser tabs, Wi-Fi, trackpad, and audio. "About one in five machines needs a minor part swapped. The rest need software."
 - Value figures (estimates from resale and retail checks, not appraisals). Totals show the low end of each estimate: **$9,500 used value** and **$27,000 retail replacement value**.
 
-| Item (100 units each) | Very used (eBay / surplus) | Brand new (retail ref.) |
-| --- | --- | --- |
-| Dell Latitude 3130 (4 GB RAM) | $4,000 ($40 each) | $14,000 ($140 each) |
-| Lenovo 500e Gen 3 Chromebook | $4,500 ($45 each) | $10,000 ($100 each) |
-| Lenovo 45W USB-C charger | $500 ($5 each) | $1,500 ($15 each) |
-| Dell 65W USB-C charger | $500 ($5 each) | $1,500 ($15 each) |
-| Total, 400 items | $9,500 | $27,000 |
+| Inventory card (`inventoryCards`) | Count | Very used total (each) | Retail replacement (each) |
+| --- | --- | --- | --- |
+| Dell Latitude 3130 (Alvin ISD) | 100 | $4,000 ($40 each) | $14,000 ($140 each) |
+| Lenovo 500e Gen 3 Chromebook (Klein ISD) | 100 | $4,500 ($45 each) | $10,000 ($100 each) |
+| USB-C chargers: 100 Dell 65W + 100 Lenovo 45W | 200 | $1,000 ($5 each) | $3,000 ($15 each) |
+| **Total, 400 items** | | **$9,500** | **$27,000** |
 
-  - The earlier published ranges were $9,500-$14,500 (used) and $27,000-$36,500 (retail). The team chose to show only the lower ends. The "Why the used range is tight" notes still quote market bands ($60-$90 single listings, $40-$65 lot band, $5-$8 bulk chargers, $9-$19 single listings) as explanation, not as table numbers.
-  - The charger code `24SOL9b` is documented in `chargerCodeNote`: it is not a standard Lenovo retail part number; it is likely a batch, date, or warehouse code.
+  - The earlier published ranges were $9,500-$14,500 (used) and $27,000-$36,500 (retail). The team chose to show only the lower ends.
+  - The `valueNotes` behind the "How we estimated these values" accordion still quote market bands ($60-$90 single listings, $40-$65 lot band, $5-$8 bulk chargers, $9-$19 single listings) as explanation, not as card totals.
+  - The charger code note (`24SOL9b`) was removed from `inventory.js` and the site in the clean workshop pass.
+  - The figures are pending a team decision: the review notes a separate valuation chat with wider ranges and `$12` flagged as an early rough figure (open item in chapter 5 and `HANDOFF.md`).
 - Newsletter posts (Markdown in `src/content/posts/`):
-  - `klein-isd-pickup.md` - "Our Second Batch: Klein ISD", 2026-12-20, status "Collected".
-  - `welcome.md` - "Welcome to Project Digital Divide", 2026-06-13, status "First batch".
-- Fiscal sponsor: HCB (https://hackclub.com/hcb). The footer and contact section say "fiscally sponsored by HCB." The project is not itself a 501(c)(3), so the JSON-LD in `index.html` does not declare `nonprofitStatus` (removed in `a9c7065`).
-- Social: Instagram https://www.instagram.com/projectdigitaldivide/ ; GitHub https://github.com/projectdigitaldivide/website ; the Amazon wishlist link is in the contact section (id `contact`).
+  - `klein-isd-pickup.md` - "Our Second Batch: Klein ISD", 2026-12-20, status "Collected", cover `/news/klein-pickup-1.jpg`.
+  - `welcome.md` - "Welcome to Project Digital Divide", 2026-06-13, status "First batch", cover `/bench-joshua.jpg`, includes the hand truck photo.
+- Fiscal sponsor: HCB (https://hackclub.com/hcb). The Donate page and footer say "fiscally sponsored by HCB." The project is **not** itself a 501(c)(3), so the JSON-LD in `index.html` does not declare `nonprofitStatus` (removed in `a9c7065`).
+- Social: Instagram https://www.instagram.com/projectdigitaldivide/ ; GitHub https://github.com/projectdigitaldivide/website ; Amazon wishlist link in `src/config.js` (`donate.wishlistUrl`) and on `/donate`. The contact section (`id="contact"`) is on `/donate`.
 
 ## 3. Stack, commands, deploy
 
@@ -48,7 +50,7 @@ Use only real facts on the site. Never invent numbers, quotes, specs, or events.
   - `FROM_EMAIL` (optional; default `Project Digital Divide <onboarding@resend.dev>`; `.env.example` suggests `Project Digital Divide <team@projectdigitaldivide.org>` after the domain is verified on Resend)
   - While using Resend's sandbox sender, `TO_EMAIL` must match the Resend account owner email.
 - Repo: https://github.com/projectdigitaldivide/website (org `projectdigitaldivide`; transferred from `bebepig1437/project-digital-divide`, whose URL redirects). Default branch: `main`; the only branch on GitHub today.
-- Deploy: Vercel. The Vercel project is connected to `projectdigitaldivide/website`, production branch `main`. A push or merge to `main` starts a Production build (`npm run build`, output `dist/`). Live at https://www.projectdigitaldivide.org; the apex https://projectdigitaldivide.org returns HTTP 308 to `www`. After the repo transfer on December 23, 2026, the project needed a reconnect and a new push: empty commit `16c56cf` triggered the first Production deploy of the new design (15:08:49 UTC), and the live site updated at 15:09:03 UTC. Details and troubleshooting are in `HANDOFF.md` ("Hosting, domain, and deployment").
+- Deploy: Vercel. The Vercel project is connected to `projectdigitaldivide/website`, production branch `main`. A push or merge to `main` starts a Production build (`npm run build`, output `dist/`). Live at https://www.projectdigitaldivide.org; the apex https://projectdigitaldivide.org returns HTTP 308 to `www`. Details and troubleshooting are in `HANDOFF.md` ("Hosting, domain, and deployment").
 - `vercel.json` rewrites every path except `/api/*` to `/index.html` (single-page app). Note: this means an unknown URL such as `/nope` returns HTTP 200 with the 404 page and a `noindex` meta tag, not HTTP 404.
 - Commands:
 
@@ -59,57 +61,71 @@ npm run build     # runs scripts/generate-sitemap.mjs, then vite build to dist/
 npm run preview
 ```
 
-- The build refreshes `public/sitemap.xml` first: 5 static routes plus every post that has a `date` (currently 2 posts, 7 URLs total).
+- The build refreshes `public/sitemap.xml` first: 6 static routes (`/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`) plus every post that has a `date` (currently 2 posts, 8 URLs total). `/hardware` is not listed; it redirects to `/numbers` in the app.
 - `README.md` is older than this redesign (its file tree and data notes are partly out of date). This handoff is the current reference.
 
 ## 4. Routes and pages
 
 | Route | Page file | Title | Purpose |
 | --- | --- | --- | --- |
-| `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | Opening, mission, ledger, bench and placement, photo roll, districts, latest posts, volunteer call |
-| `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Team, photo strip, first-meeting video, leads, wider circle, school staff quotes |
+| `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | Hero, impact stats, what we do + three routes, latest 2 posts, action footer |
+| `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Header, framed photo strip, first-meeting video feature, glass leader cards, wider circle, school staff quote |
 | `/newsletter` | `src/pages/Newsletter.jsx` | Newsletter \| Project Digital Divide | Featured post plus earlier posts |
 | `/newsletter/:slug` | `src/pages/NewsletterPost.jsx` | `<Post title>` \| Project Digital Divide | Article page (Markdown); unknown slug shows "Post not found" with noindex |
-| `/hardware` | `src/pages/Hardware.jsx` | Hardware \| Project Digital Divide | Value summary, breakdown table, value notes, districts, photo log |
-| `/volunteer` | `src/pages/Volunteer.jsx` | Volunteer \| Project Digital Divide | Interest areas and volunteer form |
-| `*` | `src/pages/NotFound.jsx` | Page not found \| Project Digital Divide | 404 page with noindex and links to Home, Hardware, Newsletter |
+| `/numbers` | `src/pages/Numbers.jsx` | Numbers \| Project Digital Divide | 4-stat summary, photo inventory cards, OS notes from the bench, where it came from, value-method accordion |
+| `/hardware` | redirect in `src/App.jsx` | - | `<Navigate to="/numbers" replace />`; old links and bookmarks land on Numbers |
+| `/volunteer` | `src/pages/Volunteer.jsx` | Volunteer \| Project Digital Divide | Bench photo, role pills, volunteer form with required role radio pills |
+| `/donate` | `src/pages/Donate.jsx` | Donate \| Project Digital Divide | Three ways to help plus the "Send us a note" contact section (`#contact`) with the contact form |
+| `*` | `src/pages/NotFound.jsx` | Page not found \| Project Digital Divide | 404 page with noindex and links to Home, Numbers, Donate |
 
-Global chrome (`src/components/Layout.jsx`): skip link ("Skip to content"), sticky `Navbar`, `<main id="main">`, `Footer`, and the fixed `.grain` overlay. `Layout` hides the contact section (Footer's `showContact` prop) on `/volunteer` because that page has its own form. `ScrollToTop` scrolls to the top on route change, or to the element named by a hash (for example `/#contact` from the volunteer page). There is no `/contact` route; contact lives in the section with `id="contact"` that sits above the footer on every page except `/volunteer`.
+Global chrome (`src/components/Layout.jsx`): skip link ("Skip to content"), sticky `Navbar`, `<main id="main">`, `Footer`, and the fixed `.grain` overlay. `ScrollToTop` scrolls to the top on route change, or to the element named by a hash (for example `/donate#contact` from the volunteer page). There is **no global contact section**: the contact form lives only on `/donate`, in the section with `id="contact"`; links elsewhere point to `/donate#contact`. The footer is navigation, blurb, socials, and copyright only.
 
-**Home (`/`) section order**
+`Navbar`: text links Home, About, Newsletter, Numbers, Donate; then the theme toggle and the Volunteer button (`.btn-primary`). The full horizontal nav shows from `lg` (1024 px) up; below `lg` it is a hamburger menu with the same links and a full-width Volunteer button. The active link is a pale-teal pill (`bg-brand-pale/60 text-brand-slate`, dark `bg-brand-cyan/15 text-brand-cyan`), not an underline box. The header is sticky with `border-b border-line bg-canvas/85 backdrop-blur-md`.
 
-1. Hero: kicker "Pearland, Texas · Student-run", h1 "Project Digital Divide", intro paragraph, buttons "Volunteer" and "See what we've collected", photo `/news/klein-pickup-2.jpg` with mono caption, four stats (400 items, 200 laptops, 2 districts, $12). `BirdPets` birds perch on the h1 inside the hero (`containerRef` = section, `landmarkRef` = h1). Query params: `?birds=1..8`, `?birds-seed=N`, `?birds-debug-pads`.
-2. Mission: "Laptops sit in closets while students go without. We connect the two." with a "What we do" checklist.
-3. `GlassImpactLedger` ("The ledger"): four figure cards (Items collected 400, Laptops sourced 200, School districts 2, Unit cost per laptop $12), the "What the 400 items are worth" block ($9,500 / $27,000 with `basisNote` and a link to `/hardware`), and Pilot status rows (Devices deployed, Workshops run, both "In progress").
-4. `HardwareAcceptanceMatrix`: "From pickup to a student's desk" with `/bench-joshua.jpg` and the three placement models.
-5. Photo roll: "Pickups, stacks, and late nights." with 8 photos from `homeGallery` in a 12-column grid (first two large 7/5 spans, then six at 6 or 4 spans).
-6. "Where the hardware comes from": both districts with logos, model, detail, "Collected" tags.
-7. "Latest from the newsletter": the two newest posts.
-8. Closing call to action: "We need hands on the bench." with Volunteer and Contact us buttons.
-9. Contact section (`id="contact"`) + footer.
+`Footer`: light `bg-brand-slate` (`#1A5C75`) / dark `#0A161B`; links Home, About, Newsletter, Numbers, Volunteer, Donate; email/Instagram/GitHub icons; "Fiscally sponsored by HCB."; copyright and "Pearland, Texas · Houston area". No form.
+
+**Home (`/`) - five sections**
+
+1. **Hero** (`hero-wash` band, pale teal-to-canvas wash; `BirdPets` perched on the h1 inside the section): gradient accent bar (`#1A5C75` to `#46C0A9`), h1 "Good laptops, back in students' hands.", lead paragraph, buttons "Volunteer" (`/volunteer`, `.btn-primary`) and "See the numbers" (`/numbers`, `.btn-secondary`). Right: `photo-frame` with `/news/klein-pickup-2.jpg` (team with loaded car, caption inside the frame) and a pale-cyan panel behind it (`bg-brand-pale/45 dark:bg-brand-slate/50`). `BirdPets` query params are unchanged: `?birds=1..8`, `?birds-seed=N`, `?birds-debug-pads`.
+2. **Impact bar**: `StatGrid` with four `.stat-card` items (400 items collected, 200 laptops sourced, 2 school districts, $12 unit cost per laptop), all top-aligned, values in brand teal with a pale-teal bar.
+3. **What we do + three routes** (`WhatWeDo` component, wash band): `photo-frame` `/photos/joshua-working-laptop.jpg` on the left; on the right accent bar, h2 "From pickup to a student's desk", a paragraph, h3 "Three ways to place a laptop", and three route cards (Build It, Keep It / Counselor referrals / Community lending).
+4. **Latest from the newsletter**: heading + "All posts" link, then two `.photo-frame` post cards from `posts.slice(0, 2)` (Klein: `klein-pickup-1.jpg`; Welcome: `bench-joshua.jpg`), each with date, status tag, title, excerpt, and "Read the article" pinned to the bottom.
+5. **Action footer**: two cards side by side - "Join the bench." with `.btn-primary` Volunteer to `/volunteer`; "Donate parts or request a laptop." with `.btn-secondary` "Donate or contact us" to `/donate`.
+
+Removed from Home in the clean workshop pass: the "The ledger" section (`GlassImpactLedger`), the separate mission checklist, the 8-photo roll (`homeGallery`), "Where the hardware comes from", and the contact form. The "most sections repeat the stats/photo" issue is gone: there is one stat block, and the Klein post card no longer repeats the hero photo.
 
 **About (`/about`) section order**
 
-1. Header: kicker "About", h1 "Three students, one bench, two districts.", two intro paragraphs.
-2. Three-photo strip (`aboutGallery`: Klein warehouse, Michelle with laptops, Joshua coffee break).
-3. First-meeting video: `public/media/first-meeting.mp4` with poster `public/media/first-meeting-poster.jpg`, in a `<figure>` with the caption "First meeting, 2026." (chapter 4, section 9.4).
-4. `TeamHorizonExpander` ("Three leads, one bench."): alternating photo/text rows for active leads, with a "Show baby photo" toggle per lead. Inactive leads are filtered out.
-5. `WiderCircle`: "Outreach & volunteers" (contributor cards) and "Districts & sponsors" (partner rows with logos and status tags, then sponsors or the "Be our first sponsor" block).
-6. `Testimonials` ("What school staff say"): two quotes from Heather Brown, Executive Director of Technology Services for Alvin ISD (`aboutTestimonials` in `src/data/testimonials.js`).
+1. Header: accent bar, h1 "Three students, one bench, two districts.", two intro paragraphs (no kicker).
+2. Framed three-photo strip (`aboutGallery`: Michelle with laptops, Joshua coffee break, Joseph with stacks), `aspect-[4/5]` `.photo-frame` figures with captions inside; the first and third use `.tilt-l` / `.tilt-r` (1-degree tilt on wider screens, straightens on hover, no tilt under 640 px or reduced motion).
+3. First-meeting video: wash band, two-column feature. Left: accent bar, h2 "First meeting, 2026.", short blurb, link to `/newsletter`. Right: `.photo-frame` holding `<video>` with `controls`, `playsInline`, `preload="metadata"`, poster `/media/first-meeting-poster.jpg`, a centered teal play button overlay that calls `play()` and hides while playing (`onPlay`/`onPause`/`onEnded`), and the figcaption "First meeting, 2026." (chapter 4, section 9.4).
+4. `TeamGrid` ("Three leads, one bench."): 3-column portrait grid of active leads (photo `aspect-[4/5]`, `.role-pill` focus, name, one-sentence `hook`, "Read more +"). Clicking a card (whole card is a button with `aria-haspopup="dialog"`) opens one native `<dialog class="leader-dialog">` with the full bio and the "Show baby photo" toggle (`aria-pressed`, swaps the photo and alt text, label changes to "Show current photo"). Close button "Close bio", backdrop click, and Esc close it; focus returns to the card button. Inactive leads are filtered out.
+5. `WiderCircle`: "Outreach & volunteers" (two contributor cards with 1:1 framed photos and identical borders, role pill, name, contribution) and "Districts & sponsors" (two partner cards with logo, name, note, "Collected" tag; then sponsors or the "Be our first sponsor" card).
+6. `Testimonials` ("What school staff say"): one quote from Heather Brown, Executive Director of Technology Services, Alvin ISD (`aboutTestimonials` in `src/data/testimonials.js`); the component stacks more items if a second district sends one.
 
-**Newsletter (`/newsletter`)**: header, featured post (newest: large image, date, status tag, title, excerpt, "Read the article"), then "Earlier posts" rows with thumbnail, date, tag, title, excerpt, "Read".
+**Newsletter (`/newsletter`)**: header (no kicker), featured post (newest: framed cover with caption inside, date, status tag, title, excerpt, "Read the article"), then "Earlier posts" rows with thumbnail, date, tag, title, excerpt, "Read".
 
-**Newsletter post (`/newsletter/:slug`)**: "All posts" back link, date, status tag, h1, excerpt, cover image (skipped if the same image path appears in the body), Markdown body with `.prose-pdd` styling, footer with "Back to all posts" and a "Read next" link.
+**Newsletter post (`/newsletter/:slug`)**: "All posts" back link, date, status tag, h1, excerpt, cover image in a `.photo-frame` (skipped if the same image path appears in the body), Markdown body with `.prose-pdd` styling (article figures use the same photo frame), footer with "Back to all posts" and a "Read next" link.
 
-**Hardware (`/hardware`) section order**
+**Numbers (`/numbers`) section order** (renamed from Hardware)
 
-1. Header: kicker "Hardware", h1 "What we've collected.", summary line, "Last updated December 23, 2026".
-2. Value summary (wash band): two blocks, "Realistic cash value" $9,500 ("Very used / district-surplus resale") and "Retail replacement value" $27,000 ("Brand new / sealed retail replacement"), then `basisNote` (both totals are the low end of each estimate; estimates, not appraisals).
-3. Breakdown by item: table with 4 item rows (low-end total plus per-unit figure for used and retail) and a totals row ($9,500 / $27,000). Intro reads "100 units of each item. Each figure is the low-end total for all 100 units." The table scrolls horizontally inside an `overflow-x-auto` wrapper on small screens (`min-w-[640px]`).
-4. "Why the used range is tight": three notes (eBay fees, charger resale, grant vs. cash value) and the charger code note.
-5. "Where it came from": two batch rows with logos, models, details, "Collected" tags, dates.
-6. "Photo log": 4 photos (`hardwareGallery`) in a two-column grid with mono captions.
-7. Closing links: "Read the Klein ISD pickup story" and "Volunteer".
-8. Contact section + footer.
+1. Header (`hero-wash`): accent bar, h1 "Numbers", summary line (400 items, 200 laptops and 200 chargers from two districts), "Last updated December 23, 2026".
+2. Summary: `StatGrid` with 400 items collected, 200 laptops sourced, 2 school districts, and devices deployed "In progress" (compact value).
+3. "What we collected": three inventory cards from `inventoryCards` (`lg:grid-cols-3`), each with a `.photo-frame` (or `PhotoPlaceholder` labeled "Chargers" for the chargers card, whose caption reads "Photo coming soon: coiled Dell 65W and Lenovo 45W USB-C chargers."), district and count, name, spec chips, status tag, conservative used value with `each`, and the retail reference. Dell card photo `/photos/laptop-stacks.jpg`; Lenovo card photo `/news/klein-pickup-3.jpg`; chargers card photo `null` (placeholder). A line below states the totals: $9,500 used value, $27,000 retail replacement.
+4. "OS notes from the bench" (wash band): Dell Latitude 3130 spec chips, two cards - "Operating systems in testing" (Lubuntu, Linux Mint Xfce, ChromeOS, Raspberry Pi, mini Windows 11, each with an "In testing" tag) and "What we check" (cold boot time, memory with eight open browser tabs, Wi-Fi, trackpad, audio) plus the one-in-five parts note.
+5. "Where it came from": two batch cards (Alvin ISD, Klein ISD with logo, model, detail, "Collected" tag, date) beside a framed photo of `/photos/alvin-pickup-hand-truck.jpg` ("Moving the first stacks of Dell Latitude 3130s through the front hall."), and a text link "Read the Klein ISD pickup story" to `/newsletter/klein-isd-pickup`.
+6. "How we estimated these values": a single `<details>` accordion containing `basisNote`, the two `valueTotals` blocks ($9,500 realistic cash value, $27,000 retail replacement value), the three `valueNotes` rows (eBay fees and shipping, charger resale, grant and in-kind value), and the totals line.
 
-**Volunteer (`/volunteer`)**: header "Join the team"; left column lists the five interest areas (Hardware testing & bench setup; Build It, Keep It workshop mentoring; School district outreach & partnerships; Software tracking tools & data logging; Wherever the team needs help), notes about under-18 waivers and other ways to help; right column is the form: name, email, grade, school, parent/guardian email, availability, interest area (select), skills & experience, honeypot, Send button. Success and error states are built in. The footer contact section is hidden on this page.
+Removed from the old Hardware page: the charger code note (`24SOL9b`), the separate breakdown table, the "Why the used range is tight" wall, the photo log, and the closing link section. The `/hardware` URL redirects to `/numbers`.
+
+**Volunteer (`/volunteer`)**: header (`hero-wash`) "Join the team" and lead. Two-column body: left - `.photo-frame` `/photos/michelle-laughing.jpg` ("A lighter moment during a build session."), h2 "Where you can help", four role pills (Hardware Bench, Workshops, Outreach, Website), a paragraph, and "Other ways to help" with links to `/donate#contact`, email, and `/donate`. Right - form card with plain labeled fields (name, email, grade, school, parent/guardian email, availability), a required radio pill group "Where would you like to help?" (`name="interest_area"`, values `Hardware Bench`, `Workshops`, `Outreach`, `Website`) with a helper hint for the selected role, skills & experience textarea, honeypot `_gotcha`, error line, and submit button "Count me in" (no paper-plane icon). Success card "Thanks — we got it." with "Send another". No "About you" / "Your help" legends, no hairline bullet lists. The footer contact section is not on this page.
+
+**Donate (`/donate`)**: header (`hero-wash`) "Donate" and lead. Three option cards side by side (`lg:grid-cols-3`, equal height, buttons pinned to the bottom):
+
+1. "Chip in for parts": `.photo-frame` `/photos/alvin-pickup-trunk.jpg`, anchor chips `$5 charger`, `$15 battery`, `$25 SSD`, note "Gifts go through our fiscal sponsor, Hack Club Bank (HCB).", and a primary button. If `donate.hcbUrl` in `src/config.js` is set, the button reads "Chip in through HCB" and opens that URL in a new tab; while it is `null`, the button reads "Email us to chip in" and opens a mailto to `site.email` with subject "Chip in for parts".
+2. "Amazon wishlist": accent bar, copy, chips (Chargers, Batteries, SSDs, Cleaning supplies), button "Open the wishlist" to `donate.wishlistUrl`.
+3. "Donate laptops or drop-off": accent bar, copy, chips (Model, Count, Pickup location), email link, secondary button "Go to the contact form" (`#contact`).
+
+Below the cards, `section#contact` (wash band): h2 "Send us a note", paragraph with the wishlist link, "fiscally sponsored by HCB" line (linking https://hackclub.com/hcb), email link, and `<ContactForm />` (name, email, reason, message, button "Send message", success state "Thanks for reaching out.", "Want to help on the bench? Volunteer" link to `/volunteer`).
+
+**Not found (`*`)**: accent bar, h1 "That page isn't here.", one line of copy, buttons Home (`.btn-primary`), Numbers, and Donate (`.btn-secondary`). `noindex`, no canonical.

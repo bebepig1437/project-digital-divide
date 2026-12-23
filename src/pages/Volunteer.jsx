@@ -13,7 +13,7 @@ const roles = [
 ]
 
 const linkClass =
-  'font-medium text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+  'font-medium text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
 
 const pillBase =
   'inline-flex items-center rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.97] motion-reduce:transform-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand-teal peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface'
@@ -105,8 +105,8 @@ export default function Volunteer() {
               .
             </p>
             <Link
-              to="/donate"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+              to="/donate#contact"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
             >
               Donate or request a laptop
             </Link>

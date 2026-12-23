@@ -5,7 +5,7 @@ import { contributors, partners, sponsors } from '../data/contributors'
 const SPONSOR_TYPES = ['School', 'Business', 'Partner']
 
 const linkClass =
-  'inline-flex items-center gap-1 text-sm font-semibold text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40'
+  'inline-flex items-center gap-1 text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40'
 
 export default function WiderCircle() {
   return (

@@ -1,6 +1,6 @@
 # Clean Workshop Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Replace the warm "bench log" skin and duplicated page sections with the reviewed "Clean Workshop" design: one cool slate-to-teal palette in both themes, framed photos, a 5-section Home, a Numbers page, liquid-glass expandable leader cards on About, a human Volunteer form, and a Donate page.
 
@@ -46,14 +46,14 @@
 - Produces CSS variables `--c-canvas`, `--c-wash`, `--c-surface`, `--c-raised`, `--c-ink`, `--c-muted`, `--c-heading`, `--c-line`, `--c-focus`, `--c-frame-shadow`.
 - Produces component classes `.photo-frame`, `.stat-card`, `.leader-dialog`, `.role-pill`, `.btn-primary`, `.btn-secondary`, `.field-input`, `.status-tag`, `.status-done`, `.status-open`.
 
-- [ ] **Step 1:** Replace the `:root` and `.dark` token blocks in `src/index.css` with the values in the Global Constraints table. Light `--c-frame-shadow: 163 232 222`; dark `--c-frame-shadow: 26 92 117`.
-- [ ] **Step 2:** Rewrite `.btn-primary` (pill, brand teal, dark cyan with `text-canvas`), `.btn-secondary` (pill, `border-line`), `.field-input` (`bg-canvas`, `border-line`), `.status-done` (`bg-brand-teal text-white dark:bg-brand-cyan dark:text-canvas`), `.status-open` (`border border-line text-muted`). Delete `.kicker`.
-- [ ] **Step 3:** Add `.photo-frame` (`rounded-[14px] border-[1.5px] border-line bg-surface p-2 sm:p-2.5`; `box-shadow: 6px 6px 0 rgb(var(--c-frame-shadow))`; img/video `w-full rounded-[8px] object-cover`; figcaption `px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-ink`).
-- [ ] **Step 4:** Add `.stat-card` (`flex h-full flex-col items-start gap-2 rounded-[14px] border-[1.5px] border-line bg-surface/90 p-5 backdrop-blur-md sm:p-6`), `.role-pill` (`rounded-full bg-brand-pale/60 px-3 py-1 text-xs font-semibold text-brand-slate dark:bg-brand-cyan/15 dark:text-brand-cyan`), and `.leader-dialog` per the spec (light `rgba(255,255,255,0.65)`, dark `rgba(20,39,46,0.68)`, `backdrop-filter: blur(18px) saturate(160%)`, `1px solid rgba(255,255,255,0.5)`, teal radial backdrop, 220ms open animation; `prefers-reduced-transparency` and `prefers-contrast` fallbacks).
-- [ ] **Step 5:** Update the prose image rules (`.prose-pdd figure` uses the frame, `figcaption` sits inside) and the bullet color (`#278693` light, `#46C0A9` dark).
-- [ ] **Step 6:** Set theme-color to `#F7FBFA` (light) and `#0D1B20` (dark) in `index.html` and `src/hooks/useTheme.js`.
-- [ ] **Step 7:** Run `npm run build`. Expected: exit 0. In Playwright on `/`: `getComputedStyle(document.documentElement).getPropertyValue('--c-canvas')` is `247 251 250`; after adding `.dark` it is `13 27 32`.
-- [ ] **Step 8:** Commit: `git add src/index.css index.html src/hooks/useTheme.js && git commit -m "feat(design): unify light and dark around the brand teal palette"` (commit only when the user asks; skip otherwise).
+- [x] **Step 1:** Replace the `:root` and `.dark` token blocks in `src/index.css` with the values in the Global Constraints table. Light `--c-frame-shadow: 163 232 222`; dark `--c-frame-shadow: 26 92 117`.
+- [x] **Step 2:** Rewrite `.btn-primary` (pill, brand teal, dark cyan with `text-canvas`), `.btn-secondary` (pill, `border-line`), `.field-input` (`bg-canvas`, `border-line`), `.status-done` (`bg-brand-teal text-white dark:bg-brand-cyan dark:text-canvas`), `.status-open` (`border border-line text-muted`). Delete `.kicker`.
+- [x] **Step 3:** Add `.photo-frame` (`rounded-[14px] border-[1.5px] border-line bg-surface p-2 sm:p-2.5`; `box-shadow: 6px 6px 0 rgb(var(--c-frame-shadow))`; img/video `w-full rounded-[8px] object-cover`; figcaption `px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-ink`).
+- [x] **Step 4:** Add `.stat-card` (`flex h-full flex-col items-start gap-2 rounded-[14px] border-[1.5px] border-line bg-surface/90 p-5 backdrop-blur-md sm:p-6`), `.role-pill` (`rounded-full bg-brand-pale/60 px-3 py-1 text-xs font-semibold text-brand-slate dark:bg-brand-cyan/15 dark:text-brand-cyan`), and `.leader-dialog` per the spec (light `rgba(255,255,255,0.65)`, dark `rgba(20,39,46,0.68)`, `backdrop-filter: blur(18px) saturate(160%)`, `1px solid rgba(255,255,255,0.5)`, teal radial backdrop, 220ms open animation; `prefers-reduced-transparency` and `prefers-contrast` fallbacks).
+- [x] **Step 5:** Update the prose image rules (`.prose-pdd figure` uses the frame, `figcaption` sits inside) and the bullet color (`#278693` light, `#46C0A9` dark).
+- [x] **Step 6:** Set theme-color to `#F7FBFA` (light) and `#0D1B20` (dark) in `index.html` and `src/hooks/useTheme.js`.
+- [x] **Step 7:** Run `npm run build`. Expected: exit 0. In Playwright on `/`: `getComputedStyle(document.documentElement).getPropertyValue('--c-canvas')` is `247 251 250`; after adding `.dark` it is `13 27 32`.
+- [x] **Step 8:** Commit: `git add src/index.css index.html src/hooks/useTheme.js && git commit -m "feat(design): unify light and dark around the brand teal palette"` (commit only when the user asks; skip otherwise).
 
 ---
 
@@ -70,15 +70,15 @@
 - `StatGrid({ items, className })`: `items` is `Array<{ value: string, label: string }>`; renders `<ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">` of `.stat-card` items with value in `font-display text-4xl font-extrabold tabular-nums text-brand-teal dark:text-brand-cyan`, a `h-1 w-8 rounded-full bg-brand-pale dark:bg-brand-cyan/70` bar, and the label in `text-sm text-muted`.
 - `WhatWeDo()`: renders the wash band with the framed `/photos/joshua-working-laptop.jpg`, h2 "From pickup to a student's desk", the three route cards.
 
-- [ ] **Step 1:** Write `StatGrid.jsx` with the interface above.
-- [ ] **Step 2:** Rewrite `Home.jsx` hero: `<section>` with wash `bg-[linear-gradient(180deg,#EBF5F4_0%,#F7FBFA_75%)] dark:bg-[linear-gradient(180deg,#14272E_0%,#0D1B20_75%)]`; left column accent bar `h-1.5 w-16 rounded-full bg-gradient-to-r from-brand-slate to-brand-cyan`, h1 "Good laptops, back in students' hands." (keep `h1Ref` and `BirdPets`), current lead paragraph, CTAs `Volunteer` (`/volunteer`, `.btn-primary`) and `See the numbers` (`/numbers`, `.btn-secondary`); right column `.photo-frame` with `/news/klein-pickup-2.jpg` (`aspect-[3/2]`, width 800 height 533) and figcaption "The team with the loaded car after the Klein ISD pickup, December 2026."
-- [ ] **Step 3:** Add the impact bar directly under the hero using `StatGrid` with `400 items collected`, `200 laptops sourced`, `2 school districts`, `$12 unit cost per laptop` (values from `inventoryTotals` and `pilotStatus`).
-- [ ] **Step 4:** Write `WhatWeDo.jsx`: wash band `border-y border-line bg-wash`, `lg:grid-cols-[1.05fr_0.95fr]`; left `.photo-frame` photo `/photos/joshua-working-laptop.jpg` with caption "Joshua working through one of the Dell Latitudes."; right lead paragraph, three route cards (`rounded-[14px] border-[1.5px] border-line bg-surface p-5`): "Build It, Keep It", "Counselor referrals", "Community lending" with the existing descriptions.
-- [ ] **Step 5:** Add "Latest from the newsletter": `grid gap-5 sm:grid-cols-2`, each post a card linking to `/newsletter/${slug}` with `.photo-frame` image (`aspect-[3/2]`), date, status tag, h3, excerpt, and "Read the article" text pinned to the bottom.
-- [ ] **Step 6:** Add the action footer band: two cards - "Join the bench" + "Volunteer" button to `/volunteer`; "Donate parts or request a laptop" + "Donate or contact us" button to `/donate`.
-- [ ] **Step 7:** Change the Klein post frontmatter to `image: /news/klein-pickup-1.jpg` and `imageAlt: Four people holding laptops outside the Klein ISD warehouse` so the card no longer repeats the hero photo. Delete `GlassImpactLedger.jsx` and `HardwareAcceptanceMatrix.jsx`.
-- [ ] **Step 8:** Run `npm run build`. In Playwright at 1440 and 390 px: `/` has one h1, 5 top-level sections, no text "The ledger", all images `complete && naturalWidth > 0`, and `document.documentElement.scrollWidth <= innerWidth`. Expected: all pass.
-- [ ] **Step 9:** Commit: `git add ... && git commit -m "feat(home): cut the page to five sections with framed photos"`.
+- [x] **Step 1:** Write `StatGrid.jsx` with the interface above.
+- [x] **Step 2:** Rewrite `Home.jsx` hero: `<section>` with wash `bg-[linear-gradient(180deg,#EBF5F4_0%,#F7FBFA_75%)] dark:bg-[linear-gradient(180deg,#14272E_0%,#0D1B20_75%)]`; left column accent bar `h-1.5 w-16 rounded-full bg-gradient-to-r from-brand-slate to-brand-cyan`, h1 "Good laptops, back in students' hands." (keep `h1Ref` and `BirdPets`), current lead paragraph, CTAs `Volunteer` (`/volunteer`, `.btn-primary`) and `See the numbers` (`/numbers`, `.btn-secondary`); right column `.photo-frame` with `/news/klein-pickup-2.jpg` (`aspect-[3/2]`, width 800 height 533) and figcaption "The team with the loaded car after the Klein ISD pickup, December 2026."
+- [x] **Step 3:** Add the impact bar directly under the hero using `StatGrid` with `400 items collected`, `200 laptops sourced`, `2 school districts`, `$12 unit cost per laptop` (values from `inventoryTotals` and `pilotStatus`).
+- [x] **Step 4:** Write `WhatWeDo.jsx`: wash band `border-y border-line bg-wash`, `lg:grid-cols-[1.05fr_0.95fr]`; left `.photo-frame` photo `/photos/joshua-working-laptop.jpg` with caption "Joshua working through one of the Dell Latitudes."; right lead paragraph, three route cards (`rounded-[14px] border-[1.5px] border-line bg-surface p-5`): "Build It, Keep It", "Counselor referrals", "Community lending" with the existing descriptions.
+- [x] **Step 5:** Add "Latest from the newsletter": `grid gap-5 sm:grid-cols-2`, each post a card linking to `/newsletter/${slug}` with `.photo-frame` image (`aspect-[3/2]`), date, status tag, h3, excerpt, and "Read the article" text pinned to the bottom.
+- [x] **Step 6:** Add the action footer band: two cards - "Join the bench" + "Volunteer" button to `/volunteer`; "Donate parts or request a laptop" + "Donate or contact us" button to `/donate`.
+- [x] **Step 7:** Change the Klein post frontmatter to `image: /news/klein-pickup-1.jpg` and `imageAlt: Four people holding laptops outside the Klein ISD warehouse` so the card no longer repeats the hero photo. Delete `GlassImpactLedger.jsx` and `HardwareAcceptanceMatrix.jsx`.
+- [x] **Step 8:** Run `npm run build`. In Playwright at 1440 and 390 px: `/` has one h1, 5 top-level sections, no text "The ledger", all images `complete && naturalWidth > 0`, and `document.documentElement.scrollWidth <= innerWidth`. Expected: all pass.
+- [x] **Step 9:** Commit: `git add ... && git commit -m "feat(home): cut the page to five sections with framed photos"`.
 
 ---
 
@@ -97,11 +97,11 @@
 - `inventory.js` adds `inventoryCards: Array<{ id, name, district, count, status, specs: string[], used: { value, each }, retail: { value, each }, photo: string | null, photoAlt, photoCaption }>` and `bench: { machine, specs, checks, operatingSystems, note }`. Removes `chargerCodeNote` and `inventoryItems`.
 - `/numbers` route renders `Numbers`; `/hardware` renders `<Navigate to="/numbers" replace />`.
 
-- [ ] **Step 1:** Update `inventory.js` with the `inventoryCards` and `bench` exports from the spec (Dell card used 4000/retail 14000; Lenovo 4500/10000; chargers 1000/3000; photos `/photos/laptop-stacks.jpg`, `/news/klein-pickup-3.jpg`, `null`) and remove `chargerCodeNote` and `inventoryItems`.
-- [ ] **Step 2:** Write `Numbers.jsx`: header h1 "Numbers" + lead + "Last updated"; `StatGrid` with 400 items, 200 laptops, 2 districts, "In progress" (Devices deployed); inventory cards grid (`lg:grid-cols-3`) with `.photo-frame` or `PhotoPlaceholder` (`Photo needed: coiled Dell 65W and Lenovo 45W USB-C chargers`, `aspect-[4/3]`), specs list, district, count, status tag, `$X used value` / `$Y each`, and retail line; "Bench progress" band with OS chips (`In testing`) and the checks list; "Where it came from" with the two batch cards; `<details>` "How we estimated these values" containing `basisNote`, `valueNotes`, and totals `$9,500` / `$27,000`.
-- [ ] **Step 3:** Add the route + redirect in `App.jsx`; update `seo.js` (`numbers`, `donate`, `notFound`) and `generate-sitemap.mjs` (`/numbers`, `/donate` in place of `/hardware`). Delete `Hardware.jsx`.
-- [ ] **Step 4:** Run `npm run build` (regenerates `public/sitemap.xml` with 8 URLs). In Playwright: `/hardware` lands on `/numbers`; `/numbers` shows `$4,000`, `$4,500`, `$1,000` and totals `$9,500` / `$27,000`; no "24SOL9b"; no horizontal overflow at 390 px; details toggles open.
-- [ ] **Step 5:** Commit: `git add ... && git commit -m "feat(numbers): rename hardware page and show photo inventory cards"`.
+- [x] **Step 1:** Update `inventory.js` with the `inventoryCards` and `bench` exports from the spec (Dell card used 4000/retail 14000; Lenovo 4500/10000; chargers 1000/3000; photos `/photos/laptop-stacks.jpg`, `/news/klein-pickup-3.jpg`, `null`) and remove `chargerCodeNote` and `inventoryItems`.
+- [x] **Step 2:** Write `Numbers.jsx`: header h1 "Numbers" + lead + "Last updated"; `StatGrid` with 400 items, 200 laptops, 2 districts, "In progress" (Devices deployed); inventory cards grid (`lg:grid-cols-3`) with `.photo-frame` or `PhotoPlaceholder` (`Photo needed: coiled Dell 65W and Lenovo 45W USB-C chargers`, `aspect-[4/3]`), specs list, district, count, status tag, `$X used value` / `$Y each`, and retail line; "Bench progress" band with OS chips (`In testing`) and the checks list; "Where it came from" with the two batch cards; `<details>` "How we estimated these values" containing `basisNote`, `valueNotes`, and totals `$9,500` / `$27,000`.
+- [x] **Step 3:** Add the route + redirect in `App.jsx`; update `seo.js` (`numbers`, `donate`, `notFound`) and `generate-sitemap.mjs` (`/numbers`, `/donate` in place of `/hardware`). Delete `Hardware.jsx`.
+- [x] **Step 4:** Run `npm run build` (regenerates `public/sitemap.xml` with 8 URLs). In Playwright: `/hardware` lands on `/numbers`; `/numbers` shows `$4,000`, `$4,500`, `$1,000` and totals `$9,500` / `$27,000`; no "24SOL9b"; no horizontal overflow at 390 px; details toggles open.
+- [x] **Step 5:** Commit: `git add ... && git commit -m "feat(numbers): rename hardware page and show photo inventory cards"`.
 
 ---
 
@@ -119,12 +119,12 @@
 - `team.js` active leads gain `hook: string`; Michelle's `bio` becomes: "Michelle opened the district conversation that secured our first 100 laptops. She sent the first inquiry to Alvin ISD, stayed on it through four months of reviews until the board approved the transfer, and now writes grant narratives, runs social media, and designs the student build workshops."
 - `aboutTestimonials` holds one item (Heather Brown, "Rather than waiting for opportunities to come to her, she actively creates them. Her efforts reflect a level of maturity and leadership that is uncommon for someone her age.").
 
-- [ ] **Step 1:** Update `team.js`, `testimonials.js`, `photos.js`.
-- [ ] **Step 2:** Write `TeamGrid.jsx` per the spec and interface. Card markup: `<article className="group relative flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_rgb(var(--c-frame-shadow))]">` with a `rounded-[10px]` `aspect-[4/5]` photo, `.role-pill`, h3 name, hook, "Read more +", and an inset `<button className="absolute inset-0 rounded-[16px]" aria-haspopup="dialog" aria-label="Read more about ...">`.
-- [ ] **Step 3:** Rewrite `About.jsx`: header (no kicker), framed gallery strip (3 photos, `aspect-[4/5]`, first and third `sm:-rotate-1` / `sm:rotate-1`, `hover:rotate-0 motion-reduce:rotate-0 transition-transform`), video feature block (`lg:grid-cols-[0.9fr_1.1fr]`: h2 "First meeting, 2026." + short true blurb + framed `<video>` with centered play button overlay calling `videoRef.current.play()` and hiding on `onPlay`; keep required attributes), `<TeamGrid />`, `<WiderCircle />`, `<Testimonials items={aboutTestimonials} title="What school staff say" />`.
-- [ ] **Step 4:** Update `WiderCircle.jsx`: contributor photos in `aspect-square` `.photo-frame` images, cards `rounded-[16px] border-[1.5px] border-line bg-surface p-4`, identical on both; district rows as two cards.
-- [ ] **Step 5:** Run `npm run build`. Playwright on `/about`: 3 leader cards side by side at 1440 (one row) and stacked at 390; click first card -> dialog visible, has `backdrop-filter` containing `blur(18px)`, Esc closes and focus returns to the card button; baby toggle flips `alt` and `aria-pressed`; video keeps `controls`, poster, and the caption; one blockquote; all 14+ images load; no overflow.
-- [ ] **Step 6:** Commit: `git add ... && git commit -m "feat(about): restore glass leader cards and reframe video and gallery"`.
+- [x] **Step 1:** Update `team.js`, `testimonials.js`, `photos.js`.
+- [x] **Step 2:** Write `TeamGrid.jsx` per the spec and interface. Card markup: `<article className="group relative flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_rgb(var(--c-frame-shadow))]">` with a `rounded-[10px]` `aspect-[4/5]` photo, `.role-pill`, h3 name, hook, "Read more +", and an inset `<button className="absolute inset-0 rounded-[16px]" aria-haspopup="dialog" aria-label="Read more about ...">`.
+- [x] **Step 3:** Rewrite `About.jsx`: header (no kicker), framed gallery strip (3 photos, `aspect-[4/5]`, first and third `sm:-rotate-1` / `sm:rotate-1`, `hover:rotate-0 motion-reduce:rotate-0 transition-transform`), video feature block (`lg:grid-cols-[0.9fr_1.1fr]`: h2 "First meeting, 2026." + short true blurb + framed `<video>` with centered play button overlay calling `videoRef.current.play()` and hiding on `onPlay`; keep required attributes), `<TeamGrid />`, `<WiderCircle />`, `<Testimonials items={aboutTestimonials} title="What school staff say" />`.
+- [x] **Step 4:** Update `WiderCircle.jsx`: contributor photos in `aspect-square` `.photo-frame` images, cards `rounded-[16px] border-[1.5px] border-line bg-surface p-4`, identical on both; district rows as two cards.
+- [x] **Step 5:** Run `npm run build`. Playwright on `/about`: 3 leader cards side by side at 1440 (one row) and stacked at 390; click first card -> dialog visible, has `backdrop-filter` containing `blur(18px)`, Esc closes and focus returns to the card button; baby toggle flips `alt` and `aria-pressed`; video keeps `controls`, poster, and the caption; one blockquote; all 14+ images load; no overflow.
+- [x] **Step 6:** Commit: `git add ... && git commit -m "feat(about): restore glass leader cards and reframe video and gallery"`.
 
 ---
 
@@ -138,10 +138,10 @@
 - `roles = ['Hardware Bench', 'Workshops', 'Outreach', 'Website']` (module const). Controlled radio group `interest` (state) with `name="interest_area"`, `required`; labels styled as `.role-pill`-sized rounded-full pills with focus-within ring and selected `bg-brand-teal text-white dark:bg-brand-cyan dark:text-canvas`.
 - Submit button: `Count me in`; no `Send` icon import. Grade/School/Parent email fields keep the same `name` attributes (`grade_or_age`, `school`, `parent_email`, `availability`, `skills_experience`, `_gotcha`).
 
-- [ ] **Step 1:** Rewrite the left column: framed `/photos/michelle-laughing.jpg` ("A lighter moment during a build session."), h2 "Where you can help", the four role pills shown as a summary, short paragraph, waiver note, and link to `/donate#contact` for device donations/requests.
-- [ ] **Step 2:** Rewrite the form card: remove `fieldset`/`legend` ("About you", "Your help") and the `<hr>`; keep plain labeled fields; add the radio pill group; button "Count me in"; keep success and error states.
-- [ ] **Step 3:** Run `npm run build`. Playwright: `/volunteer` has no text "About you" or "Your help"; selecting "Workshops" pill and submitting with empty fields is blocked by validation; all four radios share `name="interest_area"`; no overflow at 390 px.
-- [ ] **Step 4:** Commit: `git add src/pages/Volunteer.jsx && git commit -m "feat(volunteer): replace the template form with role pills and a bench photo"`.
+- [x] **Step 1:** Rewrite the left column: framed `/photos/michelle-laughing.jpg` ("A lighter moment during a build session."), h2 "Where you can help", the four role pills shown as a summary, short paragraph, waiver note, and link to `/donate#contact` for device donations/requests.
+- [x] **Step 2:** Rewrite the form card: remove `fieldset`/`legend` ("About you", "Your help") and the `<hr>`; keep plain labeled fields; add the radio pill group; button "Count me in"; keep success and error states.
+- [x] **Step 3:** Run `npm run build`. Playwright: `/volunteer` has no text "About you" or "Your help"; selecting "Workshops" pill and submitting with empty fields is blocked by validation; all four radios share `name="interest_area"`; no overflow at 390 px.
+- [x] **Step 4:** Commit: `git add src/pages/Volunteer.jsx && git commit -m "feat(volunteer): replace the template form with role pills and a bench photo"`.
 
 ---
 
@@ -158,12 +158,12 @@
 - `Donate` page: header + three option cards + `<section id="contact">` with `<ContactForm />`.
 - `config.donate.hcbUrl` is `null`; the parts card button is `mailto:${site.email}?subject=Chip%20in%20for%20parts` while null, otherwise `href={donate.hcbUrl}` target `_blank` labeled "Chip in through HCB".
 
-- [ ] **Step 1:** Update `config.js`, `Navbar.jsx`, `Footer.jsx` (links include Numbers and Donate; light footer `bg-brand-slate`, dark `bg-[#0A161B]`; remove contact section and unused imports), `Layout.jsx`.
-- [ ] **Step 2:** Write `Donate.jsx`: h1 "Donate"; card 1 "Chip in for parts" with `.photo-frame` `/photos/alvin-pickup-trunk.jpg`, chips `$5 charger · $15 battery · $25 SSD`, HCB button; card 2 "Amazon wishlist" with "Open the wishlist" button (`config.donate.wishlistUrl`, `target="_blank" rel="noopener noreferrer"`); card 3 "Donate laptops or drop-off" with email link + "Go to the contact form" anchor `#contact`. Cards `flex h-full flex-col` with button pinned with `mt-auto`. Contact section: h2 "Send us a note", HCB sponsor line, email, `<ContactForm />`.
-- [ ] **Step 3:** Update `ContactForm.jsx`: remove paper-plane icon, button "Send message", card `rounded-[16px] border-[1.5px] border-line bg-surface`.
-- [ ] **Step 4:** Update `NotFound.jsx` links to Home, Numbers, Donate and remove kicker. Add `/donate` route in `App.jsx`.
-- [ ] **Step 5:** Run `npm run build`. Playwright: each route's nav has 6 items including Donate; on `/volunteer` there is no `#contact` section; `/donate#contact` exists and scrolls; `/donate` cards have equal heights at 1440 and stack at 390; three cards; no overflow.
-- [ ] **Step 6:** Commit: `git add ... && git commit -m "feat(donate): add donate page and move the contact form off the footer"`.
+- [x] **Step 1:** Update `config.js`, `Navbar.jsx`, `Footer.jsx` (links include Numbers and Donate; light footer `bg-brand-slate`, dark `bg-[#0A161B]`; remove contact section and unused imports), `Layout.jsx`.
+- [x] **Step 2:** Write `Donate.jsx`: h1 "Donate"; card 1 "Chip in for parts" with `.photo-frame` `/photos/alvin-pickup-trunk.jpg`, chips `$5 charger · $15 battery · $25 SSD`, HCB button; card 2 "Amazon wishlist" with "Open the wishlist" button (`config.donate.wishlistUrl`, `target="_blank" rel="noopener noreferrer"`); card 3 "Donate laptops or drop-off" with email link + "Go to the contact form" anchor `#contact`. Cards `flex h-full flex-col` with button pinned with `mt-auto`. Contact section: h2 "Send us a note", HCB sponsor line, email, `<ContactForm />`.
+- [x] **Step 3:** Update `ContactForm.jsx`: remove paper-plane icon, button "Send message", card `rounded-[16px] border-[1.5px] border-line bg-surface`.
+- [x] **Step 4:** Update `NotFound.jsx` links to Home, Numbers, Donate and remove kicker. Add `/donate` route in `App.jsx`.
+- [x] **Step 5:** Run `npm run build`. Playwright: each route's nav has 6 items including Donate; on `/volunteer` there is no `#contact` section; `/donate#contact` exists and scrolls; `/donate` cards have equal heights at 1440 and stack at 390; three cards; no overflow.
+- [x] **Step 6:** Commit: `git add ... && git commit -m "feat(donate): add donate page and move the contact form off the footer"`.
 
 ---
 
@@ -174,12 +174,12 @@
 - Modify: `HANDOFF.md`, `docs/handoff/02-design-and-system.md`, `docs/handoff/03-data-and-seo.md`, `docs/handoff/04-photos-and-video.md`
 - Test: full build + Playwright sweep
 
-- [ ] **Step 1:** Update `Newsletter.jsx` and `NewsletterPost.jsx` to use `.photo-frame` for cover and card images and remove the kicker; keep prose image frames via CSS.
-- [ ] **Step 2:** Replace remaining `border-line/10|15|20|25|30` structural borders with `border-line` and remove dead `kicker` classes.
-- [ ] **Step 3:** Update docs: routes table, design system tokens, data model (`inventoryCards`, `bench`, no `chargerCodeNote`), photo usage, and add a changelog line for this pass. Add the HCB giving URL and valuation-sheet decision to the open items.
-- [ ] **Step 4:** Run `npm run build`. Expected: exit 0 and `sitemap.xml` has 8 URLs (`/numbers` and `/donate`, no `/hardware`).
-- [ ] **Step 5:** Playwright sweep over `/`, `/about`, `/newsletter`, `/newsletter/klein-isd-pickup`, `/newsletter/welcome`, `/numbers`, `/volunteer`, `/donate`, `/not-found`: one h1 each, no broken images, no horizontal overflow at 1440 and 390 px; toggle dark mode and confirm `--c-canvas` swaps; no console errors.
-- [ ] **Step 6:** Commit: `git add ... && git commit -m "chore: finish clean workshop pass and update handoff docs"`.
+- [x] **Step 1:** Update `Newsletter.jsx` and `NewsletterPost.jsx` to use `.photo-frame` for cover and card images and remove the kicker; keep prose image frames via CSS.
+- [x] **Step 2:** Replace remaining `border-line/10|15|20|25|30` structural borders with `border-line` and remove dead `kicker` classes.
+- [x] **Step 3:** Update docs: routes table, design system tokens, data model (`inventoryCards`, `bench`, no `chargerCodeNote`), photo usage, and add a changelog line for this pass. Add the HCB giving URL and valuation-sheet decision to the open items.
+- [x] **Step 4:** Run `npm run build`. Expected: exit 0 and `sitemap.xml` has 8 URLs (`/numbers` and `/donate`, no `/hardware`).
+- [x] **Step 5:** Playwright sweep over `/`, `/about`, `/newsletter`, `/newsletter/klein-isd-pickup`, `/newsletter/welcome`, `/numbers`, `/volunteer`, `/donate`, `/not-found`: one h1 each, no broken images, no horizontal overflow at 1440 and 390 px; toggle dark mode and confirm `--c-canvas` swaps; no console errors.
+- [x] **Step 6:** Commit: `git add ... && git commit -m "chore: finish clean workshop pass and update handoff docs"`.
 
 ## Execution notes
 

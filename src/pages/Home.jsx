@@ -141,7 +141,7 @@ export default function Home() {
             </div>
             <Link
               to="/newsletter"
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
             >
               All posts
               <ArrowRight size={14} aria-hidden="true" />
@@ -184,13 +184,13 @@ export default function Home() {
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-teal dark:group-hover:text-brand-cyan">
+                      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-slate dark:group-hover:text-brand-cyan">
                         {post.title}
                       </h3>
                       <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                         {post.excerpt}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-teal dark:text-brand-cyan">
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-slate dark:text-brand-cyan">
                         Read the article
                         <ArrowRight
                           size={14}

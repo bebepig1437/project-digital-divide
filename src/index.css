@@ -117,7 +117,7 @@
   }
 
   .status-done {
-    @apply bg-brand-teal text-white dark:bg-brand-cyan dark:text-canvas;
+    @apply bg-brand-slate text-white dark:bg-brand-cyan dark:text-canvas;
   }
 
   .status-open {
@@ -274,7 +274,7 @@
   }
 
   .prose-pdd a {
-    @apply font-medium text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors
+    @apply font-medium text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors
       hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan;
   }
 

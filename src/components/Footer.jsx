@@ -28,7 +28,7 @@ export default function Footer() {
             Student-led in Pearland, Texas. Retired school laptops, fixed up and placed with students across
             Greater Houston at no cost to families.
           </p>
-          <p className="mt-2 text-sm text-white/60">Fiscally sponsored by HCB.</p>
+          <p className="mt-2 text-sm text-white/80">Fiscally sponsored by HCB.</p>
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-2.5 text-sm">
@@ -61,8 +61,8 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="border-t border-white/15">
-        <div className="container-content flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/20">
+        <div className="container-content flex flex-col gap-2 py-5 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Project Digital Divide.</p>
           <p>Pearland, Texas · Houston area</p>
         </div>

@@ -1,6 +1,6 @@
 # Project Digital Divide - Website Handoff
 
-Last updated: December 23, 2026 (after the first Vercel production deploy from the new org repo)
+Last updated: December 23, 2026 (after the "Clean Workshop" design pass)
 
 - Repo: https://github.com/projectdigitaldivide/website (owner: `projectdigitaldivide` organization, public)
 - Live site: https://www.projectdigitaldivide.org (canonical host). https://projectdigitaldivide.org redirects (HTTP 308) to `www`.
@@ -13,7 +13,7 @@ This is the handoff for the website. Read it before changing anything. It is the
 ## Chapters
 
 1. [Project facts, stack, routes, and pages](docs/handoff/01-project-and-pages.md)
-2. [Design direction ("The bench log") and design system](docs/handoff/02-design-and-system.md)
+2. [Design direction ("Clean Workshop") and design system](docs/handoff/02-design-and-system.md)
 3. [Editing content and data, and SEO](docs/handoff/03-data-and-seo.md)
 4. [Photos, media, and the first-meeting video](docs/handoff/04-photos-and-video.md)
 5. [Work history, checks, open items, conventions, file map](docs/handoff/05-history-checks-open-items.md)
@@ -22,53 +22,55 @@ This is the handoff for the website. Read it before changing anything. It is the
 
 | Item | Value |
 | --- | --- |
-| Default branch on GitHub | `main` - holds the December redesign, the SEO fixes, the first-meeting video, these docs, and the post-merge housekeeping |
-| Latest code commit | `16c56cf` - `chore: trigger Vercel production deploy` (empty commit, December 23, 2026 15:08 UTC). This handoff rewrite is the next commit on `main`. |
-| Branches on GitHub | `main` only. `freebuff/1ee9c8d570a6b5ee50db09bd` was merged by PR #2 and deleted on December 23, 2026 |
-| Pull requests | PR #1 and PR #2 both merged. No open PRs. |
-| Production deployment | Vercel production deploy for `16c56cf` created 2026-12-23 15:08:49 UTC; live HTML updated 15:09:03 UTC |
-| Live site content | New design confirmed live: new page title and hashed JS/CSS bundles, video served as `video/mp4` |
-| Working tree | Clean after the docs commit |
-| Current docs | `HANDOFF.md` + 5 chapters in `docs/handoff/` |
+| Default branch on GitHub | `main` - holds the December design passes, the SEO fixes, the first-meeting video, the hand truck photo, the Search Console token, these docs, and the clean workshop pass |
+| Latest state | The clean workshop pass is on `main` (last pushed merge of that pass: `240fc24`; follow-up polish edits in the working tree are recorded in the changelog). No branch was invented for it. |
+| Branches on GitHub | `main` only. Session working branches, including `freebuff/5d956d327c560313e63e9e05` and `freebuff/1ee9c8d570a6b5ee50db09bd`, were merged and deleted on December 23, 2026 |
+| Pull requests | PR #1 through PR #4 merged. No open PRs. |
+| Production deployment | Vercel production deploy for `16c56cf` created 2026-12-23 15:08:49 UTC; later commits on `main` deploy on push. The clean workshop pass has not been checked on the live domain (see Checks). |
+| Live site content | At last live check: earlier December design live; the clean workshop pass (new palette, `/numbers`, `/donate`) is newer than that check |
+| Current docs | `HANDOFF.md` + 5 chapters in `docs/handoff/`; plan and spec in `docs/superpowers/` |
 
 ### Where things stand
 
 The repo moved from `bebepig1437/project-digital-divide` to the organization `projectdigitaldivide/website` on December 23, 2026. GitHub redirects the old URL, so an old local `origin` still works, but new clones should use the org URL.
 
-PR #2 (`https://github.com/projectdigitaldivide/website/pull/2`) merged the redesign branch into `main` at merge commit `710323d`. PR #1's two commits were merged into `main`'s history at `1cc4931` (their file changes were already on `main` as `6a4e5d3` and `a364ec4`, so the file tree did not change). The Freebuff branch was deleted from GitHub; only `main` remains.
+PR #2 merged the December "bench log" redesign into `main` at merge commit `710323d`. PR #3 added the missing 13th LinkedIn photo (the hand truck photo) and the photo album at `public/photos/README.md`; PR #4 put the hand truck photo on the Hardware photo log and the Welcome post. The Search Console token was replaced with the real one in `index.html` (`dab6131`).
 
-After the repo move, Vercel stopped deploying new commits. The Vercel project was reconnected to `projectdigitaldivide/website`, and a new push was needed to start a build. The empty commit `16c56cf` triggered the production deployment on December 23, 2026 at 15:08 UTC, and the new design went live at 15:09 UTC.
+The **clean workshop pass** replaced the warm bench-log skin with one cool slate-to-teal palette in both themes, framed photos, a five-section Home, a new **Numbers** page (`/numbers`, with `/hardware` redirecting to it), a new **Donate** page (`/donate`) that now hosts the contact form (`#contact`), liquid-glass expandable leader cards on About, and a rebuilt Volunteer form. The old "ledger" and stacked hairline lists are gone. Full history is in chapter 5, section 10.
 
-The first-meeting video arrived through Google Drive and is on the About page (chapter 4, section 9.4). The raw `.mov` is not in the repo. Open items are listed below and in chapter 5.
+The first-meeting video is on the About page as a two-column feature with a centered play button (chapter 4, section 9.4). The raw `.mov` is not in the repo. Open items are listed below and in chapter 5.
 
 ## The one-paragraph summary
 
-Project Digital Divide is a student-run laptop program in Pearland, Texas. The site is a React 18 + Vite 5 + Tailwind 3.4 single-page app deployed on Vercel. It has a Markdown newsletter, a Hardware page that documents 400 collected items and their low-end value ($9,500 used / $27,000 retail replacement), and contact and volunteer forms that email the team through a Resend-backed Vercel function. In December 2026 the site was rebuilt around a "bench log" design direction: warm paper canvas, deep slate ink, one teal accent from the logo, three typefaces (Bricolage Grotesque for display, Instrument Sans for body, IBM Plex Mono for data and captions), hairline rules instead of cards, and real photos from the project's pickups and build sessions with plain captions. The About page also carries a 32-second first-meeting video between the photo strip and the team section. Every title follows `<Page> | Project Digital Divide`, every page has its own description, and `src/lib/seo.js` + `src/components/Seo.jsx` are the single source for page metadata.
+Project Digital Divide is a student-run laptop program in Pearland, Texas. The site is a React 18 + Vite 5 + Tailwind 3.4 single-page app deployed on Vercel. It has a Markdown newsletter, a **Numbers** page (`/numbers`) that documents 400 collected items, the operating systems tested on the bench, and low-end value estimates ($9,500 used / $27,000 retail replacement), a **Donate** page (`/donate`) with three ways to help plus the contact form, a Volunteer form, and About/team pages. In December 2026 the site moved to the **Clean Workshop** direction: a cool off-white (`#F7FBFA`) and deep slate (`#0D1B20`) pair in light and dark mode, brand teals (`#1A5C75`, `#278693`, `#46C0A9`, `#A3E8DE`) on buttons, stats, borders, and hero accents, framed "printed bench photo" images with hard teal offset shadows, real photos with plain captions, and liquid-glass expandable leader cards on About. The three typefaces stay Bricolage Grotesque (display), Instrument Sans (body), and IBM Plex Mono (data, dates). The About page also carries the 32-second first-meeting video. Every title follows `<Page> | Project Digital Divide`, every page has its own description, and `src/lib/seo.js` + `src/components/Seo.jsx` are the single source for page metadata.
 
 ## Project facts (use only real facts)
 
 - **Who:** student-run laptop program in Pearland, Texas, serving Greater Houston. Active leads: Michelle Truong (Narrative & Workshops), Joseph Hu (Operations & Web), Joshua de Leon (Hardware & Systems). Inactive leads kept in `src/data/team.js` with `active: false`: Sahil Mohammed, Kaleb Wu. Wider circle: Evelyn Kamal (Klein ISD Outreach Lead), Rico de Leon (parent volunteer). Sponsors list is empty; the page shows "Be our first sponsor".
 - **What:** students collect laptops retired by school districts, install an OS, basic tools, and guardrails, and get devices to students at no cost to families. Three placement models: Build It, Keep It workshops, counselor referrals through school staff, and a community lending library.
-- **Collected hardware:** Alvin ISD - 100 Dell Latitude 3130 laptops (4 GB RAM) and 100 Dell 65W USB-C chargers (first batch, 2026). Klein ISD - 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers (second batch, December 2026).
+- **Collected hardware:** Alvin ISD - 100 Dell Latitude 3130 laptops (Intel Pentium Silver, 4 GB single-channel RAM, 128 GB SSD) and 100 Dell 65W USB-C chargers (first batch, 2026). Klein ISD - 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers (second batch, December 2026).
 - **Totals:** 400 items from 2 districts (200 laptops and 200 chargers). Pilot status: 200 laptops sourced, $12 unit cost per laptop, devices deployed "In progress", workshops run "In progress". Inventory last updated December 23, 2026.
-- **Value (low-end estimates, not appraisals):** $9,500 used resale value and $27,000 retail replacement value. The breakdown table and per-unit figures live in `src/data/inventory.js` (chapter 3).
-- **Fiscal sponsor:** HCB (https://hackclub.com/hcb). The project is not itself a 501(c)(3), so the JSON-LD does not declare `nonprofitStatus` (removed in `a9c7065`).
-- **Socials:** Instagram https://www.instagram.com/projectdigitaldivide/ ; GitHub https://github.com/projectdigitaldivide/website ; Amazon wishlist link in the contact section (`id="contact"`). Email: projectdigitaldivide.org@gmail.com.
+- **Value (low-end estimates, not appraisals):** $9,500 used resale value and $27,000 retail replacement value. The three photo inventory cards and per-unit figures live in `src/data/inventory.js` (chapter 3). The research memo blocks and the charger code note (`24SOL9b`) were removed from the public site.
+- **Bench notes:** OSes in testing on the Dell Latitude 3130: Lubuntu, Linux Mint Xfce, ChromeOS, Raspberry Pi, mini Windows 11. Checks: cold boot time, memory with eight open browser tabs, Wi-Fi, trackpad, audio. "About one in five machines needs a minor part swapped. The rest need software." (`bench` in `src/data/inventory.js`).
+- **Fiscal sponsor:** HCB (https://hackclub.com/hcb). The project is **not** itself a 501(c)(3); it is fiscally sponsored by HCB. The JSON-LD does not declare `nonprofitStatus` (removed in `a9c7065`). Keep sponsor copy as "fiscally sponsored by HCB".
+- **Socials:** Instagram https://www.instagram.com/projectdigitaldivide/ ; GitHub https://github.com/projectdigitaldivide/website ; Amazon wishlist link in `src/config.js` (`donate.wishlistUrl`) and on `/donate`. Email: projectdigitaldivide.org@gmail.com.
 - **Never invent** numbers, quotes, specs, events, photos, or partner names.
 
 ## Routes and pages
 
 | Route | Page file | Title | Purpose |
 | --- | --- | --- | --- |
-| `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | Hero with perched birds, mission, ledger, bench/placement, photo roll, districts, latest posts, volunteer call |
-| `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Team, photo strip, first-meeting video, leads, wider circle, school staff quotes |
+| `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | 5 sections: hero, impact stats, what we do + three routes, latest 2 posts, action footer |
+| `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Header, framed photo strip, first-meeting video feature, glass leader cards, wider circle, school staff quote |
 | `/newsletter` | `src/pages/Newsletter.jsx` | Newsletter \| Project Digital Divide | Featured post plus earlier posts |
 | `/newsletter/:slug` | `src/pages/NewsletterPost.jsx` | `<Post title>` \| Project Digital Divide | Markdown article; unknown slug shows "Post not found" with noindex |
-| `/hardware` | `src/pages/Hardware.jsx` | Hardware \| Project Digital Divide | Value summary, breakdown table, value notes, districts, photo log |
-| `/volunteer` | `src/pages/Volunteer.jsx` | Volunteer \| Project Digital Divide | Interest areas and volunteer form (contact section hidden here) |
-| `*` | `src/pages/NotFound.jsx` | Page not found \| Project Digital Divide | 404 page with noindex and links to Home, Hardware, Newsletter |
+| `/numbers` | `src/pages/Numbers.jsx` | Numbers \| Project Digital Divide | 4-stat summary, photo inventory cards, OS bench notes, where it came from, value-method accordion |
+| `/hardware` | redirect (no page) | - | `<Navigate to="/numbers" replace />`; old bookmarks land on Numbers |
+| `/volunteer` | `src/pages/Volunteer.jsx` | Volunteer \| Project Digital Divide | Bench photo, role pills, volunteer form with role radio pills |
+| `/donate` | `src/pages/Donate.jsx` | Donate \| Project Digital Divide | Three ways to help plus the "Send us a note" contact section (`#contact`) |
+| `*` | `src/pages/NotFound.jsx` | Page not found \| Project Digital Divide | 404 page with noindex and links to Home, Numbers, Donate |
 
-Global chrome (`src/components/Layout.jsx`): skip link, sticky `Navbar`, `<main id="main">`, `Footer` (with the contact section above it on every page except `/volunteer`), a fixed `.grain` overlay, and scroll-to-top/hash handling. There is no `/contact` route; contact is the section with `id="contact"`. Full section-by-section page descriptions are in chapter 1, section 4.
+Global chrome (`src/components/Layout.jsx`): skip link, sticky `Navbar` (links: Home, About, Newsletter, Numbers, Donate; theme toggle; Volunteer button), `<main id="main">`, `Footer` (links: Home, About, Newsletter, Numbers, Volunteer, Donate; no contact form), a fixed `.grain` overlay, and scroll-to-top/hash handling. The contact form lives only on `/donate` in the section with `id="contact"`; links elsewhere point to `/donate#contact`. There is no `/contact` route. Full section-by-section page descriptions are in chapter 1, section 4.
 
 ## Tech stack and project layout
 
@@ -81,25 +83,28 @@ Global chrome (`src/components/Layout.jsx`): skip link, sticky `Navbar`, `<main 
 Top-level layout:
 
 ```
-index.html            Head defaults, theme pre-paint script, fonts, JSON-LD
+index.html            Head defaults, theme pre-paint script, fonts, JSON-LD, Search Console token
 src/main.jsx          HelmetProvider + BrowserRouter + App
-src/App.jsx           Routes
-src/pages/            Home, About, Newsletter, NewsletterPost, Hardware, Volunteer, NotFound
-src/components/       Navbar, Footer, Layout, ContactForm, Seo, GlassImpactLedger,
-                      HardwareAcceptanceMatrix, TeamHorizonExpander, WiderCircle,
-                      Testimonials, ThemeToggle, Reveal, ErrorBoundary, PhotoPlaceholder,
+src/App.jsx           Routes (/numbers, /hardware redirect, /donate)
+src/pages/            Home, About, Newsletter, NewsletterPost, Numbers, Volunteer, Donate, NotFound
+src/components/       Navbar, Footer, Layout, ContactForm, Seo, StatGrid, WhatWeDo, TeamGrid,
+                      WiderCircle, Testimonials, ThemeToggle, Reveal, ErrorBoundary, PhotoPlaceholder,
                       BirdPets/ (decorative perched birds with own README)
 src/data/             inventory.js, photos.js, team.js, contributors.js, testimonials.js, metrics.js (unused)
 src/content/posts/    Klein ISD pickup + welcome Markdown posts
 src/lib/              seo.js (titles/descriptions), posts.js (Markdown loader)
 src/hooks/            useTheme.js, useInView.js, useCountUp.js (unused)
-src/index.css         Tokens, shared classes, prose styles, grain, bird animations
+src/index.css         Tokens, shared classes, photo frames, glass dialog, prose styles, grain, bird animations
 api/submit.js         Contact + volunteer email handler (Resend)
 scripts/              generate-sitemap.mjs
-public/               logo files, photos/, news/, team/, partners/, media/, robots.txt, sitemap.xml
+public/               logo files, photos/ (album README), news/, team/, partners/, media/, robots.txt, sitemap.xml
 docs/handoff/         Handoff chapters 1-5
+docs/superpowers/     Clean Workshop spec + implementation plan
 vercel.json           SPA rewrites (all non-/api paths -> /index.html)
 ```
+
+Deleted in the clean workshop pass: `src/components/GlassImpactLedger.jsx`, `src/components/HardwareAcceptanceMatrix.jsx`, `src/components/TeamHorizonExpander.jsx`, `src/pages/Hardware.jsx`.
+Added: `src/components/StatGrid.jsx`, `src/components/WhatWeDo.jsx`, `src/components/TeamGrid.jsx`, `src/pages/Numbers.jsx`, `src/pages/Donate.jsx`.
 
 The full file map with the role of every file is in chapter 5, section 14.
 
@@ -107,39 +112,44 @@ The full file map with the role of every file is in chapter 5, section 14.
 
 - Repo: `projectdigitaldivide/website` (organization `projectdigitaldivide`), public, default branch `main`, branch protection off (direct pushes work; PRs are the normal path).
 - The repo was transferred from `bebepig1437/project-digital-divide`. GitHub redirects the old URL for git operations, so a clone with the old `origin` URL still fetches and pushes. To point a clone at the new URL: `git remote set-url origin https://github.com/projectdigitaldivide/website.git`.
-- Only `main` exists on GitHub. The working branch `freebuff/1ee9c8d570a6b5ee50db09bd` was deleted on December 23, 2026 after PR #2 merged. `refs/pull/1/head` and `refs/pull/2/head` still exist on GitHub for historical reference.
-- PR #1 (`content(blog): Add blogpost for Klein`) was merged into `main` through rebased copies `6a4e5d3` and `a364ec4`. On December 23, 2026, merge commit `1cc4931` brought the original PR #1 commits (`4fc6975` and `921942a`) into `main`'s history. No files changed in that merge.
-- The empty commit `16c56cf` was made to trigger a Vercel production build after reconnecting the project. It has no file changes.
+- Only `main` exists on GitHub. Merged session branches (including `freebuff/1ee9c8d570a6b5ee50db09bd` and `freebuff/5d956d327c560313e63e9e05`) were deleted locally and on GitHub on December 23, 2026. Work directly on `main`; do not leave session branches behind.
+- PR #1 (`content(blog): Add blogpost for Klein`) was merged into `main` through rebased copies `6a4e5d3` and `a364ec4`. Merge commit `1cc4931` brought the original PR #1 commits (`4fc6975` and `921942a`) into `main`'s history. No files changed in that merge.
+- PR #3 added `alvin-pickup-hand-truck.jpg` and `public/photos/README.md`; PR #4 used the hand truck photo in the Welcome post and the old Hardware photo log. `dab6131` replaced the Search Console placeholder with the real token.
 
 Recent history (newest first):
 
 | Commit | Date (UTC) | What it does |
 | --- | --- | --- |
-| `16c56cf` | 2026-12-23 15:08 | `chore: trigger Vercel production deploy` (empty commit; started the production build that made the redesign live) |
+| `240fc24` | 2026-12-23 | Merge the clean workshop pass into `main` (palette, Home rebuild, Numbers, Donate, About glass cards, Volunteer, framed photos) |
+| `cf392c4` | 2026-12-23 | Drop legacy alpha borders from ErrorBoundary and PhotoPlaceholder |
+| `bed0aa0` | 2026-12-23 | Clean workshop implementation commit on the session branch |
+| `dc65793` | 2026-12-23 | Merge PR #4: hand truck photo on Hardware page and Welcome post |
+| `8e6ea61` | 2026-12-23 | Merge PR #3: missing LinkedIn photo and photo album |
+| `dab6131` | 2026-12-23 | Set the real Google Search Console verification token |
+| `16c56cf` | 2026-12-23 15:08 | `chore: trigger Vercel production deploy` (empty commit) |
 | `1cc4931` | 2026-12-23 14:42 | Merge PR #1 commits (`4fc6975`, `921942a`) into `main`; tree unchanged |
-| `710323d` | 2026-12-23 04:40 | Merge PR #2: redesign, fixes, and first-meeting video |
+| `710323d` | 2026-12-23 04:40 | Merge PR #2: bench-log redesign, fixes, and first-meeting video |
 | `4ea8e16` | 2026-12-23 04:40 | Docs update for the video, fixes, and PR merge |
 | `7b51fc1` | 2026-12-23 04:34 | First-meeting video on the About page |
 | `a9c7065` | 2026-12-23 03:43 | Remove incorrect 501(c)(3) status from JSON-LD |
 | `7c00f88` | 2026-12-23 03:42 | Point footer and JSON-LD repo links at the org repo |
 | `255e237` | 2026-12-23 03:03 | Redesign pages around the hardware ledger and photo log |
-| `dbbf1b6` | 2026-12-23 03:03 | Handoff docs committed to `main` (first version) |
 | `a364ec4` | 2026-12-23 00:43 | Klein ISD pickup article with photos (PR #1, rebased) |
-| `6a4e5d3` | 2026-12-22 22:58 | Pilot laptop count to 200 from Alvin and Klein ISD (PR #1, rebased) |
-| `de8c87c` | 2026-12-19 | Contributor count refresh |
+| `6a4e5d3` | 2026-12-22 22:58 | Pilot laptop count to 200 from Alvin and Klein ISD (PR #1) |
 
 ## Hosting, domain, and deployment
 
 The site is hosted on Vercel.
 
-- **Project git connection:** `projectdigitaldivide/website`, production branch `main`. Root directory is the repo root (default). Build command is `npm run build` from `package.json`; output is `dist/`. `vercel.json` rewrites every path except `/api/*` to `/index.html` (single-page app), so deep links like `/hardware` work on refresh. A side effect: an unknown URL returns HTTP 200 with the noindex 404 page, not HTTP 404.
+- **Project git connection:** `projectdigitaldivide/website`, production branch `main`. Root directory is the repo root (default). Build command is `npm run build` from `package.json`; output is `dist/`. `vercel.json` rewrites every path except `/api/*` to `/index.html` (single-page app), so deep links like `/numbers` work on refresh. A side effect: an unknown URL returns HTTP 200 with the noindex 404 page, not HTTP 404.
 - **How a deploy happens:** push (or merge) to `main` -> Vercel receives the GitHub webhook -> builds the site -> creates a Production deployment -> switches the domain to it. Preview deployments happen for pull request branches. Check GitHub deployments at `https://github.com/projectdigitaldivide/website/deployments` or via the API.
 - **December 23 deploy incident:** after the repo moved to the `projectdigitaldivide` organization, Vercel stopped creating deployments. The live site stayed on the old Production deployment from `a364ec4` (December 23, 01:52 UTC) even though `main` had PR #2. Reconnecting the Vercel project to `projectdigitaldivide/website` did not deploy by itself; a new push was required. The empty commit `16c56cf` was pushed to `main` at 15:08 UTC. Vercel created a Production deployment for `16c56cf` at 15:08:49 UTC, and the live HTML updated at 15:09:03 UTC.
 - **Verified live after that deploy (December 23, 2026):**
-  - `https://www.projectdigitaldivide.org/` returns 200 with the new title `Project Digital Divide | Student-Run Laptop Program in Pearland, TX` and new hashed assets (`/assets/index-yj1_pYZv.js`, `/assets/index-COL22Ovo.css`).
+  - `https://www.projectdigitaldivide.org/` returns 200 with the title `Project Digital Divide | Student-Run Laptop Program in Pearland, TX` and hashed JS/CSS bundles.
   - `https://projectdigitaldivide.org/` returns 308 to `https://www.projectdigitaldivide.org/`.
   - `/media/first-meeting.mp4` returns 200 with `content-type: video/mp4` and 9,174,510 bytes; `/media/first-meeting-poster.jpg` returns 200 with `content-type: image/jpeg`.
   - `/about` returns 200 (the SPA fallback serves the app for all page routes).
+- **The clean workshop pass has not been checked on the live domain.** After pushing to `main`, confirm the new deploy serves `/numbers`, `/donate`, the `/hardware` redirect, and the new palette.
 - **If the site looks old after a push:** open the Vercel dashboard for the site's project -> Deployments and check that the latest deployment is a Production one for your commit. If no new deployment exists, check Settings -> Git: the connected repository must be `projectdigitaldivide/website` and the production branch `main`, and the Vercel GitHub app must have access to the `projectdigitaldivide` organization. If the repo was connected through a new Vercel project, add `www.projectdigitaldivide.org` and `projectdigitaldivide.org` to that project under Settings -> Domains (and remove them from the old project); the domain follows the project, not the repo. You can also open the latest deployment -> Redeploy. Remember that docs-only or empty commits still trigger a full build.
 - **Custom domain and DNS (checked December 23, 2026):**
   - `www.projectdigitaldivide.org` -> CNAME `0c5ef831ff284cc9.vercel-dns-017.com` (Vercel DNS target), resolves to Vercel anycast IPs.
@@ -156,7 +166,7 @@ The site is hosted on Vercel.
 | `FROM_EMAIL` | No | `Project Digital Divide <onboarding@resend.dev>` | After verifying `projectdigitaldivide.org` on Resend, change to `Project Digital Divide <team@projectdigitaldivide.org>`. |
 
 - `.env.example` lists the three variables with comments. `.env` is gitignored; never commit real keys.
-- Both forms post JSON to `/api/submit` with a hidden honeypot field `_gotcha` (bots get a fake 200). Contact sends `form: "contact"`, volunteer sends `form: "volunteer"` with grade, school, interest area, skills, availability, and why-join fields.
+- Both forms post JSON to `/api/submit` with a hidden honeypot field `_gotcha` (bots get a fake 200). The contact form (`/donate#contact`) sends `form: "contact"`, volunteer sends `form: "volunteer"` with `name`, `email`, `grade_or_age`, `school`, `parent_email`, `availability`, `interest_area` (one of `Hardware Bench`, `Workshops`, `Outreach`, `Website`), `skills_experience`, and `_gotcha`.
 - The handler validates name and email, builds plain text + HTML email, sends through `https://api.resend.com/emails` with `reply_to` set to the sender, and returns 200 `{ ok: true }`. Errors: 400 bad input, 405 non-POST, 500 missing key or unexpected error, 502 Resend failure.
 - Form UI states: loading, success, and error messages are built into `ContactForm.jsx` and `Volunteer.jsx`. Sending end to end has not been tested (see Checks).
 
@@ -169,135 +179,153 @@ npm run build     # runs scripts/generate-sitemap.mjs, then vite build to dist/
 npm run preview   # serves the production build locally
 ```
 
-- The build rewrites `public/sitemap.xml`: currently 7 URLs (5 static routes + 2 dated posts). It is committed; commit the refreshed file when routes or posts change.
+- The build rewrites `public/sitemap.xml`: currently 8 URLs (6 static routes + 2 dated posts: `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts). It is committed; commit the refreshed file when routes or posts change.
 - Node 18+ is expected for Vite 5; no `engines` field is set in `package.json`.
-- To run the dev server on the network: `npm run dev -- --host 0.0.0.0 --port 3000`.
-- `README.md` is older than the December redesign and partly out of date (file tree, pages, data notes). This handoff and its chapters are the current reference.
+- To run the dev server on the network: `npm run dev -- --host 0.0.0.0 --port 3000`. In the cloud preview, Vite's host check needs the preview hostname in `server.allowedHosts`; a gitignored `.freebuff/vite.preview.config.mjs` that merges `vite.config.js` with `allowedHosts` works without touching tracked files.
+- `README.md` is older than the December redesigns and partly out of date (file tree, pages, data notes). This handoff and its chapters are the current reference.
 
 ## Editing content - quick reference
 
 | To change... | Edit | Details |
 | --- | --- | --- |
 | Newsletter post | `src/content/posts/<slug>.md` | Filename is the URL slug. Frontmatter: `title`, `date` (YYYY-MM-DD), `status`, `excerpt`, `image`, `imageAlt`. Body is GitHub Markdown. Run `npm run build` to refresh the sitemap. Chapter 3, section 7.1 |
-| Inventory totals, item values, notes, batches, pilot status | `src/data/inventory.js` | Item `used.value` / `retail.value` must sum to totals, `each` = `value / 100`. Chapter 3, section 7.2 |
-| Team leads and bios | `src/data/team.js` | `active: false` hides a member. Photo + baby photo paths under `/team/`. Chapter 3, section 7.3 |
+| Inventory totals, card values, card photos, bench notes, value notes, batches, pilot status | `src/data/inventory.js` | `inventoryCards` used and retail values must sum to `inventoryTotals`, `each` = `value / count`. Chapter 3, section 7.2 |
+| Team leads, hooks, bios | `src/data/team.js` | `active: false` hides a member. `hook` is the card line; `bio` is shown in the glass dialog. Photo + baby photo paths under `/team/`. Chapter 3, section 7.3 |
 | Contributors, partner districts, sponsors | `src/data/contributors.js` | Keep `partners` in sync with `batches` in `inventory.js`. Chapter 3, section 7.3 |
-| About quotes | `src/data/testimonials.js` | `aboutTestimonials` (the legacy `testimonials` export is unused). |
-| Gallery photos and captions | `src/data/photos.js` | Photo files live in `public/news/` and `public/photos/`; record `src`, `alt`, `caption`. Chapter 4 |
+| About quote | `src/data/testimonials.js` | `aboutTestimonials` holds one quote today; add another object for a second district. |
+| Gallery photos and captions | `src/data/photos.js` | Photo files live in `public/news/` and `public/photos/`; record `src`, `alt`, `caption`. `aboutGallery` has 3. Chapter 4 |
 | Page copy / sections | `src/pages/*.jsx` | Follow the design rules in chapter 2. |
-| Page titles and descriptions | `src/lib/seo.js` | One source for all page metadata; keep the `<Page> | Project Digital Divide` pattern. Chapter 3, section 8 |
+| Page titles and descriptions | `src/lib/seo.js` | One source for all page metadata; entries are home, about, newsletter, numbers, volunteer, donate, notFound. Keep the `<Page> \| Project Digital Divide` pattern. Chapter 3, section 8 |
 | Sitemap routes | `scripts/generate-sitemap.mjs` | Static routes list; posts with a `date` are added automatically. Chapter 3, section 8.4 |
 | Static head tags, JSON-LD, fonts | `index.html` | Managed tags keep `data-rh="true"`; Home defaults for crawlers. Chapter 3, section 8.3 |
-| Form endpoint / email / socials | `src/config.js`, `api/submit.js` | `site.email`, Instagram URL, `SUBMIT_ENDPOINT`; server handler + env vars. |
+| Form endpoint / email / socials / donate links | `src/config.js`, `api/submit.js` | `site.email`, Instagram URL, `SUBMIT_ENDPOINT`, `donate.hcbUrl` (null today), `donate.wishlistUrl`. |
 | Theme default and colors | `src/hooks/useTheme.js`, `src/index.css`, `tailwind.config.js` | Storage key `pdd:theme`; inline pre-paint script in `index.html` must stay in sync. Chapter 2 |
 | Nav links / footer links | `src/components/Navbar.jsx`, `src/components/Footer.jsx` | Footer GitHub link points to the org repo. |
-| First-meeting video / poster | `public/media/first-meeting.mp4`, `public/media/first-meeting-poster.jpg` | Embedded on About with controls, poster, no autoplay. Chapter 4, section 9.4 |
+| First-meeting video / poster | `public/media/first-meeting.mp4`, `public/media/first-meeting-poster.jpg` | Embedded on About in a framed two-column feature with a play overlay; keeps `controls`, poster, no autoplay. Chapter 4, section 9.4 |
 
 ## Design system in brief
 
-The look is "the bench log": an honest workshop field notebook with a warm paper canvas, deep slate ink, one teal accent from the logo, hairline rules instead of cards, real photos with plain mono captions, and left-aligned editorial layouts.
+The look is **"Clean Workshop"**: an intentional student workshop ("iFixit meets a crisp field notebook"), not an AI editorial brochure and not a corporate brochure. One cool slate-to-teal palette in both themes, framed bench photos, plain copy, and one glass interaction.
 
-- **Fonts:** Bricolage Grotesque (display), Instrument Sans (body), IBM Plex Mono (data, captions, kickers), loaded from Google Fonts in `index.html`.
-- **Tokens:** semantic CSS variables in `src/index.css` (`canvas`, `wash`, `surface`, `raised`, `ink`, `muted`, `heading`, `line`, `focus`) exposed in `tailwind.config.js`. Light and dark themes are equal; dark mode uses `.dark` on `<html>`. Accent text: `text-teal-700 dark:text-brand-cyan`. Borders: `border-line/15`, `/20`, `/25`, `/30`.
-- **Rules:** section rhythm `py-20 sm:py-28` inside `.container-content` (max 76rem); radius 4px for photos/thumbnails, 6px for buttons/inputs/panels, nothing larger; no shadows; mono sentence-case labels; photos 3:2 with `rounded-[4px] border border-line/15`.
-- **Motion:** `Reveal` fade + 8px lift (300ms, once), 150ms hovers, reduced-motion media query turns animation off. Only the perched `BirdPets` birds on the Home h1 loop or idle.
-- **Banned:** gradients, glassmorphism, equal three-card rows, big rounded cards, drop shadows, pill eyebrow badges, quote icons, decorative 01/02 numbering, icons in colored circles, emoji, exclamation marks, invented facts.
-- **Accessibility:** skip link, focus-visible outlines, aria labels/expanded/pressed, real alt text, one h1 per page, status as text, hidden table caption.
+- **Fonts (unchanged):** Bricolage Grotesque (display), Instrument Sans (body), IBM Plex Mono (data and dates), loaded from Google Fonts in `index.html`. No tiny mono kicker labels on page headers.
+- **Tokens (both modes share one family):** light canvas `#F7FBFA`, wash `#EBF5F4`, surface `#FFFFFF`, heading `#1A5C75`, ink `#2D4550`, muted `#4F6B76`, line `#CBE4E0`, focus `#1A5C75`, frame shadow `#A3E8DE`. Dark canvas `#0D1B20`, wash and surface `#14272E`, raised `#182F37`, heading `#F2FAFA`, ink `#B7CDD2`, muted `#8FABB3`, line `#264550`, focus `#46C0A9`, frame shadow `#1A5C75`. Exposed in `tailwind.config.js`; `.dark` on `<html>` swaps them.
+- **Borders:** `border-line` is the actual crisp 1.5px pale-teal border color now (`#CBE4E0` / `#264550`). Do **not** use `border-line/15` style alpha modifiers on structural borders.
+- **Buttons:** pill `.btn-primary` = `bg-brand-teal` (`#278693`) with white text, hover `bg-brand-slate` (`#1A5C75`); dark `bg-brand-cyan` (`#46C0A9`) with dark text, hover `bg-brand-pale` (`#A3E8DE`). `.btn-secondary` = pill, `border-[1.5px] border-line bg-surface`, accent border/text on hover. Press feedback `active:scale-[0.97]`. Small accent text links use `text-brand-slate dark:text-brand-cyan` (contrast); stat numbers use `text-brand-teal dark:text-brand-cyan`.
+- **Photo frames (`.photo-frame`):** `rounded-[14px]`, `border-[1.5px] border-line`, `bg-surface`, `p-2 sm:p-2.5`, hard offset shadow `6px 6px 0` in `#A3E8DE` (light) / `#1A5C75` (dark), image `rounded-[8px]`, caption inside the frame bottom strip in 13px slate text. Used on hero, What We Do, newsletter cards, About gallery, Numbers cards and hand truck photo, Donate card 1, Volunteer, and Markdown figures.
+- **About gallery tilts:** `.tilt-l` / `.tilt-r` rotate -1deg / +1deg on wider screens, straighten on hover, none under 640px or reduced motion.
+- **Glass leader dialog (`.leader-dialog`):** native `<dialog>` with `rgba(255,255,255,0.65)` (dark `rgba(20,39,46,0.68)`), `backdrop-filter: blur(18px) saturate(160%)`, `1px solid rgba(255,255,255,0.5)` specular border, soft shadow, teal radial-gradient backdrop, 220ms open animation; solid fallback under `prefers-reduced-transparency: reduce` and `prefers-contrast: more`.
+- **Cards:** `rounded-[14px]` to `rounded-[18px]` with `border-[1.5px] border-line bg-surface`; `.stat-card` is a glass-tinted card (`bg-surface/90 backdrop-blur-md`) in `StatGrid`; `.role-pill` for role tags.
+- **Status tags:** `.status-done` = `bg-brand-slate text-white` (dark `bg-brand-cyan text-canvas`) for "Collected"; `.status-open` = outlined, muted text.
+- **Footer:** light `bg-brand-slate` (`#1A5C75`) with white text; dark `bg-[#0A161B]` with `#E6F3F3`. No contact form in the footer.
+- **Motion:** 150ms hovers, `active:scale-[0.97]`, dialog 220ms `cubic-bezier(0.2,0,0,1)` enter, 200ms card lift and tilt straighten, 1-degree gallery tilt. Reduced motion stops animations, transitions, tilts, and bird loops.
+- **Still banned:** stock or AI-generated photos, invented facts/numbers/quotes/specs, emoji, exclamation marks, "Oops", uppercase-tracked micro-labels, quote icons, decorative 01/02 numbering, dead links.
+- **Accessibility:** skip link, focus-visible outlines, aria labels/expanded/pressed/haspopup, native dialog focus trap and Esc close, real alt text, one h1 per page, status as text, reduced-motion/reduced-transparency/reduced-contrast handling.
 - Full details (type scale, token table, classes, responsive behavior): chapter 2.
 
 ## Photos and video in brief
 
-- 12 real photos from the project's LinkedIn posts (800 px wide) live in `public/news/` (3 Klein ISD photos) and `public/photos/` (9 Alvin/build photos). Older assets: `bench-joshua.jpg`, `PDD2048light.jpg`, `PDD2048dark.jpeg`, `logo.webp`, `logo.png`, partner logos, team headshots and baby photos. No stock or AI-generated images.
-- Galleries in `src/data/photos.js`: `homeGallery` (8), `aboutGallery` (3), `hardwareGallery` (4). Posts carry their own image lines with captions.
-- Video: `public/media/first-meeting.mp4` - 9,174,510 bytes, 32.2 s, 1280x720, 30 fps, H.264 High/yuv420p, AAC 128k stereo, faststart. Poster: `public/media/first-meeting-poster.jpg` (46,496 bytes, frame at 3.6 s). Raw `.mov` is not in the repo. Embedded on About between the photo strip and the team section with `controls`, `playsInline`, `preload="metadata"`, caption "First meeting, 2026.", no autoplay/loop/muted autoplay.
+- 13 real photos from the project's LinkedIn posts (800 px wide) live in `public/news/` (3 Klein ISD photos) and `public/photos/` (10 Alvin/build photos). Older assets: `bench-joshua.jpg`, `PDD2048light.jpg`, `PDD2048dark.jpeg`, `logo.webp`, `logo.png`, partner logos, team headshots and baby photos. No stock or AI-generated images.
+- `src/data/photos.js` keeps the `photos` record map and `aboutGallery` (3: Michelle with laptops, Joshua coffee break, Joseph with stacks). The old `homeGallery` and `hardwareGallery` exports were removed with the photo roll and Hardware photo log. Posts carry their own image lines with captions.
+- Where shots appear now: Home hero = `/news/klein-pickup-2.jpg`; What We Do bench = `/photos/joshua-working-laptop.jpg`; newsletter cards = Klein cover `/news/klein-pickup-1.jpg` and Welcome cover `/bench-joshua.jpg`; About = `aboutGallery` + video poster; Volunteer = `/photos/michelle-laughing.jpg`; Donate card 1 = `/photos/alvin-pickup-trunk.jpg`; Numbers cards = `/photos/laptop-stacks.jpg` (Dell), `/news/klein-pickup-3.jpg` (Lenovo), placeholder for chargers; Numbers "Where it came from" = `/photos/alvin-pickup-hand-truck.jpg`; Welcome post body includes `/photos/alvin-pickup-hand-truck.jpg`.
+- Video: `public/media/first-meeting.mp4` - 9,174,510 bytes, 32.2 s, 1280x720, 30 fps, H.264 High/yuv420p, AAC 128k stereo, faststart. Poster: `public/media/first-meeting-poster.jpg` (46,496 bytes, frame at 3.6 s). Raw `.mov` is not in the repo. Embedded on About as a two-column feature (copy left, framed video right) with `controls`, `playsInline`, `preload="metadata"`, poster, centered play button overlay, and caption "First meeting, 2026."; no autoplay/loop/muted autoplay.
+- Photos still needed for Numbers (team to shoot on a clean desk in bright light): open Dell Latitude 3130, stack of Lenovo 500e Gen 3s, coiled Dell 65W + Lenovo 45W USB-C chargers (replace the placeholder on the chargers card, set `photo` in `inventoryCards`).
 - Full file list, sources, captions, treatment, compression commands: chapter 4.
 
 ## SEO and metadata in brief
 
-- Every page renders `<Seo />` first; `Seo.jsx` is the only Helmet user. `src/lib/seo.js` holds `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage`, and title/description/path for home, about, newsletter, hardware, volunteer, notFound.
-- Titles: Home `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`; other pages `<Page> | Project Digital Divide`; posts `<Post title> | Project Digital Divide`; 404 `Page not found | Project Digital Divide`. No `&` in titles or descriptions.
+- Every page renders `<Seo />` first; `Seo.jsx` is the only Helmet user. `src/lib/seo.js` holds `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage`, and title/description/path for home, about, newsletter, numbers, volunteer, donate, notFound.
+- Titles: Home `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`; other pages `<Page> | Project Digital Divide` (About, Newsletter, Numbers, Volunteer, Donate); posts `<Post title> | Project Digital Divide`; 404 `Page not found | Project Digital Divide`. No `&` in titles or descriptions.
 - Managed static tags in `index.html` carry `data-rh="true"` so Helmet replaces them instead of adding duplicates. Do not remove the attribute.
 - Each page emits one title, description, robots value (`index, follow` or `noindex`), canonical (except 404), Open Graph, and Twitter tags. Posts use `type="article"`, `summary_large_image`, and the post's cover image.
-- `public/robots.txt` allows all crawlers and points to the www sitemap. `public/sitemap.xml` is generated at build time (7 URLs).
+- `public/robots.txt` allows all crawlers and points to the www sitemap. `public/sitemap.xml` is generated at build time (8 URLs: `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, two posts). `/hardware` is not in the sitemap; it redirects client-side to `/numbers`.
 - JSON-LD in `index.html`: NGO schema with name, URL, logo, email, Pearland TX address, areaServed, and `sameAs` pointing to the org GitHub repo. No `nonprofitStatus`.
-- `google-site-verification` in `index.html` uses the real token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same token as the apex DNS TXT record (`google-site-verification=...`). Keep the meta tag and DNS record in sync when the token changes. Verification and indexing are managed in Search Console.
+- `google-site-verification` in `index.html` uses the real token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same token as the apex DNS TXT record. Keep the meta tag and DNS record in sync when the token changes. Verification and indexing are managed in Search Console.
 - Full title/description table and rules: chapter 3, section 8.
 
 ## Checks: what passed and what was not checked
 
-Previously run (December 23, 2026, before merge):
+Previously run (December 23, 2026, before the clean workshop pass): bench-log build, head tags, image loads, redesign checks, video checks, and the live deploy check are recorded in chapter 5, section 11.
 
-- `npm run build`: exit 0. 1870 modules; JS 434.87 kB (132.81 kB gzip), CSS 37.32 kB (7.38 kB gzip); sitemap regenerated with 7 URLs; all photo files copied to `dist/`.
-- Head tags on 8 routes: exactly one description, one canonical (none on 404), matching title/OG/Twitter titles, robots correct. No `&` in titles.
-- Images loaded on Home (18/18), About (14/14), Hardware (10/10), Klein post (7/7), Welcome post (8/8) at 1440 and 390 px; no broken images; no horizontal overflow.
-- Values in browser: Home and Hardware show $9,500 and $27,000; table rows sum correctly; no old ranges.
-- Redesign checks: all routes render with right H1/title; no horizontal overflow at 320-1440 px; mobile menu, theme toggle + persistence, contact reveal, light/dark themes at 1440 and 390 px.
-- Video: ffmpeg decode exits 0; `moov` before `mdat`; About player readyState 4, videoWidth 1280, poster and caption visible at 1440 and 390 px light/dark; no overflow.
-- Screenshots viewed: Home photo roll (1440 light/dark, 390), About strip (1440), Hardware photo log (1440), Klein post header (390).
+Run for the clean workshop pass (December 23, 2026, local dev server, headless Chromium):
 
-Run after the repo move and Vercel reconnect (December 23, 2026):
+- `npm run build`: exit 0 (1871 modules; JS about 437.8 kB / 133.3 kB gzip, CSS about 44.3 kB / 8.3 kB gzip). Sitemap regenerated with 8 URLs (`/numbers` and `/donate` replace `/hardware`).
+- Playwright sweep of 9 routes + `/hardware` at 1440 and 390 px: right title and one h1 each; `/hardware` lands on `/numbers`; `/nope` shows the noindex 404 page; no horizontal overflow (scrollWidth - innerWidth = -15, scrollbar allowance); no console or page errors; no text "The ledger".
+- Home: 5 top-level sections; four stat cards all top-aligned (same top offset, 721 px at 1440); values 400 / 200 / 2 / $12; nav active item uses the pale-teal pill. Lazy images all load after scroll.
+- Dark mode: `--c-canvas` becomes `13 27 32`, `--c-heading` becomes `242 250 250`, primary button becomes `rgb(70, 192, 169)` with text `rgb(13, 27, 32)`; theme-color meta and pre-paint script match.
+- About: 3 leader cards in one row at 1440 and stacked at 390; clicking a card opens the native dialog with `backdrop-filter: blur(18px) saturate(1.6)`, background `rgba(255, 255, 255, 0.65)`, and border `rgba(255, 255, 255, 0.5)`; "Show baby photo" sets `aria-pressed="true"` and swaps the alt text to "as a young child"; Esc closes and focus returns to the card button; one blockquote; video keeps `controls`, poster, `preload="metadata"`, and the caption "First meeting, 2026."; all images load after scroll; gallery tilts render.
+- Numbers: `$4,000`, `$4,500`, `$1,000`, `$9,500`, `$27,000` all present; no charger code text; `<details>` opens; hand truck photo loads; all images load after scroll.
+- Volunteer: 4 radios (`Hardware Bench`, `Workshops`, `Outreach`, `Website`); no "About you" or "Your help" text; submit button "Count me in"; selecting a pill works and empty required fields block submit.
+- Donate: 3 option cards at equal height at 1440 and stacked at 390; `#contact` section contains the contact form; the HCB button is a mailto fallback (subject "Chip in for parts") while `donate.hcbUrl` is null; wishlist link opens the existing Amazon URL.
+- Screenshots viewed: Home (1440 light and dark, 390 light), About (full 1440 light, dialog open), Numbers (1440 light, details open), Volunteer (1440 light), Donate (1440 light).
+- Grep checks: no `border-line/` alpha borders, no `kicker`, no `/#contact` links, no old paper/slate hex values in `src/` or `index.html`.
 
-- GitHub production deployment for `16c56cf` created at 15:08:49 UTC; live site updated at 15:09:03 UTC.
-- Live checks: new title and hashed JS/CSS bundles on `https://www.projectdigitaldivide.org/`; apex returns 308 to www; `/media/first-meeting.mp4` serves `video/mp4` with 9,174,510 bytes; poster serves `image/jpeg`; `/about` returns 200; `robots.txt` and `sitemap.xml` serve the expected content.
+Not checked in this pass:
 
-Not checked:
-
-- Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY` and a verified sender). Only the UI states were built and the build passed.
-- Full visual review of every page after the production deploy (live checks covered headers, assets, and media; no screenshot review of the live site). The Welcome and Klein posts were only checked for image loads; the Klein header at 390 px was viewed.
-- Dark mode on every page (spot-checked on the Home photo roll).
+- Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY` and a verified sender). Only UI state and validation were exercised.
+- The live site after this pass (titles, assets, `/numbers`, `/donate`, and `/hardware` redirect on `www.projectdigitaldivide.org` are not re-verified yet).
 - Browsers other than headless Chromium (no Safari or Firefox run).
+- Emulated `prefers-reduced-transparency`, `prefers-contrast`, and `prefers-reduced-motion` in a browser; the CSS rules are present but were not exercised in Playwright.
+- First-meeting video playback with sound. Nobody listened to the audio in the workspace.
 - Real HTTP 404 status codes on Vercel (the SPA rewrite returns 200 with the noindex page).
-- First-meeting video playback with sound. Nobody listened to the audio in the workspace; the spectrogram shows continuous music with a steady beat, so no captions were added.
-- Vercel dashboard settings were not directly inspected from this workspace; the deploy connection was confirmed through GitHub deployments and the live site response.
+- White text on the `#278693` primary button measures about 4.27:1, just under WCAG AA 4.5:1 for 14px bold labels. The brief fixes `#278693` as the light primary button color; if strict AA is required, use `#1F6F7A` (Tailwind `teal-600`, already in the palette) for the light button background.
 
 ## Open items and follow-ups
 
-1. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` now carries the real token from the apex DNS TXT record (`ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`). Confirm the property in Search Console, then request indexing (URL Inspection -> Request indexing) for `/`, `/about`, `/newsletter`, `/hardware`, `/volunteer`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome`. This needs a signed-in Search Console account and cannot be done from the repo.
-2. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
-3. **Visual pass on the live site.** Click through `/`, `/about`, `/newsletter`, both posts, `/hardware`, `/volunteer`, and an unknown URL at phone and desktop widths in both themes.
-4. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals (about 1600 px wide, JPEG around 80) when available.
-5. **Instagram photos** must be exported by hand (login wall).
-6. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and the legacy `testimonials` export in `src/data/testimonials.js` are unused. Old screenshots live at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`). `README.md` is older than the redesign. Clean these in a later pass; nothing depends on them.
-7. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
-8. **Value notes wording.** The "Why the used range is tight" section still quotes market bands ($60-$90, $40-$65 band, $5-$8 bulk, $9-$19 single). They explain why estimates are low; simplify only if the team asks.
-9. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
-10. **Old clone remotes.** A local clone created before the repo transfer may still have `origin` at `bebepig1437/project-digital-divide`. GitHub redirects it, but update it to `https://github.com/projectdigitaldivide/website.git` when convenient.
+1. **HCB giving URL.** `src/config.js` has `donate.hcbUrl: null`. Until the team pastes the project's HCB giving-page URL there, the "Chip in for parts" button on `/donate` opens a mailto to `projectdigitaldivide.org@gmail.com` with subject "Chip in for parts". Set the URL and the button becomes "Chip in through HCB" (opens in a new tab).
+2. **Valuation sheet decision.** The site keeps the currently published figures: `$9,500` used value, `$27,000` retail replacement value, `$12` unit cost per laptop. The design review notes a separate valuation chat put very-used around `$10,300-$17,200` (cash liquidation about `$8k-$13k`) and brand-new around `$59,700-$95,000`, and that a flyer revision flagged `$12` as an early rough figure. The team must confirm which sheet to stand behind before the next content review. Change values only in `src/data/inventory.js` and keep card totals equal to `inventoryTotals` and `each` equal to `value / count`.
+3. **Three photos for the Numbers page.** Shoot on a clean desk in bright light: (1) an open Dell Latitude 3130, (2) a stack of Lenovo 500e Gen 3 Chromebooks, (3) a flat-lay of coiled Dell 65W and Lenovo 45W USB-C chargers. Add them under `public/photos/` (for example `/photos/numbers-dell-3130.jpg`, `/photos/numbers-lenovo-500e.jpg`, `/photos/numbers-chargers.jpg`), update `photo`, `photoAlt`, and `photoCaption` in `inventoryCards`, and remove the `PhotoPlaceholder` for the chargers card. Until then the Dell card uses `/photos/laptop-stacks.jpg`, the Lenovo card uses `/news/klein-pickup-3.jpg`, and the chargers card shows an honest placeholder.
+4. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` carries the real token. Confirm the property in Search Console, then request indexing for `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` (and `/hardware` once so the redirect is picked up). This needs a signed-in Search Console account.
+5. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
+6. **Visual pass on the live site.** Click through `/`, `/about`, `/newsletter`, both posts, `/numbers`, `/volunteer`, `/donate`, `/hardware`, and an unknown URL at phone and desktop widths in both themes after the deploy.
+7. **Higher-resolution photos.** The 13 LinkedIn photos are 800 px wide. Replace them with camera originals (about 1600 px wide, JPEG around 80) when available.
+8. **Instagram photos** must be exported by hand (login wall).
+9. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and old screenshots at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`) are unused. `README.md` is older than the redesigns. Clean these in a later pass; nothing depends on them.
+10. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
+11. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
+12. **Old clone remotes.** A local clone created before the repo transfer may still have `origin` at `bebepig1437/project-digital-divide`. GitHub redirects it, but update it to `https://github.com/projectdigitaldivide/website.git` when convenient.
 
 ## Conventions and "do not break" list
 
-Copy voice: plain English, short active sentences, sentence case headings, real numbers and dates only. No exclamation marks, no emoji, no "Oops", no hype words. Statuses use the team's words: "Collected", "In progress", "First batch".
+Copy voice: plain English, short active sentences, sentence case headings, real numbers and dates only. No exclamation marks, no emoji, no "Oops", no hype words. Statuses use the team's words: "Collected", "In progress", "First batch". Say "fiscally sponsored by HCB", not "501(c)(3)".
 
 Code conventions:
 
 - React 18 function components and hooks, default exports, `.jsx`/`.js` only.
 - Pages start with `<Seo ... />`. Pages never use Helmet directly; every head tag goes through `src/components/Seo.jsx` and `src/lib/seo.js`.
-- Style with Tailwind utilities and the semantic tokens. No hard-coded hex colors in components except the fixed footer block and the article bullet color in `index.css`.
+- Style with Tailwind utilities and the semantic tokens. No hard-coded hex colors in components except the fixed footer dark value, the hero wash, and accent/selection values in `index.css`.
+- Structural borders use `border-line` (no alpha suffix). Use `text-brand-slate dark:text-brand-cyan` for small accent text and links; `text-brand-teal dark:text-brand-cyan` for large stat numbers and decorative icons.
 - Icons from `lucide-react` at size 14-18, with `aria-hidden="true"` when decorative.
 - Data lives in `src/data/`; long-form copy lives in Markdown under `src/content/posts/`; shared classes live in `src/index.css` `@layer components`.
 - Do not add dependencies without a clear need. Update these docs when design, data model, or metadata rules change.
+- Work on `main`; do not leave session branches on GitHub.
 
 Do not break:
 
 - `data-rh="true"` on managed static SEO tags in `index.html`.
-- Title pattern `<Page> | Project Digital Divide`, no `&` in titles or descriptions.
-- Totals equal the sum of item low ends, and `each` equals `value / 100` in `src/data/inventory.js`.
-- Default theme is light; `useTheme.js` and the inline script in `index.html` stay in sync; storage key `pdd:theme`.
-- `Layout` hides the contact section on `/volunteer`.
-- The `.grain` overlay and `BirdPets` stay `pointer-events-none`; BirdPets is `aria-hidden` decoration.
-- Every photo keeps real alt text and a true mono caption; photos use `rounded-[4px] border border-line/15`.
-- The first-meeting video keeps `controls`, `playsInline`, `preload="metadata"`, its poster, and the figcaption "First meeting, 2026." No autoplay, loop, or muted autoplay.
-- Focus rings, skip link, labels, and status text stay in place.
+- Title pattern `<Page> | Project Digital Divide`, no `&` in titles or descriptions; page entries in `seo.js` are home, about, newsletter, numbers, volunteer, donate, notFound.
+- `inventoryCards` used and retail values sum to `inventoryTotals.usedValue` and `inventoryTotals.retailValue` (now 4000 + 4500 + 1000 = 9,500 and 14000 + 10000 + 3000 = 27,000), and each `each` equals `value / count`.
+- `/hardware` redirects to `/numbers` and `/donate#contact` is the only contact section; the footer has no contact form.
+- Default theme is light; `useTheme.js` and the inline script in `index.html` stay in sync (`#F7FBFA` light, `#0D1B20` dark); storage key `pdd:theme`.
+- The `.grain` overlay and `BirdPets` stay `pointer-events-none`; BirdPets is `aria-hidden` decoration on the Home h1.
+- Every photo keeps real alt text and a true caption inside its `.photo-frame`; no stock or AI-generated images.
+- The first-meeting video keeps `controls`, `playsInline`, `preload="metadata"`, its poster, the play overlay, and the figcaption "First meeting, 2026." No autoplay, loop, or muted autoplay.
+- The leader dialog stays a native `<dialog>` with the glass tokens, `aria-haspopup="dialog"`, `aria-pressed` on the baby toggle, Esc/backdrop close, and focus returning to the card.
+- Focus rings, skip link, labels, `aria-expanded`/`aria-pressed`, and status text stay in place.
 - The Vercel project stays connected to `projectdigitaldivide/website` branch `main` with the custom domains attached; pushes to `main` must produce Production deployments.
 
 ## Troubleshooting
 
 - **The live site does not show a recent change.** Check the latest Production deployment (Vercel dashboard -> Deployments, or GitHub repo -> Deployments). If it is for an older commit, check Settings -> Git in Vercel for `projectdigitaldivide/website` + `main`, check the Vercel GitHub app's org access, then redeploy or push a new commit. See "Hosting, domain, and deployment" above.
 - **A route shows the 404 page after refresh on Vercel but works locally.** `vercel.json` must keep the rewrite of non-`/api` paths to `/index.html`. Do not remove it.
+- **`/hardware` shows the Numbers page.** That is intended: `App.jsx` redirects `/hardware` to `/numbers`.
+- **The Donate "Chip in" button opens email instead of HCB.** `donate.hcbUrl` in `src/config.js` is still `null`. Paste the HCB giving-page URL, commit, and deploy.
 - **Contact or volunteer form returns "Email service is not configured."** `RESEND_API_KEY` is missing in the Vercel environment (or local `.env`). Add it and redeploy.
 - **Form send fails with 502 or Resend rejects the sender.** While using `onboarding@resend.dev`, `TO_EMAIL` must be the Resend account owner email. Verify `projectdigitaldivide.org` on Resend before using `team@projectdigitaldivide.org` as `FROM_EMAIL`.
 - **Build fails in `generate-sitemap.mjs`.** Check `src/content/posts/` for a malformed Markdown file and that `src/content/posts` exists; the script reads frontmatter and writes `public/sitemap.xml`.
 - **A post does not appear in the newsletter or sitemap.** Confirm it has valid frontmatter `title` and `date` (YYYY-MM-DD); `src/lib/posts.js` sorts by date and the sitemap includes only posts with a `date`.
-- **Photo or logo shows a fallback or a broken image.** Check the path in `src/data/photos.js` / Markdown against files in `public/`; paths are root-relative (`/photos/...`, `/news/...`).
+- **Photo or logo shows a fallback or a broken image.** Check the path in `src/data/photos.js`, `inventoryCards`, or Markdown against files in `public/`; paths are root-relative (`/photos/...`, `/news/...`).
+- **A border looks invisible.** `line` is now the full border color (`#CBE4E0` light / `#264550` dark). Use `border-line`, not `border-line/15`; alpha modifiers make it nearly invisible.
+- **Vite dev server returns 403 "Blocked request. This host is not allowed" in the cloud preview.** Run Vite with a gitignored config that adds the preview hostname to `server.allowedHosts` (for example `.freebuff/vite.preview.config.mjs` merging `vite.config.js`).
 - **Video does not play or shows the SPA HTML instead of the file.** Make sure `public/media/first-meeting.mp4` and the poster exist in the repo and the deployed build; check that `/media/...` is not rewritten (the rewrite skips `/api/` only, but Vercel serves existing static files first). Verify with `curl -I` that `content-type` is `video/mp4`.
 
 ## Change log
@@ -305,11 +333,13 @@ Do not break:
 - **December 22-23, 2026 (before the redesign):** PR #1 adds the Klein ISD pickup article with photos and updates the pilot laptop count to 200. `main` gets the 400-item inventory data and handoff docs.
 - **December 23, 2026:** Full "bench log" redesign, SEO unification, photo pass from LinkedIn, value display switched to low-end totals, `/hardware` page, repo moved to `projectdigitaldivide/website`, PR #2 opened and merged (`710323d`), repo links fixed (`7c00f88`), nonprofit status removed from JSON-LD (`a9c7065`), first-meeting video added (`7b51fc1`), handoff docs updated (`4ea8e16`).
 - **December 23, 2026 (after merge):** PR #1's original commits merged into `main` (`1cc4931`); merged Freebuff branch deleted; Vercel project reconnected to the new repo; empty commit `16c56cf` triggered the production deploy; live site verified on the new design; this handoff rewritten as the full master reference.
-- **December 23, 2026 (Search Console):** `index.html` now carries the real Google Search Console verification token from the apex DNS TXT record instead of the placeholder. Requesting indexing for the main pages still needs a Search Console login (open item 1).
+- **December 23, 2026 (Search Console, PR #3 and PR #4):** real Google Search Console verification token in `index.html` (`dab6131`); the 13th LinkedIn photo (`public/photos/alvin-pickup-hand-truck.jpg`) and `public/photos/README.md` added; hand truck photo placed in the Welcome post and the old Hardware photo log.
+- **December 23, 2026 (clean workshop pass):** Spec `docs/superpowers/specs/2026-12-23-clean-workshop-review.md` and plan `docs/superpowers/plans/2026-12-23-clean-workshop-redesign.md` added. New palette tokens and shared classes (`.photo-frame`, `.stat-card`, `.role-pill`, `.leader-dialog`, `.hero-wash`, `.accent-bar`, `.tilt-l`/`.tilt-r`); theme-color updated to `#F7FBFA` / `#0D1B20`. Home cut to five sections; `GlassImpactLedger` and `HardwareAcceptanceMatrix` removed; Klein post cover changed to `klein-pickup-1.jpg`. `/hardware` renamed to `/numbers` with `Numbers.jsx` (photo inventory cards, OS bench notes, hand truck photo, value-method `<details>`), `Hardware.jsx` removed, `/hardware` redirect added, `chargerCodeNote` and `inventoryItems` removed from `inventory.js`. About rebuilt with a framed gallery strip, two-column video feature with play overlay, 3-column `TeamGrid` + native glass `<dialog>` with baby-photo toggle, 1:1 contributor photos, shorter Michelle bio, hooks on all leads, single Heather Brown quote. Volunteer rebuilt with bench photo, four role pills as required radio inputs, no "About you"/"Your help" legends, submit "Count me in". New `/donate` page with three option cards (parts anchor chips, Amazon wishlist, laptop drop-off) and the `#contact` form; contact section removed from the global footer; `donate` config added (`hcbUrl: null`, `wishlistUrl`). Navbar/Footer links updated (Numbers, Donate); desktop nav at `lg`; active pill. Newsletter pages use photo frames; 404 links Home/Numbers/Donate. Session branch `freebuff/5d956d327c560313e63e9e05` merged and deleted locally and on GitHub. Follow-up polish: hand truck photo added to Numbers "Where it came from", chips on Donate cards 2 and 3, small accent text moved to `brand-slate` for contrast, status-done on `brand-slate`, footer small text raised to white/80, `ErrorBoundary` and `PhotoPlaceholder` border classes updated. Working tree polish edits on top of merge `240fc24` were committed and pushed to `main` right after this pass.
+- **Open after this pass:** HCB giving URL, valuation sheet confirmation, three Numbers photos, live-domain check, form end-to-end test (see Open items).
 
 ## For an AI agent or a new maintainer
 
-1. Read this file and chapter 5 ("do not break" list and file map) before editing.
+1. Read this file and chapter 5 ("do not break" list and file map) before editing. Work on `main`; do not create or leave session branches.
 2. Use `npm run build` to verify code changes; use `curl` on the live site and check Vercel deployments to verify deploys.
 3. Keep facts real and keep the existing structure, tokens, and metadata patterns. Do not add pages, sign-in, databases, analytics, or new dependencies unless asked.
 4. Commit with the existing message style (`type(scope): summary`), push to `main` (or open a PR), and update this handoff when behavior, data, or deploy setup changes.

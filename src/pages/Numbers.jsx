@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import StatGrid from '../components/StatGrid'
 import PhotoPlaceholder from '../components/PhotoPlaceholder'
 import { seo } from '../lib/seo'
+import { photos } from '../data/photos'
 import {
   inventoryUpdated,
   inventoryTotals,
@@ -84,7 +85,7 @@ export default function Numbers() {
                     />
                   ) : (
                     <PhotoPlaceholder
-                      label={card.photoCaption}
+                      label="Chargers"
                       className="aspect-[4/3] w-full"
                       rounded="rounded-[8px]"
                     />
@@ -121,7 +122,7 @@ export default function Numbers() {
                   <div className="mt-auto pt-7">
                     <p className="font-display text-2xl font-extrabold leading-none tracking-tight tabular-nums text-heading">
                       {usd(card.used.value)}{' '}
-                      <span className="font-sans text-base font-semibold text-brand-teal dark:text-brand-cyan">
+                      <span className="font-sans text-base font-semibold text-brand-slate dark:text-brand-cyan">
                         used value
                       </span>
                     </p>
@@ -214,8 +215,9 @@ export default function Numbers() {
             Two districts, two batches, both collected.
           </p>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {batches.map((batch) => (
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <div className="grid gap-4">
+              {batches.map((batch) => (
               <article
                 key={batch.district}
                 className="flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6"
@@ -244,12 +246,23 @@ export default function Numbers() {
                   <span className="font-mono text-xs text-muted">{batch.date}</span>
                 </div>
               </article>
-            ))}
+              ))}
+            </div>
+
+            <figure className="photo-frame">
+              <img
+                src={photos.alvinHandTruck.src}
+                alt={photos.alvinHandTruck.alt}
+                loading="lazy"
+                className="aspect-[4/3]"
+              />
+              <figcaption>{photos.alvinHandTruck.caption}</figcaption>
+            </figure>
           </div>
 
           <Link
             to="/newsletter/klein-isd-pickup"
-            className="mt-8 inline-flex text-sm font-semibold text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+            className="mt-8 inline-flex text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
           >
             Read the Klein ISD pickup story
           </Link>

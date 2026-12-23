@@ -2,36 +2,36 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff outline.
 
-## 5. Design direction: "The bench log"
+## 5. Design direction: "Clean Workshop"
 
-The site is an honest workshop field notebook, not a startup landing page. It should feel like the logbook of a bench that actually runs: paper, ink, one accent, evidence, and plain notes. The original brief for the redesign put it this way:
+The site is an intentional student workshop, closer to iFixit meets a crisp field notebook than to an AI editorial brochure or a corporate charity template. The December 23, 2026 review replaced the warm "bench log" skin (beige newsprint, hairline rules, mono kickers) with one cool slate-to-teal family in both themes, real brand teal on buttons and stats, framed "printed bench photo" images, and the frosted-glass expandable leader cards restored on About.
 
-> An honest workshop field notebook. Paper canvas, deep slate ink, ONE accent (brand teal/cyan from the logo), technical mono for data, hairline rules instead of floating cards, real photos with captions, left-aligned editorial layouts.
+The decisions live in `docs/superpowers/specs/2026-12-23-clean-workshop-review.md`; the task breakdown and checks are in `docs/superpowers/plans/2026-12-23-clean-workshop-redesign.md`.
 
 Ten rules that keep it consistent:
 
-1. **Evidence over adjectives.** Show counts, dates, photos, and captions. Do not write "making a difference"; show 400 items and 8 photos with factual captions.
-2. **Paper, ink, one accent.** Warm paper canvas, a deeper paper wash band for contrast sections, deep slate headings and ink. Teal 700 (light) / brand cyan (dark) is the only accent color. Do not add a second accent.
-3. **Rules, not cards.** Hairline borders (`border-line/15`, `/20`, `/25`, `/30`) and open grids separate content. Panels (`rounded-md border border-line/20 bg-surface`) exist only for forms and small status boxes. No shadows, no floating cards, no three equal cards in a row.
-4. **Type does the hierarchy.** Bricolage Grotesque extrabold for the h1 (tight tracking, 0.98 line-height), bold for section h2, Instrument Sans for body, IBM Plex Mono for data, labels, dates, captions, and kickers. Mono labels are sentence case, never uppercase tracked.
-5. **Captions are lab notes.** Every photo gets a mono caption: what it is, where, when. Example: "Stacks of Dell Latitude 3130s during a build session."
-6. **Photos are evidence, not decoration.** 3:2 crops, 4px corners, hairline border, real alt text, real photos only. No stock images.
-7. **Quiet motion.** `Reveal` (fade plus 8px lift, 300ms, fires once), 150ms hover color shifts, press scale 0.98, mobile menu drops down. Only the small perched birds loop or idle.
-8. **Light and dark are equal.** Every surface reads through semantic tokens. Dark mode is the "night bench": near-black teal canvas (#0C181E), warm off-white text, cyan accent. Never hard-code colors in components; the footer is the one intentional fixed deep-slate block.
-9. **One playful signature.** The `BirdPets` birds perched on the Home h1 (from the project's bird logo). Keep them subtle and working; do not add more mascots.
-10. **Plain voice.** Short declarative sentences, concrete nouns, active voice, real numbers. No hype, no exclamation marks, no emoji, no "Oops", no "revolutionary". Statuses use the team's words: "Collected", "In progress", "First batch".
+1. **Evidence over adjectives.** Show counts, dates, photos, and captions. Do not write "making a difference"; show 400 items, the OSes in testing, and real photos with factual captions.
+2. **One cool slate-to-teal family in both themes.** Light is a barely cool off-white (`#F7FBFA`) with white cards and a soft mint band (`#EBF5F4`); dark keeps the deep slate-charcoal base (`#0D1B20`) with elevated slate cards (`#14272E`). Brand teals (`#1A5C75`, `#278693`, `#46C0A9`, `#A3E8DE`) carry CTAs, stats, borders, and accents in both modes. Do not mix warm beige back in.
+3. **Framed photos, not floating rectangles.** Every photo sits in the `.photo-frame` system: 14px radius, 8-10px surface padding, 1.5px pale-teal border, hard offset teal shadow (`6px 6px 0`), caption inside the frame bottom strip. Markdown figures use the same frame through `.prose-pdd figure`.
+4. **Type does the hierarchy.** Bricolage Grotesque extrabold for the h1 (tight tracking), bold for section h2, Instrument Sans for body, IBM Plex Mono for data, dates, and values. No tiny uppercase or mono "kicker" eyebrow labels on page headers, and no "The ledger"-style corporate section names. Use accent bars (`.accent-bar`, `#1A5C75` to `#46C0A9`) as the small brand mark above headings.
+5. **Words are plain and human.** Short declarative sentences, concrete nouns, active voice, real numbers. No hype, no exclamation marks, no emoji, no "Oops". Statuses use the team's words: "Collected", "In progress", "First batch". Research memos, market-band essays, and internal trivia (like the charger code note) stay off public pages; methodology goes in a single "How we estimated these values" `<details>` accordion.
+6. **Cards exist where they help, with crisp pale-teal borders.** Cards use `rounded-[14px]` to `rounded-[18px]`, `border-[1.5px] border-line bg-surface`. The `line` token is the actual border color (`#CBE4E0` light / `#264550` dark); do not use `border-line/15` style alpha borders. Stat cards use `.stat-card` (tinted glass: `bg-surface/90 backdrop-blur-md`).
+7. **Light and dark are equal.** Every surface reads through semantic tokens. Never hard-code colors in components except the fixed footer dark value, hero wash, frame shadow, and accent/selection values in `index.css`.
+8. **Restrained, tactile motion.** 150ms hover color shifts, `active:scale-[0.97]` press feedback, 200ms card lift, 200ms gallery tilt straighten, 220ms glass dialog enter. Reduced motion stops animations, transitions, and tilts.
+9. **Two signature touches.** The `BirdPets` birds perched on the Home h1 (from the project's bird logo) and the liquid-glass leader `<dialog>` on About with the "Show baby photo" toggle inside it. Keep both subtle and working; do not add more mascots.
+10. **Real photos, real facts.** No stock photos, no AI-generated images, no invented numbers, quotes, specs, events, or partner names.
 
-**Ban list** (things that make a site look generic or AI-made; do not add them):
+**Ban list** (things that make the site look generic or AI-made or that the review cut; do not add them):
 
-- gradient hero or gradient text; decorative gradient blobs
-- pill "eyebrow" badges; glassmorphism
-- three equal cards in a row; four-up card grids with border and shadow
-- `rounded-3xl` containers; heavy drop shadows
-- quote icons; uppercase-tracked labels everywhere
-- decorative 01/02 numbering; icons in colored circles
-- emoji; lorem ipsum; invented facts, numbers, quotes, or specs; exclamation marks; "Oops"
+- warm beige newsprint bands, hairline-divided stacked lists, tiny monospace eyebrow labels / kickers
+- "The ledger", "About you", "Your help", and other template section names
+- internal research memos, market-band walls, warehouse sticker trivia on public pages
+- pill "eyebrow" badges on headers; quote icons; decorative 01/02 numbering; icons in colored circles; uppercase-tracked labels everywhere
+- generic blur drop shadows on cards (the only shadows are the photo-frame hard offset shadows and the glass dialog's soft shadow); `rounded-3xl` containers
+- generic three-card feature rows (the Donate options are three tactile cards on purpose; do not copy that pattern to marketing sections)
+- emoji; lorem ipsum; invented facts; exclamation marks; "Oops"; dead links
 
-**When adding a section:** pick an existing pattern first. Main sections use `border-t border-line/15 py-20 sm:py-28` (or `bg-wash border-y`), inside `.container-content`, with an h2 at `text-3xl sm:text-4xl` and a short lead in `text-muted max-w-xl`. Lead with the photo or the data when that is the point. Keep text measure at `max-w-xl`, `max-w-2xl`, or `max-w-[62ch]`. Use existing tokens and classes; do not add fonts, colors, or radii. Check the result at 390 and 1440 px in both themes.
+**When adding a section:** pick an existing pattern first. Main sections use `border-t border-line py-16 sm:py-20` or `border-y border-line bg-wash py-16 sm:py-20`, inside `.container-content`, with an h2 at `text-3xl sm:text-4xl` and a short lead in `text-muted max-w-xl`. Lead with the photo or the data when that is the point. Keep text measure at `max-w-xl`, `max-w-2xl`, or `max-w-[62ch]`. Use existing tokens and classes; do not add fonts, colors, or radii. Check the result at 390 and 1440 px in both themes.
 
 ## 6. Design system
 
@@ -45,33 +45,34 @@ Loaded in `index.html` from Google Fonts (with preconnect to `fonts.googleapis.c
 
 Type scale (copy these classes):
 
-- Kicker: class `.kicker` = `font-mono text-xs font-medium tracking-wide text-teal-700 dark:text-brand-cyan`. Sentence case, sparse, one per page header.
-- Page h1: `text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl`. Home hero: `font-display text-[clamp(2.75rem,7.5vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-heading`.
+- Page header: accent bar (`h-1.5 w-14` or `w-16`, `.accent-bar`, `rounded-full`), then h1 `text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl`. Home hero h1: `font-display text-[clamp(2.6rem,6.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-heading`.
 - Section h2: `font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl`.
-- Sub-heading h3: `text-xl font-bold leading-snug tracking-tight` (or `font-display text-2xl ...` in rows).
+- Sub-heading h3: `text-xl font-bold leading-snug tracking-tight` (route cards use `font-display text-lg`).
 - Lead paragraph: `text-lg leading-relaxed text-ink sm:text-xl`.
 - Body: `text-base leading-relaxed text-muted sm:text-[17px]` (intros often use `sm:text-lg`).
 - Small note: `text-sm leading-relaxed text-muted`.
-- Mono meta / date / caption: `font-mono text-xs text-muted sm:text-[13px]`. Photo captions: `mt-2 font-mono text-xs leading-relaxed text-muted`.
-- Article body (`.prose-pdd`): 1.0625rem / 1.75, `sm:text-lg`; h2 `mt-12 mb-3` 2xl/3xl; h3 `mt-9 mb-2` xl/2xl; p `my-5`; links teal underline; `ul` with 6px square teal markers; blockquote with a left teal rule; `figure` `my-9`; images full width, `rounded-[4px]`, `border-line/15`; figcaption mono xs muted.
+- Data / dates: `font-mono text-xs text-muted sm:text-[13px]`.
+- Photo captions (inside `.photo-frame`): `px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-ink`.
+- Article body (`.prose-pdd`): 1.0625rem / 1.75, `sm:text-lg`; h2 `mt-12 mb-3` 2xl/3xl; h3 `mt-9 mb-2` xl/2xl; p `my-5`; links `text-brand-slate dark:text-brand-cyan` underline; `ul` with 6px round teal markers (`#278693` light, `#46C0A9` dark); blockquote with a left teal rule; `figure` `my-9` with the photo-frame treatment; figcaption inside the frame at 13px ink.
 
 ### 6.2 Color tokens
 
-Defined as RGB triplets in `src/index.css` and exposed in `tailwind.config.js`, so Tailwind opacity modifiers work (`border-line/15`, `bg-canvas/80`). A single `.dark` class on `<html>` swaps the theme.
+Defined as RGB triplets in `src/index.css` and exposed in `tailwind.config.js`, so Tailwind opacity modifiers still work where they make sense (for example `bg-canvas/85` on the sticky nav). A single `.dark` class on `<html>` swaps the theme.
 
 | Token | Classes | Light (RGB / hex) | Dark (RGB / hex) |
 | --- | --- | --- | --- |
-| canvas | `bg-canvas` | 243 240 233 / #F3F0E9 | 12 24 30 / #0C181E |
-| wash | `bg-wash` | 233 228 217 / #E9E4D9 | 9 19 24 / #091318 |
-| surface | `bg-surface` | 250 248 243 / #FAF8F3 | 18 34 42 / #12222A |
-| raised | `bg-raised` | 255 255 255 / #FFFFFF | 24 44 54 / #182C36 |
-| ink | `text-ink` | 22 38 45 / #16262D | 232 233 226 / #E8E9E2 |
-| muted | `text-muted` | 78 98 106 / #4E626A | 158 176 182 / #9EB0B6 |
-| heading | `text-heading` | 13 43 54 / #0D2B36 | 243 241 234 / #F3F1EA |
-| line | `border-line` | 26 92 117 / #1A5C75 | 163 232 222 / #A3E8DE |
-| focus | `--c-focus` | 23 86 95 / #17565F | 70 192 169 / #46C0A9 |
+| canvas | `bg-canvas` | 247 251 250 / #F7FBFA | 13 27 32 / #0D1B20 |
+| wash | `bg-wash` | 235 245 244 / #EBF5F4 | 20 39 46 / #14272E |
+| surface | `bg-surface` | 255 255 255 / #FFFFFF | 20 39 46 / #14272E |
+| raised | `bg-raised` | 255 255 255 / #FFFFFF | 24 47 55 / #182F37 |
+| ink | `text-ink` | 45 69 80 / #2D4550 | 183 205 210 / #B7CDD2 |
+| muted | `text-muted` | 79 107 118 / #4F6B76 | 143 171 179 / #8FABB3 |
+| heading | `text-heading` | 26 92 117 / #1A5C75 | 242 250 250 / #F2FAFA |
+| line | `border-line` | 203 228 224 / #CBE4E0 | 38 69 80 / #264550 |
+| focus | `--c-focus` | 26 92 117 / #1A5C75 | 70 192 169 / #46C0A9 |
+| frame shadow | `--c-frame-shadow` | 163 232 222 / #A3E8DE | 26 92 117 / #1A5C75 |
 
-`line` is a base color, always used at low alpha for borders: `border-line/15` for hairlines, `/20` and `/25` for stronger rules and table lines, `/30` for inputs and secondary button borders, `/10` for subtle nav and list lines.
+`line` is now the full border color, not an alpha base. Structural borders use `border-line` (1px or `border-[1.5px]`). Do not write `border-line/15`, `/20`, `/25`, or `/30` on borders, dividers, or input outlines: those alphas were retired with the old token. Low-alpha use of `line` is only for subtle fills such as `hover:bg-line/10` or `::selection`.
 
 Fixed brand palette from the logo (`tailwind.config.js`):
 
@@ -81,45 +82,58 @@ Fixed brand palette from the logo (`tailwind.config.js`):
 
 Usage rules:
 
-- Accent text and links: `text-teal-700 dark:text-brand-cyan`.
-- Accent rules and marks: `bg-brand-teal dark:bg-brand-cyan` (for example the small square bullets in lists).
-- `.btn-primary`: `bg-heading text-canvas`, hover `bg-teal-700 text-white` (dark hover `bg-brand-cyan text-navy-950`).
-- `.btn-secondary`: transparent with `border-line/30`; hover accent border and text.
-- Footer: fixed deep slate `bg-[#0D2B36] text-[#F3F0E9]` (dark: `bg-[#091318] text-[#E8E9E2]`), white-alpha text and icons.
-- Status tags: `.status-tag` plus `.status-done` (teal-700 background, white text; dark: brand-cyan background, navy-950 text) for "Collected"; `.status-open` (outlined, muted text) for "In progress" and "First batch". In the shared `StatusTag` code only "Collected" gets `status-done`.
-- `theme-color` meta: light #F3F0E9, dark #0C181E. `useTheme.js` and the inline script in `index.html` must stay in sync.
+- Large stat numbers and values: `text-brand-teal dark:text-brand-cyan` (`.stat-value`, Numbers card values, decorative icons). Small accent text and links: `text-brand-slate dark:text-brand-cyan` (passes AA on white; `#278693` small text is about 4.3:1).
+- Accent bars and marks: `.accent-bar` = `linear-gradient(90deg, #1A5C75 0%, #46C0A9 100%)`; `.stat-bar` = `bg-brand-pale dark:bg-brand-cyan/70`.
+- `.btn-primary`: pill (`rounded-full`), `bg-brand-teal text-white`, hover `bg-brand-slate`; dark `bg-brand-cyan text-canvas`, hover `bg-brand-pale`. Note: white on `#278693` is about 4.27:1, slightly under AA 4.5:1 for 14px bold labels; the brief pins `#278693`, so keep it unless the team approves `#1F6F7A` for stricter contrast.
+- `.btn-secondary`: pill, `border-[1.5px] border-line bg-surface text-heading`; hover `border-brand-teal text-brand-slate` (dark `border-brand-cyan text-brand-cyan`).
+- Footer: light `bg-brand-slate text-white` with `border-t border-brand-cyan/40`; dark `bg-[#0A161B] text-[#E6F3F3]`. Secondary text is `text-white/75` or `/80`; social icon buttons are round `border-white/20` with hover `bg-white/10`.
+- Navbar: sticky `border-b border-line bg-canvas/85 backdrop-blur-md` (scrolled `bg-canvas/95`). Active link: `rounded-full bg-brand-pale/60 px-3 py-1.5 font-semibold text-brand-slate` (dark `bg-brand-cyan/15 text-brand-cyan`); inactive `font-medium text-ink/80 hover:bg-wash hover:text-heading`.
+- Status tags: `.status-tag` is a rounded pill; `.status-done` = `bg-brand-slate text-white` (dark `bg-brand-cyan text-canvas`) for "Collected"; `.status-open` = outlined `border-line`, muted text for "In progress", "In testing", and "First batch". Only "Collected" gets `status-done`.
+- `.role-pill`: `rounded-full bg-brand-pale/60 px-3 py-1 text-xs font-semibold text-brand-slate` (dark `bg-brand-cyan/15 text-brand-cyan`).
+- `theme-color` meta: light #F7FBFA, dark #0D1B20. `useTheme.js` and the inline script in `index.html` must stay in sync.
+- Hero wash: `.hero-wash` = `linear-gradient(180deg, #EBF5F4 0%, #F7FBFA 78%)` (dark `#14272E` to `#0D1B20`). The Home hero also has a pale panel behind the photo: `bg-brand-pale/45 dark:bg-brand-slate/50`.
 
 ### 6.3 Layout, spacing, radius
 
 - Container: `.container-content` = `mx-auto w-full max-w-content px-5 sm:px-8` (max width 76rem = 1216px).
-- Section rhythm: `py-20 sm:py-28` (80/112px) for main sections; `py-16 sm:py-24` for bands such as team, wider circle, and testimonials. Wash bands use `border-y border-line/15 bg-wash`; plain sections use `border-t border-line/15`.
+- Section rhythm: `py-16 sm:py-20` or `py-16 sm:py-24` for main sections; wash bands use `border-y border-line bg-wash`; plain sections use `border-t border-line`. Home hero uses `pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pt-20`.
 - Reading width: `max-w-3xl` (768px) for newsletter articles; `max-w-2xl`, `max-w-xl`, `max-w-[62ch]` for lead and body copy.
-- Grids: two-column splits `gap-10 lg:grid-cols-[...] lg:gap-16`; photo grids `gap-5 sm:gap-6`; 3-up strip `sm:grid-cols-3`; 4-up ledger uses a hairline grid (`gap-px bg-line/15` with cells in `bg-wash`).
-- Radius: 4px for photos, thumbnails, logo tiles, small icon buttons (`rounded-[4px]` or `rounded-md`); 6px (`rounded-md`) for buttons, inputs, panels, and menus. Nothing larger.
-- Breakpoints in use: base (mobile), `sm` 640, `md` 768 (desktop nav links appear, hamburger hides), `lg` 1024 (two-column layouts, 12-column team rows).
-- Shadows: none; separation comes from hairlines and the wash band.
+- Grids: two-column splits `gap-10 lg:grid-cols-[...] lg:gap-14/16`; photo grids `gap-5 sm:gap-6`; 3-column grids for the About gallery and leader cards (`sm:grid-cols-3`); Numbers inventory cards `gap-5 lg:grid-cols-3`; Donate cards `gap-5 sm:gap-6 lg:grid-cols-3`; action footer `md:grid-cols-2`.
+- Radius: 14px (`.photo-frame`, `.stat-card`), 16px (most cards, forms, buttons inside cards), 18px (Home action cards), 24px (leader dialog), 12px/10px/8px for inner images, pills (`rounded-full`) for buttons, status tags, role pills, chips, and nav links, `rounded-xl` for inputs and option cards inside the accordion. `rounded-3xl` (24px) is only the dialog; do not go larger.
+- Breakpoints in use: base (mobile), `sm` 640, `md` 768, `lg` 1024 (desktop nav links appear at `lg`; two-column layouts).
+- Shadows: the photo-frame hard offset shadow (`6px 6px 0 rgb(var(--c-frame-shadow))`), the leader card hover shadow (`hover:shadow-[6px_6px_0_rgb(var(--c-frame-shadow))]`), and the glass dialog shadow. No generic blur shadows on cards.
 
 ### 6.4 Shared classes (`src/index.css`, `@layer components`)
 
-- `.container-content`, `.kicker`
-- `.btn-primary`, `.btn-secondary`: inline-flex, `gap-2`, `rounded-md`, `px-5 py-3`, `text-sm font-semibold`, 150ms transitions, `active:scale-[0.98]`, focus ring, disabled opacity.
-- `.field-label`, `.field-input`: used by the contact and volunteer forms.
-- `.status-tag`, `.status-done`, `.status-open`
-- `.prose-pdd`: all article Markdown styling, including `figure`, `figcaption`, and `img`.
-- `.grain`: fixed full-screen SVG noise at 4% opacity, `z-30`, `pointer-events-none`, `aria-hidden`. It adds paper texture without touching content.
+- `.container-content`, `.hero-wash`, `.accent-bar`
+- `.btn-primary`, `.btn-secondary`: inline-flex, `gap-2`, `rounded-full`, `px-5 py-3`, `text-sm font-semibold`, 150ms transitions, `active:scale-[0.97]`, focus ring, disabled opacity.
+- `.field-label`, `.field-input`: plain labels and `rounded-xl border-[1.5px] border-line bg-canvas` inputs used by the contact and volunteer forms.
+- `.status-tag`, `.status-done`, `.status-open`, `.role-pill`
+- `.photo-frame`: `rounded-[14px] border-[1.5px] border-line bg-surface p-2 sm:p-2.5`; `box-shadow: 6px 6px 0 rgb(var(--c-frame-shadow))`; `img`/`video` are `w-full rounded-[8px] object-cover`; `figcaption` is `px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-ink`.
+- `.stat-card` (`flex h-full flex-col items-start gap-2 rounded-[14px] border-[1.5px] border-line bg-surface/90 p-5 backdrop-blur-md sm:p-6`), `.stat-value` (`font-display text-4xl font-extrabold leading-none tracking-tight tabular-nums text-brand-teal dark:text-brand-cyan`), `.stat-bar` (`h-1 w-8 rounded-full bg-brand-pale dark:bg-brand-cyan/70`). Used through `StatGrid` (`items: [{ value, label, compact? }]`).
+- `.tilt-l`, `.tilt-r`: -1deg / +1deg rotate with a 200ms transform transition, straighten on hover, none under 640px.
+- `.leader-dialog`: the liquid-glass drawer. Light: `background: rgba(255,255,255,0.65)`, `border: 1px solid rgba(255,255,255,0.5)`, `backdrop-filter: blur(18px) saturate(160%)`, `border-radius: 24px`, soft teal-tinted shadow. Dark: `background: rgba(20,39,46,0.68)`, `border-color: rgba(255,255,255,0.24)`. `::backdrop` is a teal radial-gradient (light) or deep slate/teal gradient (dark) with a 3px blur so the glass reads. `[open]` runs `leader-in` (opacity + 10px lift + scale 0.97, 220ms `cubic-bezier(0.2,0,0,1)`). `prefers-reduced-transparency: reduce` swaps to `rgb(var(--c-surface))` with no blur; `prefers-contrast: more` uses the surface color and a heading-colored border.
+- `.prose-pdd`: all article Markdown styling, including the framed `figure`, `figcaption`, and `img`.
+- `.grain`: fixed full-screen SVG noise at 3.5% opacity, `z-30`, `pointer-events-none`, `aria-hidden`. It adds a light workshop texture without touching content.
 - Bird animation classes: `.pdd-perched`, `.pdd-land-flare`, `.pdd-idle-tilt`, `.pdd-idle-flick`, `.pdd-idle-ruffle` (4s breathing loop plus one-shot flourishes).
+- `.kicker` was deleted in the clean workshop pass. Do not reintroduce mono eyebrow labels.
 
 ### 6.5 Theme, motion, accessibility
 
 - Theme: light by default. The toggle lives in `Navbar` (desktop beside the links, mobile beside the menu button) and calls `useTheme`, which saves `pdd:theme` ("light" or "dark") in localStorage. An inline script in `index.html` applies the saved class before first paint so the wrong theme never flashes. The OS/browser dark preference is ignored until the visitor toggles. `ThemeToggle` has an `aria-label`, `aria-pressed`, and a title.
-- Motion: `Reveal` uses `useInView` (IntersectionObserver, one-shot, threshold 0.12, rootMargin -40px) and switches between `translate-y-2 opacity-0` and `translate-y-0 opacity-100` with a 300ms ease-out transition. An optional `delay` prop staggers siblings (the contact section uses 0 and 80ms). Buttons press to 0.98 scale, small icon buttons to 0.95.
-- Reduced motion: a global media query drops animation and transition durations to 0.001ms, disables bird animations, and sets `scroll-behavior: auto`.
-- Accessibility: 2px `focus-visible` outline using `--c-focus` with 2px offset; skip link in `Layout`; `aria-label="Main"` on the nav; `aria-expanded` and `aria-controls` on the mobile menu button; `aria-pressed` on the baby-photo toggle; decorative icons `aria-hidden`; real descriptive `alt` text on every photo; empty `alt` on the logo image that sits beside the wordmark; a visually hidden `caption` on the hardware table; status shown as text, not color alone; one `h1` per page, sections use `h2`/`h3`.
+- Motion: `Reveal` uses `useInView` (IntersectionObserver, one-shot, threshold 0.12, rootMargin -40px) and switches between `translate-y-2 opacity-0` and `translate-y-0 opacity-100` with a 300ms ease-out transition (still used on the Newsletter page; Home, About, and Numbers do not use it for above-the-fold content). Buttons press to 0.97 scale, small icon buttons to 0.95. Cards lift 4px on hover (`hover:-translate-y-1`) and leader cards gain the hard offset shadow. The leader dialog opens with the 220ms `leader-in` animation. Gallery photos lean 1 degree and straighten on hover (200ms).
+- Reduced motion: a global media query drops animation and transition durations to 0.001ms, disables bird animations, sets `scroll-behavior: auto`, and forces `.tilt-l`/`.tilt-r` to `transform: none`.
+- Reduced transparency / contrast: `.leader-dialog` becomes opaque without backdrop blur under `prefers-reduced-transparency: reduce`, and uses the surface color with a heading-colored border under `prefers-contrast: more`.
+- Accessibility: 2px `focus-visible` outline using `--c-focus` with 2px offset; skip link in `Layout`; `aria-label="Main"` on the nav; `aria-expanded` and `aria-controls` on the mobile menu button; leader cards are real buttons with `aria-haspopup="dialog"` and `aria-label="Read more about ..."`; the native `<dialog>` traps focus, closes on Esc, backdrop click, or the "Close bio" button, and returns focus to the card; `aria-pressed` on the baby-photo toggle; decorative icons `aria-hidden`; real descriptive `alt` text on every photo; empty `alt` on the logo image that sits beside the wordmark; status shown as text, not color alone; one `h1` per page, sections use `h2`/`h3`.
 - BirdPets (`src/components/BirdPets/`): perched SVG birds on the hero h1, positioned from measured headline boxes (`useLayoutMetrics.js`), with personalities (wanderer, hummer, glider) and idle flourishes. Props: `count` (1-8, default 2; small screens clamp to 2), `containerRef`, `landmarkRef`, `className`. Home reads `?birds=N` (clamped, logs a warning on bad input) and `?birds-seed=N` (repeatable runs). Debug hitboxes: `/?birds-debug-pads`. Reduced motion turns the animation off.
+- Volunteer role pills: each pill is a `<label>` wrapping a visually hidden `<input type="radio" name="interest_area" required>` with a `peer` class; the visible span uses `peer-focus-visible:ring-2`, selected state `bg-brand-teal text-white` (dark `bg-brand-cyan text-canvas`), and `active:scale-[0.97]`. The form is controlled (`interest` state) so the helper hint under the group updates.
 
 ### 6.6 Responsive behavior (as verified)
 
-- Navbar: logo and wordmark on the left; links, theme toggle, and Volunteer button on the right from `md` up. Below `md`: theme toggle and hamburger; the menu opens a bordered panel with large display-font links and a full-width Volunteer button; it closes on route change.
-- Home: hero becomes one column below `lg`; stats are 2 columns on mobile and 4 from `sm`; the photo roll is one column on mobile and a 12-column grid from `sm`; ledger cards go 1 -> 2 -> 4 columns.
-- Hardware table: scrolls horizontally inside its wrapper below 640px; the page itself never scrolls sideways.
-- No page scrolls sideways at 320, 375, 390, 768, 1024, or 1440 px (checked during the redesign pass).
+- Navbar: logo and wordmark on the left; links, theme toggle, and Volunteer button on the right from `lg` (1024 px) up. Below `lg`: theme toggle and hamburger; the menu opens a `border-t border-line bg-canvas` panel with large display-font links (active pill or hover wash) and a full-width Volunteer button; it closes on route change.
+- Home: hero becomes one column below `lg`; stats are 2 columns on mobile and 4 from `sm`, all cards equal height with the value at the top; What We Do stacks below `lg`; newsletter cards are 1 column on mobile, 2 from `sm`; action cards stack below `md`.
+- About: gallery is 3 columns from `sm` (tilts disabled below `sm`); video feature stacks below `lg`; leader grid is 3 columns from `sm` and 1 column on phones; the dialog is `w-[calc(100%-2rem)] max-w-3xl` with `max-h-[86dvh] overflow-y-auto` and a single column below `sm`; contributor and partner cards go 1 -> 2 columns from `sm`.
+- Numbers: stat grid 2 -> 4 columns; inventory cards 1 -> 3 columns from `lg`; bench cards 1 -> 2 from `lg`; "Where it came from" batches + hand truck photo stack below `lg`; the value-method accordion is full width with internal `sm:grid-cols-2`.
+- Donate: three cards stack on phones/tablets and sit side by side from `lg`; buttons are pinned to the bottom of equal-height cards; the contact section is 1 -> 2 columns from `lg`.
+- Volunteer: photo + role pills column and form column stack below `lg`; the form's name/email, grade/school, and parent/availability pairs are 2 columns from `sm`.
+- No page scrolls sideways at 390 or 1440 px in the clean workshop sweep (scrollWidth - innerWidth = -15, the scrollbar allowance). Earlier passes checked 320, 375, 390, 768, 1024, and 1440 px.

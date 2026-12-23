@@ -12,49 +12,66 @@ Frontmatter is simple `key: value` lines:
 
 - `title` (required): h1, card title, and SEO title `<title> | Project Digital Divide`.
 - `date` (required for the sitemap; `YYYY-MM-DD`; displayed as e.g. "December 20, 2026" in local time).
-- `status` (optional): "Collected" gets the filled teal `.status-done` tag. Any other text ("First batch", "In progress") gets the outlined `.status-open` tag.
+- `status` (optional): "Collected" gets the filled `.status-done` tag. Any other text ("First batch", "In progress") gets the outlined `.status-open` tag.
 - `excerpt`: card text, intro under the h1, meta description, and OG/Twitter description. Keep it two plain sentences.
-- `image`: public path for the lead photo (e.g. `/news/klein-pickup-2.jpg`). Used as the cover and as the article's OG image (`siteUrl + image`).
-- `imageAlt`: alt text and caption for the lead photo.
+- `image`: public path for the cover photo (e.g. `/news/klein-pickup-1.jpg`). Used as the card image, the article's lead image, and its OG image (`siteUrl + image`). Pick a photo that is not already used in the Home hero.
+- `imageAlt`: alt text and caption for the cover photo (it is also rendered inside the photo frame under the card image).
 
-Body: GitHub-flavored Markdown rendered with `react-markdown` and `remark-gfm`. Images use `![alt text](/path.jpg "Caption text")`; `NewsletterPost.jsx` renders them as `<figure><img alt loading="lazy"><figcaption>{title || alt}</figcaption></figure>`. If the body already contains the same image path as `image`, the lead image block is skipped (`coverInBody`). External links open in a new tab with `rel="noopener noreferrer"`.
+Body: GitHub-flavored Markdown rendered with `react-markdown` and `remark-gfm`. Images use `![alt text](/path.jpg "Caption text")`; `NewsletterPost.jsx` renders them as `<figure><img alt loading="lazy"><figcaption>{title || alt}</figcaption></figure>`, and `.prose-pdd figure` gives them the photo-frame treatment (caption inside the frame). If the body already contains the same image path as `image`, the separate lead image block is skipped (`coverInBody`). External links open in a new tab with `rel="noopener noreferrer"`.
 
 To add a post: create the md file, put photos in `public/news/` or `public/photos/`, run `npm run build` (refreshes `public/sitemap.xml`), then check `/newsletter` and the post in the browser. Keep the house rules: real photos only, statuses in the team's words, titles with `|`.
 
-Current posts: `klein-isd-pickup.md` ("Our Second Batch: Klein ISD", 2026-12-20, Collected) and `welcome.md` ("Welcome to Project Digital Divide", 2026-06-13, First batch).
+Current posts:
 
-### 7.2 Inventory and value data (`src/data/inventory.js`)
+- `klein-isd-pickup.md` ("Our Second Batch: Klein ISD", 2026-12-20, Collected). Cover: `/news/klein-pickup-1.jpg` (the warehouse photo; the body embeds pickup-1, pickup-2, pickup-3).
+- `welcome.md` ("Welcome to Project Digital Divide", 2026-06-13, First batch). Cover: `/bench-joshua.jpg`; body includes `/photos/alvin-pickup-hand-truck.jpg` along with alvin-pickup-loading, michelle-holding-laptops, and laptop-stacks.
 
-All facts about the 400 collected items live here. Values are estimates from resale and retail checks, not appraisals.
+### 7.2 Inventory, bench, and value data (`src/data/inventory.js`)
 
-- `inventoryUpdated = 'December 23, 2026'` (shown on the Home ledger and Hardware header).
-- `inventoryTotals = { items: 400, laptops: 200, chargers: 200, districts: 2, usedValue: 9500, retailValue: 27000 }`.
-- `valueTotals`: two entries (`used`, `retail`) with `id`, `name`, `basis`, `value`. Shown on the Home ledger cards and the Hardware summary; the Hardware total row uses `inventoryTotals`.
-- `inventoryItems`: four rows of 100 units each; each has `used: { value, each }` and `retail: { value, each }`. `value` is the low-end total for 100 units; `each` is the low-end per-unit text.
+All facts about the 400 collected items and the bench live here. Values are estimates from resale and retail checks, not appraisals.
+
+- `inventoryUpdated = 'December 23, 2026'` (shown on the Numbers header).
+- `inventoryTotals = { items: 400, laptops: 200, chargers: 200, districts: 2, usedValue: 9500, retailValue: 27000 }`. Used on the Numbers summary, the totals line under the cards, the accordion, and the Home impact bar (items, laptops, districts).
+- `valueTotals`: two entries (`used`, `retail`) with `id`, `name`, `basis`, `value`. Shown inside the "How we estimated these values" accordion on Numbers.
+- `inventoryCards`: three cards for the Numbers page. Each has `id`, `name`, `district`, `count`, `status`, `specs` (array of short strings), `used: { value, each }`, `retail: { value, each }`, `photo` (public path or `null`), `photoAlt`, `photoCaption`.
+  - `dell-3130` - Dell Latitude 3130, Alvin ISD, 100, Collected, specs `['Intel Pentium Silver', '4 GB RAM', '128 GB SSD']`, used `{ value: 4000, each: '$40 each' }`, retail `{ value: 14000, each: '$140 each' }`, photo `/photos/laptop-stacks.jpg` ("Stacks of Dell Latitude 3130s during a build session.").
+  - `lenovo-500e` - Lenovo 500e Gen 3 Chromebook, Klein ISD, 100, Collected, specs `['ChromeOS', 'USB-C charging']`, used `{ value: 4500, each: '$45 each' }`, retail `{ value: 10000, each: '$100 each' }`, photo `/news/klein-pickup-3.jpg` ("Lenovo 500e Gen 3 Chromebooks from the Klein ISD pickup, December 2026.").
+  - `chargers` - USB-C chargers, Alvin ISD and Klein ISD, 200, Collected, specs `['100 Dell 65W USB-C', '100 Lenovo 45W USB-C']`, used `{ value: 1000, each: '$5 each' }`, retail `{ value: 3000, each: '$15 each' }`, photo `null` (the page shows a `PhotoPlaceholder` labeled "Chargers" with the caption "Photo coming soon: coiled Dell 65W and Lenovo 45W USB-C chargers.").
+- `bench`: `{ machine: 'Dell Latitude 3130', specs: ['Intel Pentium Silver', '4 GB single-channel RAM', '128 GB SSD'], checks: ['Cold boot time', 'Memory with eight open browser tabs', 'Wi-Fi', 'Trackpad', 'Audio'], operatingSystems: ['Lubuntu', 'Linux Mint Xfce', 'ChromeOS', 'Raspberry Pi', 'mini Windows 11'], note: 'About one in five machines needs a minor part swapped. The rest need software.' }`. Rendered as the "OS notes from the bench" section on Numbers.
 - `basisNote`: "Both totals are the low end of each estimate. The used figure is what the gear would realistically bring in cash. The retail figure is what it would cost to replace every item new and sealed. These are estimates, not appraisals."
-- `valueNotes`: three explanation blocks (eBay fees and shipping, charger resale, grant and in-kind value). They still quote market price bands; those are explanation, not totals.
-- `chargerCodeNote`: documents the `24SOL9b` code on the Lenovo 45W adapters (not a standard Lenovo retail part number; likely a batch, date, or warehouse code).
-- `batches`: two entries (Alvin ISD, Klein ISD) with `logo`, `model`, `detail`, `status`, `date`. Used by Hardware "Where it came from".
-- `pilotStatus = { laptopUnitCost: 12, devicesDeployed: 'In progress', workshopsRun: 'In progress' }`.
+- `valueNotes`: three explanation blocks (eBay fees and shipping, charger resale, grant and in-kind value). They still quote market price bands; those are explanation, not card totals. They live inside the accordion only.
+- `batches`: two entries (Alvin ISD, Klein ISD) with `logo`, `model`, `detail`, `status`, `date`. Used by Numbers "Where it came from".
+- `pilotStatus = { laptopUnitCost: 12, devicesDeployed: 'In progress', workshopsRun: 'In progress' }`. The Home impact bar shows `$${pilotStatus.laptopUnitCost}`; the Numbers summary shows `devicesDeployed` with `compact: true`.
+
+Removed in the clean workshop pass: `chargerCodeNote` (the `24SOL9b` warehouse sticker note) and `inventoryItems` (the old four-row table). `inventoryCards` is now the single per-model source.
 
 Rules:
 
-- Item `used.value` and `retail.value` must add up to `inventoryTotals.usedValue` and `inventoryTotals.retailValue` (now 4,000 + 4,500 + 500 + 500 = 9,500 and 14,000 + 10,000 + 1,500 + 1,500 = 27,000), and `each` must equal `value / 100`. When the team gives new numbers, change rows and totals together and check the Hardware table.
-- `batches` in `inventory.js` and `partners` in `src/data/contributors.js` both describe the districts (Hardware uses `batches`; About's WiderCircle uses `partners`). Keep both in sync.
+- `inventoryCards` `used.value` must add up to `inventoryTotals.usedValue` (now 4,000 + 4,500 + 1,000 = 9,500) and `retail.value` must add up to `inventoryTotals.retailValue` (14,000 + 10,000 + 3,000 = 27,000). Each `each` equals `value / count` ($40/$45/$5 used; $140/$100/$15 retail). There is a comment at the top of `inventory.js` with these sums. When the team gives new numbers, change card rows and totals together and check the Numbers page and Home impact bar.
+- The published totals ($9,500 used, $27,000 retail) and the $12 unit cost are pending team confirmation against the separate valuation chat (see the open items in `HANDOFF.md` and chapter 5). Do not change them until the team says which sheet to stand behind.
+- `batches` in `inventory.js` and `partners` in `src/data/contributors.js` both describe the districts (Numbers uses `batches`; About's WiderCircle uses `partners`). Keep both in sync.
 - Do not mark a batch "Collected" until the pickup actually happened.
+- Only list OSes and bench checks the team has actually written about. Do not add a new OS to `bench.operatingSystems` without a real bench note or photo to back it ("ChromeOS Flex", for example, was suggested in review but is not verified; the data says ChromeOS).
 
 ### 7.3 Team, contributors, testimonials, config
 
-- `src/data/team.js`: `team` array. Active leads render on About as alternating photo/text rows; `active: false` hides a member without deleting the bio. `photo` and `altPhoto` are public paths (`/team/michelle.jpg`, `/team/babymichelle.jpg`); `altPhotoLabel` labels the toggle. Lead rows show `role || focus` in the mono teal line.
-- `src/data/contributors.js`: `contributors` (cards: `name`, `role`, `contribution`, `photo`, `link`), `partners` (district rows: `name`, `short`, `logo`, `status`, `note`), `sponsors` (empty today; when filled it renders rows with `name`, `note`, `tier` - Supporter, Partner, or Sponsor).
-- `src/data/testimonials.js`: `aboutTestimonials` (two short quotes from Heather Brown, Executive Director of Technology Services for Alvin ISD) is used on About. The older `testimonials` export is no longer used by any page.
-- `src/config.js`: `site.email`, `site.socials.instagram`, and `SUBMIT_ENDPOINT = '/api/submit'`.
+- `src/data/team.js`: `team` array. Active leads render on About as a 3-column portrait grid in `TeamGrid`; `active: false` hides a member without deleting the bio. Each active lead has `focus` (shown in `.role-pill`), `hook` (the one-sentence card line), `photo`, `altPhoto`, `altPhotoLabel`, and `bio` (shown in the glass dialog). Inactive entries keep `focus`, `photo: null`, and `bio`.
+  - Michelle Truong, Narrative & Workshops. Hook: "Asked Alvin ISD for retired laptops and stayed on the thread for four months." Bio: "Michelle opened the district conversation that secured our first 100 laptops. She sent the first inquiry to Alvin ISD, stayed on it through four months of reviews until the board approved the transfer, and now writes grant narratives, runs social media, and designs the student build workshops." (shortened in the clean workshop pass to match Joseph and Joshua).
+  - Joseph Hu, Operations & Web. Hook: "Keeps the batches moving, volunteers onboarded, and this website standing."
+  - Joshua de Leon, Hardware & Systems. Hook: "Runs the bench where every laptop gets checked, fixed, and tested."
+- `src/data/contributors.js`: `contributors` (cards: `name`, `role`, `contribution`, `photo`, `link`), `partners` (district cards: `name`, `short`, `logo`, `status`, `note`), `sponsors` (empty today; when filled it renders rows with `name`, `note`, `tier` - Supporter, Partner, or Sponsor).
+- `src/data/testimonials.js`: `aboutTestimonials` holds **one** quote today from Heather Brown, Executive Director of Technology Services, Alvin ISD ("Rather than waiting for opportunities to come to her, she actively creates them. Her efforts reflect a level of maturity and leadership that is uncommon for someone her age."). Add another object to the array when a second district sends a quote; `Testimonials.jsx` stacks extras. The legacy `testimonials` export was removed.
+- `src/data/photos.js`: the `photos` record map and `aboutGallery` (3 photos). See chapter 4.
+- `src/config.js`:
+  - `site = { name, shortName, email: 'projectdigitaldivide.org@gmail.com', socials: { instagram } }`
+  - `SUBMIT_ENDPOINT = '/api/submit'`
+  - `donate = { hcbUrl: null, wishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/2BSB1I7207W2K?ref_=wl_share' }`. `hcbUrl` has a TODO comment; set it to the project's HCB giving-page URL. While it is `null`, the "Chip in for parts" button on `/donate` is a mailto to `site.email` with subject "Chip in for parts"; once set, it becomes "Chip in through HCB" and opens the URL in a new tab (`target="_blank" rel="noopener noreferrer"`).
 
 ## 8. SEO and metadata
 
 ### 8.1 One source for page metadata
 
-- `src/lib/seo.js` exports `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage` (`${siteUrl}/logo.webp`) and `seo` with `home`, `about`, `newsletter`, `hardware`, `volunteer`, `notFound` entries (`title`, `description`, `path`).
+- `src/lib/seo.js` exports `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage` (`${siteUrl}/logo.webp`) and `seo` with `home`, `about`, `newsletter`, `numbers`, `volunteer`, `donate`, `notFound` entries (`title`, `description`, `path`). The old `hardware` entry was removed.
 - `src/components/Seo.jsx` is the shared `<Helmet>` block every page renders first. Props: `title`, `description`, `path` (null on 404), `type` (`website` default, `article` for posts), `image`, `imageAlt`, `publishedTime`, `card` (`summary` default, `summary_large_image` for posts), `noindex`.
 - Output order: `<title>`, `meta description`, `meta robots` (always emitted: `index, follow` or `noindex`), `link canonical` (when `path`), `og:site_name`, `og:type`, `og:title`, `og:description`, `og:url` (when `path`), `og:image`, `og:image:alt`, optional `article:published_time`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`.
 - Posts (`NewsletterPost.jsx`) pass `title={`${post.title} | Project Digital Divide`}`, `description={post.excerpt}`, `path={`/newsletter/${slug}`}`, `type="article"`, `image={`${siteUrl}${post.image}`}`, `imageAlt`, `publishedTime={post.date}`, `card="summary_large_image"`.
@@ -64,7 +81,7 @@ Rules:
 
 - One separator style everywhere: a pipe with spaces. Never use `&` in titles or descriptions.
 - Home: `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`.
-- Other pages: `<Page> | Project Digital Divide`, where `<Page>` matches the nav label (About, Newsletter, Hardware, Volunteer). 404: `Page not found | Project Digital Divide`.
+- Other pages: `<Page> | Project Digital Divide`, where `<Page>` matches the nav label (About, Newsletter, Numbers, Volunteer, Donate). 404: `Page not found | Project Digital Divide`.
 - Posts: `<Post title> | Project Digital Divide`.
 - Descriptions are two plain sentences, page-specific, and name "Project Digital Divide in Pearland, Texas". Posts use their frontmatter `excerpt`.
 
@@ -75,21 +92,25 @@ Rules:
 | `/newsletter` | Newsletter \| Project Digital Divide | Newsletter from Project Digital Divide in Pearland, Texas. Notes from the bench on pickups, repairs, and placing devices with Houston-area students. |
 | `/newsletter/klein-isd-pickup` | Our Second Batch: Klein ISD \| Project Digital Divide | We collected our second batch of retired school devices: 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers from Klein ISD. With the 100 Dell Latitude 3130s from Alvin ISD, we now work with two districts. |
 | `/newsletter/welcome` | Welcome to Project Digital Divide \| Project Digital Divide | How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started building a logistics bridge for local students. |
-| `/hardware` | Hardware \| Project Digital Divide | Hardware collected by Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, with used resale and retail replacement value estimates. |
+| `/numbers` | Numbers \| Project Digital Divide | Numbers behind Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, and what each model is worth. We also list the operating systems we test on the bench. |
 | `/volunteer` | Volunteer \| Project Digital Divide | Volunteer with Project Digital Divide in Pearland, Texas. Help test and set up retired laptops, mentor at workshops, or reach out to school districts. |
-| 404 | Page not found \| Project Digital Divide | The page you are looking for is not here. Visit Project Digital Divide for our newsletter, collected hardware, and ways to volunteer. |
+| `/donate` | Donate \| Project Digital Divide | Chip in for parts, send supplies from our Amazon wishlist, or donate retired laptops to Project Digital Divide in Pearland, Texas. We fix devices up and place them with students at no cost. |
+| 404 | Page not found \| Project Digital Divide | The page you are looking for is not here. Visit Project Digital Divide for our numbers, newsletter, and ways to help. |
+
+- `/hardware` has no SEO entry of its own: `App.jsx` renders `<Navigate to="/numbers" replace />`. It is not in the sitemap. Search Console may still hold the old URL; the client-side redirect sends visitors to `/numbers`, and `/numbers` is the canonical page.
 
 ### 8.3 Static tags in index.html and the duplicate-tag fix
 
 - `index.html` carries the Home defaults for non-JavaScript crawlers and link previews (title, description, robots, canonical, Open Graph, Twitter).
 - Every managed static tag has `data-rh="true"`. `react-helmet-async` looks for that attribute when it updates head tags. Without it, Helmet adds a second set of tags next to the static ones. That was the real cause of mixed Google descriptions: every inner page had two descriptions and two canonicals, with the Home values first.
 - Do not remove `data-rh="true"` from those tags, and do not add new static SEO tags without it. Non-Helmet tags that should stay untouched (geo tags, keywords, favicon, fonts, JSON-LD, theme-color) do not carry the attribute.
+- `theme-color` is `#F7FBFA` (light) and `#0D1B20` (dark); the inline pre-paint script swaps it with the theme.
 - When `Seo` renders, the static defaults are replaced by the page's own tags.
 
 ### 8.4 sitemap.xml, robots.txt, JSON-LD, Search Console
 
-- `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: 7 URLs (`/`, `/about`, `/newsletter`, `/hardware`, `/volunteer`, plus the two posts). Add new static routes there.
+- `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: **8 URLs** - `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, `/newsletter/welcome`. Add new static routes there (and keep `/hardware` out; it redirects).
 - `public/robots.txt` allows all crawlers and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
 - JSON-LD in `index.html`: NGO schema with name, URL, logo, email, address (Pearland, TX), areaServed, and `sameAs`; its description matches the Home description. `sameAs` lists only `https://github.com/projectdigitaldivide/website` (`7c00f88`). `nonprofitStatus` is not present (`a9c7065`): the project is fiscally sponsored by HCB, not a 501(c)(3) itself.
 - `google-site-verification` in `index.html` carries the real Search Console token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same value as the apex DNS TXT record (`google-site-verification=ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`). If the token changes in Search Console, update the meta tag and the DNS record together. Requesting indexing happens in Search Console (URL Inspection -> Request indexing) and needs a signed-in account.
-- After deploying, use Search Console "Request indexing" for the main pages so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.
+- After deploying, use Search Console "Request indexing" for `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.

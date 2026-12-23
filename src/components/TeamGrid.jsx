@@ -11,8 +11,10 @@ export default function TeamGrid() {
   const [openMember, setOpenMember] = useState(null)
   const [altShown, setAltShown] = useState(false)
   const dialogRef = useRef(null)
+  const triggerRef = useRef(null)
 
-  const open = (member) => {
+  const open = (member, trigger) => {
+    triggerRef.current = trigger
     setAltShown(false)
     setOpenMember(member)
   }
@@ -24,7 +26,18 @@ export default function TeamGrid() {
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
-    if (openMember && !dialog.open) dialog.showModal()
+    if (openMember && !dialog.open) {
+      dialog.showModal()
+      // Grow the dialog from the card that was clicked.
+      const box = dialog.getBoundingClientRect()
+      const trigger = triggerRef.current?.getBoundingClientRect()
+      if (trigger && box.width && box.height) {
+        const x = Math.round(((trigger.left + trigger.width / 2 - box.left) / box.width) * 100)
+        const y = Math.round(((trigger.top + trigger.height / 2 - box.top) / box.height) * 100)
+        dialog.style.setProperty('--leader-origin-x', `${x}%`)
+        dialog.style.setProperty('--leader-origin-y', `${y}%`)
+      }
+    }
   }, [openMember])
 
   const member = openMember
@@ -41,7 +54,7 @@ export default function TeamGrid() {
           {roster.map((m) => (
             <article
               key={m.name}
-              className="group relative flex h-full flex-col rounded-[10px] border border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+              className="group relative flex h-full flex-col rounded-[10px] border border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-md group-active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
             >
               {m.photo ? (
                 <img
@@ -70,7 +83,7 @@ export default function TeamGrid() {
                 className="absolute inset-0 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 aria-haspopup="dialog"
                 aria-label={`Read more about ${m.name}`}
-                onClick={() => open(m)}
+                onClick={(e) => open(m, e.currentTarget)}
               />
             </article>
           ))}

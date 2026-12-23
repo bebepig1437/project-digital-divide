@@ -46,6 +46,23 @@ export default function About() {
         </div>
       </section>
 
+      <section className="container-content pb-16 sm:pb-24" aria-label="First-meeting video">
+        <figure>
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster="/media/first-meeting-poster.jpg"
+            className="aspect-video w-full rounded-[4px] border border-line/15"
+          >
+            <source src="/media/first-meeting.mp4" type="video/mp4" />
+          </video>
+          <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
+            First meeting, 2026.
+          </figcaption>
+        </figure>
+      </section>
+
       <TeamHorizonExpander />
 
       <WiderCircle />

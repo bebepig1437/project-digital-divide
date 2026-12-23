@@ -53,7 +53,7 @@ Still open:
 
 1. **Google Search Console token.** `google-site-verification` in `index.html` is placeholder text. Replace it and request indexing for the main routes after deploying.
 2. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is a personal Gmail, `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
-3. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals when available.
+3. **Higher-resolution photos.** The 13 LinkedIn photos are 800 px wide. Replace them with camera originals when available.
 4. **Instagram photos** must be exported by hand (login wall).
 5. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and the `testimonials` export in `src/data/testimonials.js` are unused. Old screenshots live at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`). `README.md` is older than this redesign (outdated file tree and notes). Clean these in a later pass; nothing depends on them.
 6. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
@@ -128,7 +128,7 @@ Do not break:
 | `src/content/posts/*.md` | Newsletter posts |
 | `api/submit.js` | Vercel function: contact + volunteer email via Resend |
 | `scripts/generate-sitemap.mjs` | Build-time sitemap generator |
-| `public/` | Logo files, `news/`, `photos/`, `team/`, `partners/`, `media/` (`first-meeting.mp4`, `first-meeting-poster.jpg`), `robots.txt`, `sitemap.xml`, `bench-joshua.jpg` |
+| `public/` | Logo files, `news/`, `photos/` (album at `photos/README.md`), `team/`, `partners/`, `media/` (`first-meeting.mp4`, `first-meeting-poster.jpg`), `robots.txt`, `sitemap.xml`, `bench-joshua.jpg` |
 | `vercel.json` | SPA rewrites |
 | `vite.config.js` | Vite + React plugin + dev `/api/submit` middleware |
 | `.env.example` | Resend env variable template |

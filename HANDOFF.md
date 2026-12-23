@@ -220,7 +220,7 @@ The look is "the bench log": an honest workshop field notebook with a warm paper
 - Each page emits one title, description, robots value (`index, follow` or `noindex`), canonical (except 404), Open Graph, and Twitter tags. Posts use `type="article"`, `summary_large_image`, and the post's cover image.
 - `public/robots.txt` allows all crawlers and points to the www sitemap. `public/sitemap.xml` is generated at build time (7 URLs).
 - JSON-LD in `index.html`: NGO schema with name, URL, logo, email, Pearland TX address, areaServed, and `sameAs` pointing to the org GitHub repo. No `nonprofitStatus`.
-- `google-site-verification` in `index.html` is still placeholder text.
+- `google-site-verification` in `index.html` uses the real token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same token as the apex DNS TXT record (`google-site-verification=...`). Keep the meta tag and DNS record in sync when the token changes. Verification and indexing are managed in Search Console.
 - Full title/description table and rules: chapter 3, section 8.
 
 ## Checks: what passed and what was not checked
@@ -252,7 +252,7 @@ Not checked:
 
 ## Open items and follow-ups
 
-1. **Google Search Console token.** `google-site-verification` in `index.html` is placeholder text. Replace it with the real Search Console token, then request indexing for the main routes.
+1. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` now carries the real token from the apex DNS TXT record (`ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`). Confirm the property in Search Console, then request indexing (URL Inspection -> Request indexing) for `/`, `/about`, `/newsletter`, `/hardware`, `/volunteer`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome`. This needs a signed-in Search Console account and cannot be done from the repo.
 2. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
 3. **Visual pass on the live site.** Click through `/`, `/about`, `/newsletter`, both posts, `/hardware`, `/volunteer`, and an unknown URL at phone and desktop widths in both themes.
 4. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals (about 1600 px wide, JPEG around 80) when available.
@@ -305,6 +305,7 @@ Do not break:
 - **December 22-23, 2026 (before the redesign):** PR #1 adds the Klein ISD pickup article with photos and updates the pilot laptop count to 200. `main` gets the 400-item inventory data and handoff docs.
 - **December 23, 2026:** Full "bench log" redesign, SEO unification, photo pass from LinkedIn, value display switched to low-end totals, `/hardware` page, repo moved to `projectdigitaldivide/website`, PR #2 opened and merged (`710323d`), repo links fixed (`7c00f88`), nonprofit status removed from JSON-LD (`a9c7065`), first-meeting video added (`7b51fc1`), handoff docs updated (`4ea8e16`).
 - **December 23, 2026 (after merge):** PR #1's original commits merged into `main` (`1cc4931`); merged Freebuff branch deleted; Vercel project reconnected to the new repo; empty commit `16c56cf` triggered the production deploy; live site verified on the new design; this handoff rewritten as the full master reference.
+- **December 23, 2026 (Search Console):** `index.html` now carries the real Google Search Console verification token from the apex DNS TXT record instead of the placeholder. Requesting indexing for the main pages still needs a Search Console login (open item 1).
 
 ## For an AI agent or a new maintainer
 

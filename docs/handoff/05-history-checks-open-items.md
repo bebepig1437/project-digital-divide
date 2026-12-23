@@ -22,6 +22,7 @@ This pass, on December 23, 2026:
 12. **Vercel reconnect and production deploy.** After the repo moved to the `projectdigitaldivide` organization, Vercel stopped creating deployments. The live site stayed on the Production deployment from `a364ec4` (01:52 UTC) even after PR #2 merged. The Vercel project was reconnected to `projectdigitaldivide/website`; a new push was needed to start a build. Empty commit `16c56cf` (`chore: trigger Vercel production deploy`) was pushed to `main`; Vercel created a Production deployment at 15:08:49 UTC and the live HTML updated at 15:09:03 UTC.
 13. **Live verification.** After the deploy, the live site served the new title and new hashed bundles, the video and poster returned the right content types, the apex domain redirected to `www`, and `/about` returned 200 (see section 11).
 14. **Handoff rewrite.** `HANDOFF.md` was rewritten as the full master reference for the whole site (project facts, routes, stack, git history, hosting and deployment runbook, domain and DNS, environment variables, local development, editing quick reference, design and SEO summaries, checks, open items, troubleshooting, change log). Chapters 1, 4, and 5 were updated to match.
+15. **Search Console meta tag.** Replaced the placeholder `google-site-verification` value in `index.html` with the real token from the apex DNS TXT record (`ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`). Requesting indexing for the main routes needs Search Console access and stays open.
 
 ## 11. Checks: what passed and what was not checked
 
@@ -66,7 +67,7 @@ Done on December 23, 2026: pushing the redesign, the old repo links (`7c00f88`),
 
 Still open:
 
-1. **Google Search Console token.** `google-site-verification` in `index.html` is placeholder text. Replace it and request indexing for the main routes after deploying.
+1. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` now uses the real token from the apex DNS TXT record (`ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`); the placeholder is gone. Confirm the property in Search Console and use URL Inspection -> Request indexing for `/`, `/about`, `/newsletter`, `/hardware`, `/volunteer`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome`. This needs a Search Console login and cannot be done from the repo.
 2. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is a personal Gmail, `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
 3. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals when available.
 4. **Instagram photos** must be exported by hand (login wall).

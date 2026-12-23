@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import { aboutGallery } from '../data/photos'
+import PhotoGallery from '../components/PhotoGallery'
 import TeamGrid from '../components/TeamGrid'
 import WiderCircle from '../components/WiderCircle'
 import Testimonials from '../components/Testimonials'
@@ -37,25 +38,7 @@ export default function About() {
         className="container-content px-6 pb-16 sm:px-10 sm:pb-24"
         aria-label="Photos from pickups and build sessions"
       >
-        <div className="grid gap-6 sm:grid-cols-3">
-          {aboutGallery.map((p, i) => (
-            <figure
-              key={p.src}
-              className={[
-                'photo-frame',
-                i === 0 ? 'tilt-l' : i === 2 ? 'tilt-r' : '',
-              ].join(' ')}
-            >
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover"
-              />
-              <figcaption>{p.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <PhotoGallery photos={aboutGallery} />
       </section>
 
       <section className="border-y border-line bg-wash py-16 sm:py-20" aria-label="First-meeting video">

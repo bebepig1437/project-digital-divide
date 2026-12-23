@@ -6,7 +6,7 @@ Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff o
 
 ### 9.1 Where the photos came from (and why not Instagram)
 
-- **LinkedIn** (`https://www.linkedin.com/company/project-digital-divide/posts/`). The public company posts page loads without a login and holds 3 posts with 13 real photos at 800 px wide (800x533; klein-pickup-3 is 800x531). The larger LinkedIn variants (`feedshare-shrink_1280` and similar) return 403, so 800 px is the largest copy available there. The build session pulled 12 of the photos into the site (`.freebuff/photos/li_01.jpg` ... `li_12.jpg`, gitignored). On December 23, 2026 the missing 13th photo (the last photo in the November 14 intro post) was added to the repo as `public/photos/alvin-pickup-hand-truck.jpg`. All 13 photos are in `public/` and shown in the album at `public/photos/README.md`, which also lists the team photos, logos, and the file and raw-link paths for each image.
+- **LinkedIn** (`https://www.linkedin.com/company/project-digital-divide/posts/`). The public company posts page loads without a login and holds 3 posts with 13 real photos at 800 px wide (800x533; klein-pickup-3 is 800x531). The larger LinkedIn variants (`feedshare-shrink_1280` and similar) return 403, so 800 px is the largest copy available there. The build session pulled 12 of the photos into the site (`.freebuff/photos/li_01.jpg` ... `li_12.jpg`, gitignored). On December 23, 2026 the missing 13th photo (the last photo in the November 14 intro post) was added to the repo as `public/photos/alvin-pickup-hand-truck.jpg` and is now used in the Welcome post and the Hardware photo log. All 13 photos are in `public/` and shown in the album at `public/photos/README.md`, which also lists the team photos, logos, and the file and raw-link paths for each image.
 - **Instagram** (`https://www.instagram.com/projectdigitaldivide/`). The profile page returns a login wall to logged-out requests and exposes no post photos, so photos cannot be pulled from it programmatically. If Instagram photos are wanted, export them by hand and add them through `src/data/photos.js`.
 
 Decision on record: **use LinkedIn** for photos from the project's posts; it is public, holds full photos, and the post text gives true context for captions.
@@ -27,7 +27,7 @@ Decision on record: **use LinkedIn** for photos from the project's posts; it is 
 | `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | About strip |
 | `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | Home photo roll |
 | `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Home photo roll ("The end of a long build session.") |
-| `/photos/alvin-pickup-hand-truck.jpg` | A hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Photo album only (not on the site pages yet) |
+| `/photos/alvin-pickup-hand-truck.jpg` | A hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Welcome post, Hardware photo log |
 
 Older assets already in the repo: `/bench-joshua.jpg` (Welcome lead photo and Home bench section), `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png`, `/team/*` headshots and baby photos.
 
@@ -37,15 +37,15 @@ Galleries in `src/data/photos.js`:
 
 - `homeGallery` (8): alvinLoading, kleinWarehouse, michelleLaptops, laptopStacks, joshuaWorking, michelleLaughing, josephStacks, asleepOnLaptops.
 - `aboutGallery` (3): kleinWarehouse, michelleLaptops, joshuaCoffee.
-- `hardwareGallery` (4): alvinLoading, alvinTrunk, kleinWarehouse, kleinTrunk.
-- Post photos: Klein post has 3 (pickup-1, pickup-2, pickup-3); Welcome post has 4 (lead `/bench-joshua.jpg` plus alvin-pickup-loading, michelle-holding-laptops, laptop-stacks).
+- `hardwareGallery` (5): alvinLoading, alvinTrunk, kleinWarehouse, kleinTrunk, alvinHandTruck.
+- Post photos: Klein post has 3 (pickup-1, pickup-2, pickup-3); Welcome post has 5 (lead `/bench-joshua.jpg` plus alvin-pickup-loading, alvin-pickup-hand-truck, michelle-holding-laptops, laptop-stacks).
 
 ### 9.3 Photo rules
 
 - Real photos only. Captions must be true to the frame: plain, sentence case, one or two short lines. Alt text describes the frame for someone who cannot see it; the caption adds context or date. Alt text and caption live in `src/data/photos.js` (gallery photos) or in the Markdown image line (post photos, where the quoted title becomes the caption).
 - Treatment: `aspect-[3/2] w-full rounded-[4px] border border-line/15 object-cover` (the bench photo uses `aspect-[4/3]`; team photos `aspect-[4/5]`; contributor photos `aspect-[4/3]`).
 - Below-the-fold images use `loading="lazy"`. The Home hero image has `width="800" height="533"`. Keep dimensions in sync if the aspect ratio changes.
-- 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 12 current files total about 676 KB together).
+- 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 13 current files total 993,598 bytes, about 1 MB, together).
 - Do not add stock photos, AI-generated images, or composites of the team.
 
 ### 9.4 First-meeting video

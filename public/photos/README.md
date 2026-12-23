@@ -2,7 +2,7 @@
 
 Real photos from Project Digital Divide pickups, build sessions, and the team. No stock photos and no AI-generated images.
 
-The 13 pickup and build photos in the first section come from the project's public LinkedIn page. They are the exact 800 px copies that LinkedIn serves. The website's captions and alt text for the 12 photos used on the site live in [`src/data/photos.js`](../../src/data/photos.js).
+The 13 pickup and build photos in the first section come from the project's public LinkedIn page. They are the exact 800 px copies that LinkedIn serves. The website's captions and alt text live in [`src/data/photos.js`](../../src/data/photos.js).
 
 ## How to reference a photo
 
@@ -46,9 +46,7 @@ Source post: [Project Digital Divide is a student-run project in Pearland, Texas
 | ![A box of Dell Latitude 3130 laptops in the back of a car](alvin-pickup-trunk.jpg) | A box of Dell Latitude 3130s in the trunk.<br>`public/photos/alvin-pickup-trunk.jpg` |
 | ![Joseph kneeling beside stacks of Dell Latitude 3130 laptops](joseph-with-stacks.jpg) | Joseph with the first stacks of Dell Latitude 3130s.<br>`public/photos/joseph-with-stacks.jpg` |
 | ![Stacks of Dell Latitude 3130 laptops on the floor with one open and booting](laptop-stacks.jpg) | Stacks of Dell Latitude 3130s during a build session.<br>`public/photos/laptop-stacks.jpg` |
-| ![A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door](alvin-pickup-hand-truck.jpg) | Moving the first stacks of Dell Latitude 3130s through the front hall.<br>`public/photos/alvin-pickup-hand-truck.jpg` |
-
-The last photo (`alvin-pickup-hand-truck.jpg`) is in the repo and this album, but not on the site pages yet.
+| ![A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door](alvin-pickup-hand-truck.jpg) | Moving the first stacks of Dell Latitude 3130s through the front hall. Used in the Welcome post and the Hardware photo log.<br>`public/photos/alvin-pickup-hand-truck.jpg` |
 
 ## Other project photos
 

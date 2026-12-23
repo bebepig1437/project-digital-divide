@@ -1,0 +1,129 @@
+# Chapter 5 - Work history, checks, open items, conventions, and file map
+
+Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff outline.
+
+## 10. Work history (December 2026)
+
+Before this redesign pass, the site already had: the pilot laptop count updated to 200 (Alvin and Klein ISD), the Klein ISD pickup article ("Our Second Batch: Klein ISD", status Collected, Lenovo 500e Gen 3, three photos), and the 400-item inventory and value data (ranges $9,500-$14,500 used and $27,000-$36,500 retail at that time).
+
+This pass, on December 23, 2026:
+
+1. **Full redesign in the "bench log" direction.** New semantic tokens, fonts (Bricolage Grotesque, Instrument Sans, IBM Plex Mono), shared chrome (Navbar, Footer, Layout, ContactForm, ThemeToggle, Reveal, ErrorBoundary), and rebuilt pages: Home, About, Newsletter, NewsletterPost, Volunteer, a new `/hardware` page, and a NotFound page. New sitemap generator with the `/hardware` route. Light and dark themes, 320-1440 px layouts.
+2. **SEO unification.** Added `src/lib/seo.js` and `src/components/Seo.jsx`. Every page title now uses the same `|` separator: `<Page> | Project Digital Divide` (Home is `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`; posts are `<Post title> | Project Digital Divide`). No `&` in any title or description. Each page has its own two-sentence description. Found and fixed the real cause of mixed Google text: static tags in `index.html` lacked `data-rh="true"`, so Helmet added a second description and canonical on every inner page and the Home values stayed first. Now every route has exactly one description, one canonical, and matching title/OG/Twitter tags.
+3. **Photo pass ("use lots of photos"; LinkedIn vs Instagram).** Chose LinkedIn: its public company page gave 12 real photos at 800 px, while Instagram only showed a login wall. Added 10 new photo files (1 in `public/news/`, 9 in `public/photos/`), created `src/data/photos.js` with true captions and alt text, and added: Home photo roll "Pickups, stacks, and late nights." (8 photos), About three-photo strip (3), Hardware "Photo log" (4), Klein post photos (3: added klein-pickup-1 and moved klein-pickup-2 into the body), Welcome post photos (4: lead bench photo plus 3 new).
+4. **Value display: lower ends only.** Home ledger and Hardware summary now show $9,500 used value and $27,000 retail replacement value instead of ranges; the basis note was reworded ("Both totals are the low end of each estimate..."). Then the Hardware breakdown table rows were changed from ranges to low-end totals with matching per-unit figures: Dell Latitude 3130 $4,000 ($40 each) / $14,000 ($140 each); Lenovo 500e Gen 3 $4,500 ($45 each) / $10,000 ($100 each); Lenovo 45W charger $500 ($5 each) / $1,500 ($15 each); Dell 65W charger $500 ($5 each) / $1,500 ($15 each). Rows add up to $9,500 and $27,000.
+5. **Repo move and push fixes.** GitHub ownership moved to the `projectdigitaldivide` organization (`https://github.com/projectdigitaldivide/website`). The redesign branch was rebased onto the new `main` (`a364ec4`). Writing through the GitHub API was first blocked by the organization's OAuth App access restrictions; an org owner fixed that, and API commits to `main` now work. The build chat's push tool still returns "GitHub repository or installation is unavailable" because it points at the old repo location. Final local commit: `a2c1f0b feat(site): redesign pages around the hardware ledger and photo log` (44 files, +1958 / -995).
+6. **Handoff documents.** `HANDOFF.md` and the five chapters in `docs/handoff/` were committed to `main` through the GitHub API (since the redesign push is still blocked). The branch `freebuff/1ee9c8d570a6b5ee50db09bd` exists on the remote at `a364ec4` and will fast-forward when the redesign commit is pushed.
+
+The first-meeting video request came in during this pass and is still pending because the file is not reachable from the workspace (see section 9.4).
+
+## 11. Checks: what passed and what was not checked
+
+Run on December 23, 2026, after the last code change:
+
+- `npm run build`: exit 0. 1870 modules. `dist/assets/index-*.js` 434.87 kB (132.81 kB gzip), CSS 37.32 kB (7.38 kB gzip). Sitemap regenerated with 7 URLs. All 12 photo files copied to `dist/news` and `dist/photos`. Every photo path referenced in `src/data/photos.js`, the posts, Home, About, and Hardware exists in `public/` and `dist/`.
+- Head tags on 8 routes (`/`, `/about`, `/newsletter`, `/newsletter/klein-isd-pickup`, `/newsletter/welcome`, `/hardware`, `/volunteer`, `/nope`): exactly one meta description, one canonical (none on the 404), `<title>` equals `og:title` and `twitter:title`, `og:url` equals the canonical, robots is `index, follow` on pages and `noindex` on the 404. No `&` in titles.
+- Images at 1440 and 390 px: Home 18/18 loaded, About 14/14, Hardware 10/10, Klein post 7/7, Welcome post 8/8. Zero broken images. No horizontal overflow (scrollWidth - innerWidth = -15, the scrollbar allowance).
+- Values in the browser: Home and Hardware show $9,500 and $27,000; no old total ranges anywhere; the Hardware table rows sum to 9,500 (used) and 27,000 (retail) and contain no ranges.
+- Screenshots viewed: Home photo roll at 1440 (light and dark) and 390, About strip at 1440, Hardware photo log at 1440, Klein post header at 390.
+- Redesign pass checks: every route renders with the right H1 and title; no horizontal overflow at 320, 375, 390, 768, 1024, 1440; mobile menu opens and closes; theme toggle switches and persists; contact section reveals on scroll; light and dark themes at 1440 and 390.
+
+Not checked:
+
+- Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY`). Only the UI states were built and the build passed.
+- Full visual review of the Welcome and Klein posts beyond image-load checks (only the Klein header at 390 was viewed).
+- Dark mode on every page (spot-checked on the Home photo roll).
+- Browsers other than headless Chromium (no Safari or Firefox run).
+- Real HTTP status codes on Vercel (the SPA rewrite means unknown URLs return 200 with the noindex page).
+- The first-meeting video (file not available).
+
+Testing tips from the build session: `Reveal` blocks start at `opacity-0` until scrolled into view, and `html { scroll-behavior: smooth }` breaks instant scrolling in scripts. For Playwright checks, set `document.documentElement.style.scrollBehavior = 'auto'` and step-scroll the page so lazy images load; wait for `document.fonts.ready` before screenshotting. During the redesign, the dev server was run as `npm run dev -- --host 0.0.0.0 --port 3000`. Local scratch work (design brief, LinkedIn originals, screenshots) lives in `.freebuff/`, which is gitignored.
+
+## 12. Open items and follow-ups
+
+1. **Push the redesign commit** (`a2c1f0b`, branch `freebuff/1ee9c8d570a6b5ee50db09bd`). GitHub API writes work now, but the chat's push tool still points at the old repo. Re-point the Freebuff project's GitHub connection at `projectdigitaldivide/website` (with the Freebuff GitHub app installed on the organization), then push the branch and open a pull request into `main`. The local branch should first be rebased onto `main` so it includes these handoff docs.
+2. **Old repo links in code.** `src/components/Footer.jsx` links the GitHub icon to `https://github.com/bebepig1437/project-digital-divide`; `index.html` JSON-LD `sameAs` lists `bebepig1437/project-digital-divide` and `sahilmohammed-ai/project-digital-divide`. Change them to `https://github.com/projectdigitaldivide/website`.
+3. **Google Search Console token.** `google-site-verification` in `index.html` is placeholder text. Replace it and request indexing for the main routes after deploying.
+4. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is a personal Gmail, `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
+5. **Nonprofit status text.** JSON-LD says `Nonprofit501c3`; the footer and contact copy say "fiscally sponsored by HCB." Verify which is accurate and make them agree.
+6. **First-meeting video.** Get the file, convert and embed it (section 9.4).
+7. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals when available.
+8. **Instagram photos** must be exported by hand (login wall).
+9. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and the `testimonials` export in `src/data/testimonials.js` are unused. Old screenshots live at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`). `README.md` is older than this redesign (outdated file tree and notes). Clean these in a later pass; nothing depends on them.
+10. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
+11. **Value notes wording.** The "Why the used range is tight" section still quotes market bands ($60-$90, $40-$65 band, $5-$8 bulk, $9-$19 single). They explain why estimates are low; simplify to single numbers only if the team asks.
+12. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
+
+## 13. Conventions and "do not break" list
+
+Copy voice: plain English, short active sentences, sentence case headings, real numbers and dates only. No exclamation marks, no emoji, no "Oops", no hype words. Say "students", "families", "the team". Statuses are "Collected", "In progress", "First batch".
+
+Code conventions:
+
+- React 18 function components and hooks, default exports, `.jsx`/`.js` only.
+- Pages start with `<Seo ... />`. Pages never use Helmet directly; every head tag goes through `src/components/Seo.jsx` and `src/lib/seo.js`.
+- Style with Tailwind utilities and the semantic tokens. No hard-coded hex colors in components except the fixed footer block and the article bullet color in `index.css`.
+- Icons from `lucide-react` at size 14-18, with `aria-hidden="true"` when decorative.
+- Data lives in `src/data/`; long-form copy lives in Markdown under `src/content/posts/`; shared classes live in `src/index.css` `@layer components`.
+- Do not add dependencies without a clear need.
+- Update these docs when the design, data model, or metadata rules change.
+
+Do not break:
+
+- `data-rh="true"` on the managed static SEO tags in `index.html`.
+- Title pattern `<Page> | Project Digital Divide`, no `&` in titles or descriptions.
+- Totals equal the sum of item low ends, and `each` equals `value / 100` in `src/data/inventory.js`.
+- Default theme is light; `useTheme.js` and the inline script in `index.html` stay in sync; storage key `pdd:theme`.
+- `Layout` hides the contact section on `/volunteer`.
+- The `.grain` overlay and `BirdPets` stay `pointer-events-none`; BirdPets is `aria-hidden` decoration.
+- Every photo keeps real alt text and a true mono caption; photos use `rounded-[4px] border border-line/15`.
+- Focus rings, skip link, labels, and status text stay in place.
+
+## 14. File map
+
+| Path | Role |
+| --- | --- |
+| `index.html` | Head defaults (with `data-rh="true"`), theme pre-paint script, fonts, geo meta, JSON-LD, favicon |
+| `src/main.jsx` | Entry: HelmetProvider + BrowserRouter + App |
+| `src/App.jsx` | Routes: `/`, `/about`, `/newsletter`, `/newsletter/:slug`, `/hardware`, `/volunteer`, `*` |
+| `src/config.js` | Email, socials, form endpoint |
+| `src/index.css` | Tokens (light/dark CSS variables), base styles, shared classes, prose, grain, bird animations, reduced-motion rules |
+| `tailwind.config.js` | Brand colors, semantic token colors, fonts, `max-w-content` (76rem) |
+| `src/pages/Home.jsx` | Hero + birds, stats, mission, ledger, bench/placement, photo roll, districts, latest posts, CTA |
+| `src/pages/About.jsx` | Header, photo strip, TeamHorizonExpander, WiderCircle, Testimonials |
+| `src/pages/Newsletter.jsx` | Featured post + earlier posts |
+| `src/pages/NewsletterPost.jsx` | Article renderer (Markdown), cover logic, 404 state, Read next |
+| `src/pages/Hardware.jsx` | Value summary, breakdown table, value notes, districts, photo log, closing links |
+| `src/pages/Volunteer.jsx` | Interest areas, volunteer form, success/error states |
+| `src/pages/NotFound.jsx` | 404 page (noindex) |
+| `src/components/Layout.jsx` | Skip link, Navbar, main, Footer, grain, scroll-to-top/hash |
+| `src/components/Navbar.jsx` | Sticky nav, desktop links, mobile menu, theme toggle, Volunteer button |
+| `src/components/Footer.jsx` | Contact section (`id="contact"`), ContactForm, dark footer with socials and GitHub link |
+| `src/components/ContactForm.jsx` | Contact form with honeypot and status states |
+| `src/components/Seo.jsx` | Shared Helmet block |
+| `src/components/GlassImpactLedger.jsx` | Home "The ledger" section |
+| `src/components/HardwareAcceptanceMatrix.jsx` | Home bench photo + three placement models |
+| `src/components/TeamHorizonExpander.jsx` | About leads rows with baby-photo toggle |
+| `src/components/WiderCircle.jsx` | Contributors, districts, sponsors |
+| `src/components/Testimonials.jsx` | Pull-quote section |
+| `src/components/PhotoPlaceholder.jsx` | Labeled fallback box for missing team photos |
+| `src/components/ThemeToggle.jsx`, `Reveal.jsx`, `ErrorBoundary.jsx` | Theme button, scroll reveal wrapper, app error boundary |
+| `src/components/BirdPets/*` | Perched bird decoration and hooks; own README |
+| `src/data/inventory.js` | Totals, value totals, item rows, notes, charger note, batches, pilot status |
+| `src/data/photos.js` | Photo records (src, alt, caption) and the three galleries |
+| `src/data/team.js` | Leads and inactive members, photos, baby photos, bios |
+| `src/data/contributors.js` | Contributors, partner districts, sponsors |
+| `src/data/testimonials.js` | `aboutTestimonials` (used) and legacy `testimonials` (unused) |
+| `src/data/metrics.js` | Legacy metrics (unused) |
+| `src/lib/seo.js` | Page titles, descriptions, paths, site constants |
+| `src/lib/posts.js` | Markdown loading, frontmatter parsing, sorting, date formatting |
+| `src/hooks/useTheme.js`, `useInView.js`, `useCountUp.js` | Theme persistence, reveal observer, legacy count-up (unused) |
+| `src/content/posts/*.md` | Newsletter posts |
+| `api/submit.js` | Vercel function: contact + volunteer email via Resend |
+| `scripts/generate-sitemap.mjs` | Build-time sitemap generator |
+| `public/` | Logo files, `news/`, `photos/`, `team/`, `partners/`, `robots.txt`, `sitemap.xml`, `bench-joshua.jpg` |
+| `vercel.json` | SPA rewrites |
+| `vite.config.js` | Vite + React plugin + dev `/api/submit` middleware |
+| `.env.example` | Resend env variable template |
+| `HANDOFF.md`, `docs/handoff/*` | This handoff |
+| `README.md` | Older project overview (partly out of date) |

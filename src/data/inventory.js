@@ -108,6 +108,8 @@ export const batches = [
   {
     district: 'Alvin ISD',
     logo: '/partners/alvin-isd.png',
+    logoWidth: 256,
+    logoHeight: 256,
     model: 'Dell Latitude 3130',
     detail: '100 laptops (4 GB RAM) and 100 Dell 65W USB-C chargers',
     status: 'Collected',
@@ -116,6 +118,8 @@ export const batches = [
   {
     district: 'Klein ISD',
     logo: '/partners/klein-isd.png',
+    logoWidth: 240,
+    logoHeight: 178,
     model: 'Lenovo 500e Gen 3 Chromebooks',
     detail: '100 Chromebooks and 100 Lenovo 45W USB-C chargers',
     status: 'Collected',

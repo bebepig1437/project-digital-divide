@@ -225,6 +225,8 @@ export default function Numbers() {
                   <img
                     src={batch.logo}
                     alt={`${batch.district} logo`}
+                    width={batch.logoWidth}
+                    height={batch.logoHeight}
                     loading="lazy"
                     className="logo-mark"
                   />

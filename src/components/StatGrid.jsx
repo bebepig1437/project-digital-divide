@@ -18,8 +18,8 @@ export default function StatGrid({ items, className = '' }) {
           <p
             className={
               item.compact
-                ? 'font-display text-2xl font-extrabold leading-tight tracking-tight tabular-nums text-heading sm:text-3xl'
-                : 'font-display text-4xl font-extrabold leading-none tracking-tight tabular-nums text-heading'
+                ? 'min-h-[2.25rem] font-display text-2xl font-extrabold leading-tight tracking-tight tabular-nums text-heading sm:min-h-[2.375rem] sm:text-3xl'
+                : 'min-h-[2.25rem] font-display text-4xl font-extrabold leading-none tracking-tight tabular-nums text-heading sm:min-h-[2.375rem]'
             }
           >
             {item.value}

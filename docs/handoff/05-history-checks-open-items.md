@@ -26,7 +26,7 @@ This pass, on December 23, 2026:
 
 ### Clean workshop pass (December 23, 2026)
 
-Items 16-24 record the first build of the pass. Item 25 (the neutral revision) replaced its palette, photo frames, nav active state, stat row, buttons, and footer colors while keeping the layout; where items 17-24 describe the first build's colors or pills, item 25 is the current state. Item 26 adds the dark-mode logo plate found in the dark-mode page review.
+Items 16-24 record the first build of the pass. Item 25 (the neutral revision) replaced its palette, photo frames, nav active state, stat row, buttons, and footer colors while keeping the layout; where items 17-24 describe the first build's colors or pills, item 25 is the current state. Item 26 adds the dark-mode logo plate found in the dark-mode page review. Item 27 covers the 390 px dark-mode review fixes.
 
 16. **Review, spec, and plan.** The team review of the live site asked to replace the warm "bench log" skin (beige paper, hairline lists, mono kickers, "The ledger") with a "Clean Workshop" direction anchored to the brand guide, unify light and dark around one slate-to-teal palette, cut Home to five sections, rename Hardware to Numbers, restore the frosted-glass expandable leader cards on About, rework Volunteer, and add a Donate page. The decisions are saved in `docs/superpowers/specs/2026-12-23-clean-workshop-review.md`; the task-by-task plan is `docs/superpowers/plans/2026-12-23-clean-workshop-redesign.md`.
 17. **Palette and shared classes, first build (`src/index.css`, `index.html`, `src/hooks/useTheme.js`; superseded by item 25).** Light tokens were canvas `#F7FBFA`, wash `#EBF5F4`, surface `#FFFFFF`, heading `#1A5C75`, ink `#2D4550`, muted `#4F6B76`, line `#CBE4E0`, focus `#1A5C75`, frame shadow `#A3E8DE`. Dark tokens canvas `#0D1B20`, wash and surface `#14272E`, raised `#182F37`, heading `#F2FAFA`, ink `#B7CDD2`, muted `#8FABB3`, line `#264550`, focus `#46C0A9`, frame shadow `#1A5C75`. Added `.photo-frame`, `.stat-card`, `.stat-value`, `.stat-bar`, `.role-pill`, `.leader-dialog` (with `::backdrop`, `leader-in` animation, reduced-transparency and reduced-contrast fallbacks), `.hero-wash`, `.accent-bar`, `.tilt-l`/`.tilt-r`; removed `.kicker`. Buttons became pills (`.btn-primary` brand teal / dark cyan, `.btn-secondary` bordered surface). `.status-done` became `bg-brand-slate` in light. `line` is now the full border color, so all `border-line/15`-style borders were replaced with `border-line`. Theme-color meta is `#F7FBFA` light / `#0D1B20` dark.
@@ -41,6 +41,9 @@ Items 16-24 record the first build of the pass. Item 25 (the neutral revision) r
 
 
 26. **Dark-mode page review and logo plate (`src/index.css`, `src/components/WiderCircle.jsx`, `src/pages/Numbers.jsx`; commit subject `fix(dark): keep partner logos readable on dark cards`).** Full-page dark screenshots at 1440 px of `/about`, `/numbers`, `/donate`, `/newsletter`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` found one defect: the dark-navy Klein ISD logo was nearly invisible on dark cards in About "Districts & sponsors" and Numbers "Where it came from". Added `.logo-mark` (same size as before: `h-9 w-auto max-w-[8rem] object-contain object-left`); `.dark .logo-mark` renders the logo at `h-8` on a white 6px-radius plate with 4px padding (`box-sizing: content-box`, 40px total height, matching the `h-10` logo row). Alvin ISD and Klein ISD logos both use it; light mode is unchanged (36px tall, transparent). Re-checked at 1440 (logo boxes 40x40 and 51x40 in a 40px row; crops of both About partner cards and both Numbers batch cards viewed) and at 390 px (dark overflow -15 on `/about` and `/numbers`). The other routes had no defects: no overflow, no broken images after scroll, no console errors, and no unintended light surfaces inside `<main>` (only the teal play button, "Collected" tags, and dark-mode primary buttons are light).
+
+27. **390 px dark-mode review fixes (`src/components/StatGrid.jsx`, `src/components/WiderCircle.jsx`, `src/pages/Numbers.jsx`, `src/data/contributors.js`, `src/data/inventory.js`; commit subject `fix(mobile-dark): align Numbers stat labels and size partner logos before load`).** Full-page dark screenshots at 390x844 of `/about`, `/numbers`, `/donate`, `/newsletter`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` found two issues. (1) On Numbers, the compact `In progress` value made its label sit 6 px higher than `school districts` in the same row (label tops 305 vs 311). Both value variants in `StatGrid` now carry `min-h-[2.25rem] sm:min-h-[2.375rem]`; labels measure the same top in each row (370/370 and 483/483 at 390 px) and values stay top-aligned at 36 px tall. (2) Partner and batch logos had no intrinsic size: before the lazy image loaded, `.dark .logo-mark` with `h-8 w-auto` collapsed to an 8 px white sliver and shifted when the image arrived. Added `logoWidth`/`logoHeight` to `partners` and `batches` (Alvin ISD 256x256, Klein ISD 240x178) and passed them as `width`/`height` on the `<img>` in `WiderCircle.jsx` and `Numbers.jsx`. Before and after load the logo boxes now measure 40x40 and 51x40 in dark, and 36x36 and 49x36 (transparent) in light. Everything else on the six routes was clean at 390 px dark: no horizontal overflow (scrollWidth - innerWidth = -15), no console errors, no unintended light surfaces inside `<main>`, and all lazy images load after scroll (contributor photos Evelyn Kamal and Rico de Leon, batch logos, hand truck, newsletter thumbnail, post photos). Donate, Newsletter, and both posts needed no changes.
+
 ## 11. Checks: what passed and what was not checked
 
 Run on December 23, 2026, after the last code change:
@@ -101,7 +104,7 @@ Not checked:
 - Emulated reduced-motion, reduced-transparency, and high-contrast modes in the browser (only the default and dark-theme states were exercised).
 - Full visual review of the live site after the December 23 production deploy (only titles, asset names, and media headers were checked).
 - Full visual review of the Welcome and Klein posts beyond image-load checks (only the Klein header at 390 was viewed).
-- Mobile-width dark-mode screenshots (dark was viewed at 1440 px on Home and all six remaining routes; 390 px dark was checked for overflow only).
+- Home at 390 px in dark mode (About, Numbers, Donate, Newsletter, and both posts were viewed at 390 px dark in item 27; Home was viewed in light at 390 and dark at 1440).
 - Browsers other than headless Chromium (no Safari or Firefox run).
 - Real HTTP status codes on Vercel (the SPA rewrite means unknown URLs return 200 with the noindex page).
 - First-meeting video playback with sound. Nobody listened to the audio in the workspace; the spectrogram shows continuous music with a steady beat, so no captions were added.
@@ -185,7 +188,7 @@ Do not break:
 | `src/components/Footer.jsx` | Footer only (no contact form): navy `#1F3F52` light / `#0B171B` dark; brand blurb, links, socials, HCB line, copyright |
 | `src/components/ContactForm.jsx` | Contact form (name, email, reason, message, button "Send message") with honeypot and status states; used on `/donate` |
 | `src/components/Seo.jsx` | Shared Helmet block |
-| `src/components/StatGrid.jsx` | Shared open 2/4-column stat row with hairline dividers, no cards (`items: [{ value, label, compact? }]`) |
+| `src/components/StatGrid.jsx` | Shared open 2/4-column stat row with hairline dividers, no cards (`items: [{ value, label, compact? }]`); values carry `min-h-[2.25rem] sm:min-h-[2.375rem]` so labels stay aligned under compact values |
 | `src/components/WhatWeDo.jsx` | Home wash band: framed bench photo + "From pickup to a student's desk" + three route cards |
 | `src/components/TeamGrid.jsx` | About 3-column portrait cards + native glass `<dialog>` with bio and baby-photo toggle |
 | `src/components/WiderCircle.jsx` | Contributors (1:1 framed photos), district cards, sponsors |
@@ -193,7 +196,7 @@ Do not break:
 | `src/components/PhotoPlaceholder.jsx` | Labeled fallback box for missing photos (used on the Numbers chargers card) |
 | `src/components/ThemeToggle.jsx`, `Reveal.jsx`, `ErrorBoundary.jsx` | Theme button, scroll reveal wrapper, app error boundary |
 | `src/components/BirdPets/*` | Perched bird decoration and hooks; own README |
-| `src/data/inventory.js` | Totals, value totals, `inventoryCards`, `bench`, basis/value notes, batches, pilot status |
+| `src/data/inventory.js` | Totals, value totals, `inventoryCards`, `bench`, basis/value notes, batches (with `logoWidth`/`logoHeight`), pilot status |
 | `src/data/photos.js` | Photo records (src, alt, caption) and `aboutGallery` (3) |
 | `src/data/team.js` | Leads and inactive members: focus, hook, photos, baby photos, bios |
 | `src/data/contributors.js` | Contributors, partner districts, sponsors |

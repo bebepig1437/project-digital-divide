@@ -86,6 +86,8 @@ export default function WiderCircle() {
                       <img
                         src={partner.logo}
                         alt={`${partner.name} logo`}
+                        width={partner.logoWidth}
+                        height={partner.logoHeight}
                         loading="lazy"
                         className="logo-mark"
                       />

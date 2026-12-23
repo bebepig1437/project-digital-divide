@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Check, ChevronDown } from 'lucide-react'
 import Seo from '../components/Seo'
 import StatGrid from '../components/StatGrid'
-import PhotoPlaceholder from '../components/PhotoPlaceholder'
+import ChargerArt from '../components/ChargerArt'
 import { seo } from '../lib/seo'
 import { photos } from '../data/photos'
 import {
@@ -64,8 +64,8 @@ export default function Numbers() {
             What we collected
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-            One card per model, with a real photo where we have one. Values are low-end estimates,
-            not appraisals.
+            One card per model, with a real photo where we have one and a drawing where the photo is
+            still to come. Values are low-end estimates, not appraisals.
           </p>
 
           <ul className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -83,11 +83,7 @@ export default function Numbers() {
                       className="aspect-[4/3] object-cover"
                     />
                   ) : (
-                    <PhotoPlaceholder
-                      label="Chargers"
-                      className="aspect-[4/3] w-full"
-                      rounded="rounded-[6px]"
-                    />
+                    <ChargerArt className="aspect-[4/3] w-full" />
                   )}
                   <figcaption>{card.photoCaption}</figcaption>
                 </figure>

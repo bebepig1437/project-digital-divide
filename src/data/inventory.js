@@ -72,7 +72,7 @@ export const inventoryCards = [
     retail: { value: 3000, each: '$15 each' },
     photo: null,
     photoAlt: 'Coiled Dell 65W and Lenovo 45W USB-C chargers',
-    photoCaption: 'Photo coming soon: coiled Dell 65W and Lenovo 45W USB-C chargers.',
+    photoCaption: 'Bench drawing: coiled Dell 65W and Lenovo 45W USB-C chargers. Photo coming soon.',
   },
 ]
 

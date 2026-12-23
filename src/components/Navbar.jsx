@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { site } from '../config'
 import useTheme from '../hooks/useTheme'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
+  { to: '/about', label: 'About' },
   { to: '/newsletter', label: 'Newsletter' },
+  { to: '/hardware', label: 'Hardware' },
 ]
 
 export default function Navbar() {
@@ -29,23 +29,20 @@ export default function Navbar() {
   return (
     <header
       className={[
-        'sticky top-0 z-50 transition-colors duration-300',
-        scrolled
-          ? 'border-b border-line/10 bg-surface/95 backdrop-blur-md shadow-sm'
-          : 'border-b border-transparent bg-transparent',
+        'sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200',
+        scrolled ? 'border-line/20 bg-canvas/95' : 'border-line/10 bg-canvas/80',
       ].join(' ')}
     >
-      <nav className="container-content flex h-16 items-center justify-between md:h-20">
-        <Link to="/" className="flex items-center gap-2.5 -ml-0.5 sm:-ml-2 md:-ml-4 lg:-ml-7 transition-transform hover:opacity-90">
-          <img src="/PDD2048light.jpg" alt="Project Digital Divide logo" className="h-9 w-9 rounded-md object-cover md:h-11 md:w-11 dark:hidden" />
-          <img src="/PDD2048dark.jpeg" alt="Project Digital Divide logo" className="h-9 w-9 rounded-md object-cover md:h-11 md:w-11 hidden dark:block" />
-          <span className="font-display text-base font-bold leading-tight text-heading md:text-lg">
+      <nav className="container-content flex h-16 items-center justify-between md:h-[72px]" aria-label="Main">
+        <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
+          <img src="/PDD2048light.jpg" alt="" className="h-8 w-8 rounded-[4px] object-cover md:h-9 md:w-9 dark:hidden" />
+          <img src="/PDD2048dark.jpeg" alt="" className="hidden h-8 w-8 rounded-[4px] object-cover md:h-9 md:w-9 dark:block" />
+          <span className="font-display text-[15px] font-bold leading-none tracking-tight text-heading sm:text-lg">
             Project Digital Divide
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden items-center gap-8 md:flex -mr-0.5 sm:-mr-2 md:-mr-4 lg:-mr-7">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -53,8 +50,10 @@ export default function Navbar() {
               end={l.to === '/'}
               className={({ isActive }) =>
                 [
-                  'text-sm font-medium transition-colors',
-                  isActive ? 'text-brand-teal font-semibold dark:text-brand-cyan' : 'text-heading/75 hover:text-heading',
+                  'text-sm transition-colors duration-150',
+                  isActive
+                    ? 'font-semibold text-heading underline decoration-brand-teal decoration-2 underline-offset-[6px] dark:decoration-brand-cyan'
+                    : 'font-medium text-ink/70 hover:text-heading',
                 ].join(' ')
               }
             >
@@ -62,31 +61,29 @@ export default function Navbar() {
             </NavLink>
           ))}
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
-          <Link to="/volunteer" className="btn-primary px-5 py-2.5">
+          <Link to="/volunteer" className="btn-primary px-4 py-2">
             Volunteer
           </Link>
         </div>
 
-        {/* Mobile toggle */}
-        {/* Mobile controls: theme + menu toggle */}
-        <div className="flex items-center gap-1 md:hidden -mr-0.5 sm:-mr-2">
+        <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-lg p-2 text-heading"
+            className="rounded-md p-2.5 text-heading transition duration-150 hover:bg-line/10 active:scale-95 motion-reduce:transform-none"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="border-t border-line/10 bg-surface shadow-lg md:hidden">
-          <div className="container-content flex flex-col gap-1 py-4">
+        <div id="mobile-menu" className="border-t border-line/15 bg-canvas md:hidden">
+          <div className="container-content flex flex-col py-3">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -94,15 +91,17 @@ export default function Navbar() {
                 end={l.to === '/'}
                 className={({ isActive }) =>
                   [
-                    'rounded-lg px-3 py-2.5 text-base font-medium',
-                    isActive ? 'bg-brand-pale/35 text-brand-teal font-semibold dark:text-brand-cyan' : 'text-heading/80 hover:bg-brand-pale/15',
+                    'border-b border-line/10 py-3 font-display text-lg font-semibold tracking-tight transition-colors',
+                    isActive
+                      ? 'text-teal-700 dark:text-brand-cyan'
+                      : 'text-heading hover:text-teal-700 dark:hover:text-brand-cyan',
                   ].join(' ')
                 }
               >
                 {l.label}
               </NavLink>
             ))}
-            <Link to="/volunteer" className="btn-primary mt-2 w-full">
+            <Link to="/volunteer" className="btn-primary mt-4 w-full">
               Volunteer
             </Link>
           </div>

@@ -1,6 +1,6 @@
 # Project Digital Divide - Website Handoff
 
-Last updated: December 23, 2026 (after the "Clean Workshop" pass, its neutral palette revision, the 390 px light and dark visual reviews, and the curriculum page)
+Last updated: December 23, 2026 (after the "Clean Workshop" pass, its neutral palette revision, the 390 px light and dark visual reviews, the curriculum page, and the live-domain check)
 
 - Repo: https://github.com/projectdigitaldivide/website (owner: `projectdigitaldivide` organization, public)
 - Live site: https://www.projectdigitaldivide.org (canonical host). https://projectdigitaldivide.org redirects (HTTP 308) to `www`.
@@ -23,11 +23,11 @@ This is the handoff for the website. Read it before changing anything. It is the
 | Item | Value |
 | --- | --- |
 | Default branch on GitHub | `main` - holds the December design passes, the SEO fixes, the first-meeting video, the hand truck photo, the Search Console token, these docs, the clean workshop pass, and its neutral palette revision |
-| Latest state | The clean workshop pass, its neutral palette revision, the dark-mode and 390 px review fixes, and the curriculum page are on `main` (latest code commit subject: `feat(curriculum): add the eight-week Arduino workshop tab`, on `eb43dda`). Docs are updated separately (`docs: record curriculum page in the handoff`). No branch was invented for it. See the changelog. |
+| Latest state | The clean workshop pass, its neutral palette revision, the dark-mode and 390 px review fixes, and the curriculum page are on `main` (latest code commit subject: `feat(curriculum): add the eight-week Arduino workshop tab`, on `eb43dda`). Docs are updated separately (`docs: record curriculum page in the handoff`). No branch was invented for it. The live site serves `eb43dda` and matches a local build of `main` (see Production deployment and Checks). See the changelog. |
 | Branches on GitHub | `main` only. Session working branches, including `freebuff/5d956d327c560313e63e9e05` and `freebuff/1ee9c8d570a6b5ee50db09bd`, were merged and deleted on December 23, 2026 |
 | Pull requests | PR #1 through PR #4 merged. No open PRs. |
-| Production deployment | Vercel production deploy for `16c56cf` created 2026-12-23 15:08:49 UTC; later commits on `main` deploy on push. The clean workshop pass and its neutral revision have not been checked on the live domain (see Checks). |
-| Live site content | At last live check: earlier December design live; the clean workshop pass and its neutral revision (neutral palette, `/numbers`, `/donate`) are newer than that check |
+| Production deployment | Vercel production deploy for `eb43dda` created 2026-12-23 20:41:53 UTC, status `success` (GitHub deployment `8803031456`); it serves the clean workshop pass + neutral revision and the Curriculum page. Earlier: `2c42e66` at 20:36:50 UTC (deployment `8802918803`, clean workshop + neutral revision) and `16c56cf` at 15:08:49 UTC. Later commits on `main` deploy on push. |
+| Live site content | Clean workshop pass + neutral revision + Curriculum page live (checked December 23, 2026 over HTTP): `/numbers`, `/donate`, `/curriculum`; live JS/CSS assets and `sitemap.xml` (9 URLs) are byte-identical to a local build of `eb43dda`. Not viewed in a browser |
 | Current docs | `HANDOFF.md` + 5 chapters in `docs/handoff/`; plan and spec in `docs/superpowers/` |
 
 ### Where things stand
@@ -36,7 +36,7 @@ The repo moved from `bebepig1437/project-digital-divide` to the organization `pr
 
 PR #2 merged the December "bench log" redesign into `main` at merge commit `710323d`. PR #3 added the missing 13th LinkedIn photo (the hand truck photo) and the photo album at `public/photos/README.md`; PR #4 put the hand truck photo on the Hardware photo log and the Welcome post. The Search Console token was replaced with the real one in `index.html` (`dab6131`).
 
-The **clean workshop pass** replaced the warm bench-log skin with a five-section Home, a new **Numbers** page (`/numbers`, with `/hardware` redirecting to it), a new **Donate** page (`/donate`) that hosts the contact form (`#contact`), framed photos with plain captions, liquid-glass expandable leader cards on About, and a rebuilt Volunteer form. The old "ledger" and stacked hairline lists are gone. The first build of that pass tinted surfaces, borders, and pills mint-teal and read as clinical, so the **neutral revision** ("90% neutral, 10% color") kept the layout and replaced the colors: warm off-white paper (`#FAF9F6`) / deep slate (`#0E1B1F`), charcoal headings, hairline borders, soft-shadow photo frames, an open stat row, 8px buttons, no accent dashes, and one bold navy block (the Home action footer `#2D556E` over a `#1F3F52` footer). Full history is in chapter 5, section 10.
+The **clean workshop pass** replaced the warm bench-log skin with a five-section Home, a new **Numbers** page (`/numbers`, with `/hardware` redirecting to it), a new **Donate** page (`/donate`) that hosts the contact form (`#contact`), framed photos with plain captions, liquid-glass expandable leader cards on About, and a rebuilt Volunteer form. The old "ledger" and stacked hairline lists are gone. The first build of that pass tinted surfaces, borders, and pills mint-teal and read as clinical, so the **neutral revision** ("90% neutral, 10% color") kept the layout and replaced the colors: warm off-white paper (`#FAF9F6`) / deep slate (`#0E1B1F`), charcoal headings, hairline borders, soft-shadow photo frames, an open stat row, 8px buttons, no accent dashes, and one bold navy block (the Home action footer `#2D556E` over a `#1F3F52` footer). Full history is in chapter 5, section 10. The clean workshop pass and the Curriculum page are live: the Vercel Production deployment for `eb43dda` succeeded at 20:41:53 UTC on December 23, 2026, and the live assets match a local build of `main` byte for byte (see "Hosting, domain, and deployment" and Checks).
 
 The first-meeting video is on the About page as a two-column feature with a centered play button (chapter 4, section 9.4). The raw `.mov` is not in the repo. Open items are listed below and in chapter 5.
 
@@ -122,7 +122,8 @@ Recent history (newest first):
 
 | Commit | Date (UTC) | What it does |
 | --- | --- | --- |
-| `eb43dda` | 2026-12-23 | `feat(curriculum): add the eight-week Arduino workshop tab` - `/curriculum` page, `src/data/curriculum.js`, `src/components/curriculum/*`, SEO entry, sitemap URL (9 URLs), Navbar and Footer links |
+| `8c0f973` | 2026-12-23 20:51 | `docs: record curriculum page in the handoff` - docs-only; curriculum page recorded in all handoff files |
+| `eb43dda` | 2026-12-23 | `feat(curriculum): add the eight-week Arduino workshop tab` - `/curriculum` page, `src/data/curriculum.js`, `src/components/curriculum/*`, SEO entry, sitemap URL (9 URLs), Navbar and Footer links; deployed at 20:41:53 UTC (deployment `8803031456`) |
 | `772c69b` | 2026-12-23 | `docs: record 390 px light-mode and Home dark-mode reviews` - docs-only; the review found no defects |
 | `322a0c4` | 2026-12-23 | `fix(mobile-dark): align Numbers stat labels and size partner logos before load` - `StatGrid` value min-heights, `logoWidth`/`logoHeight` on partner and batch logos |
 | `be7f61a` | 2026-12-23 | `fix(dark): keep partner logos readable on dark cards` - `.logo-mark` white plate in dark mode |
@@ -158,7 +159,15 @@ The site is hosted on Vercel.
   - `https://projectdigitaldivide.org/` returns 308 to `https://www.projectdigitaldivide.org/`.
   - `/media/first-meeting.mp4` returns 200 with `content-type: video/mp4` and 9,174,510 bytes; `/media/first-meeting-poster.jpg` returns 200 with `content-type: image/jpeg`.
   - `/about` returns 200 (the SPA fallback serves the app for all page routes).
-- **The clean workshop pass has not been checked on the live domain.** After pushing to `main`, confirm the new deploy serves `/numbers`, `/donate`, the `/hardware` redirect, and the new palette.
+- **Live deploy verified (December 23, 2026, curl over HTTP; no browser):**
+  - GitHub Production deployments: `8803031456` for `eb43dda` (created 20:41:53 UTC, status `success`) is the latest and includes the Curriculum page; `8802918803` for `2c42e66` (20:36:50 UTC, status `success`) served the clean workshop pass + neutral revision before it.
+  - `https://www.projectdigitaldivide.org/` returns 200 with title `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`, canonical `https://www.projectdigitaldivide.org/`, theme-color `#FAF9F6`, and assets `/assets/index-gLf70e2S.js` + `/assets/index-BRSY21SL.css`. Both files are byte-identical (md5) to a local `npm run build` of `eb43dda` (JS 528.88 kB, 157.85 kB gzip; CSS 58.92 kB, 10.74 kB gzip; 1882 modules; the build prints a chunk-size warning because the JS bundle is over 500 kB).
+  - The live JS bundle contains `/curriculum`, `Arduino Uno`, `/numbers`, `/donate`, `/hardware`, "Where it came from", "Chip in for parts", `first-meeting.mp4`, and `alvin-pickup-hand-truck.jpg`; it has no `kicker` text.
+  - `/sitemap.xml` returns 200 (`application/xml`, 1,424 bytes) and is byte-identical to `public/sitemap.xml` (9 URLs: `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts; no `/hardware`). `/robots.txt` returns 200 (`text/plain`).
+  - `/curriculum`, `/numbers`, `/donate`, `/about`, `/newsletter`, `/volunteer`, and `/hardware` return 200 SPA HTML (the `/hardware` -> `/numbers` redirect is client-side and was not run in a browser). `/nope` returns 200, as expected from the rewrite.
+  - `https://projectdigitaldivide.org/` returns 308 to `https://www.projectdigitaldivide.org/`.
+  - Files: `/media/first-meeting.mp4` 200 `video/mp4` 9,174,510 bytes; `/media/first-meeting-poster.jpg` 200 `image/jpeg` 46,496 bytes; `/photos/alvin-pickup-hand-truck.jpg` 200 `image/jpeg` 64,808 bytes; `/photos/joshua-working-laptop.jpg` 200 `image/jpeg` 95,246 bytes; `/news/klein-pickup-2.jpg` 200 `image/jpeg` 89,654 bytes; `/PDD2048light.jpg`, `/PDD2048dark.jpeg`, `/logo.webp`, partner logos, `/team/michelle.jpg`, `/bench-joshua.jpg`, and other checked photos return 200 with image content types.
+  - Not checked: the live pages in a browser (no click-through, screenshots, or theme toggling on the live domain); the `/hardware` redirect in a browser; form sending.
 - **If the site looks old after a push:** open the Vercel dashboard for the site's project -> Deployments and check that the latest deployment is a Production one for your commit. If no new deployment exists, check Settings -> Git: the connected repository must be `projectdigitaldivide/website` and the production branch `main`, and the Vercel GitHub app must have access to the `projectdigitaldivide` organization. If the repo was connected through a new Vercel project, add `www.projectdigitaldivide.org` and `projectdigitaldivide.org` to that project under Settings -> Domains (and remove them from the old project); the domain follows the project, not the repo. You can also open the latest deployment -> Redeploy. Remember that docs-only or empty commits still trigger a full build.
 - **Custom domain and DNS (checked December 23, 2026):**
   - `www.projectdigitaldivide.org` -> CNAME `0c5ef831ff284cc9.vercel-dns-017.com` (Vercel DNS target), resolves to Vercel anycast IPs.
@@ -313,16 +322,27 @@ Run for the curriculum page (December 23, 2026, local dev server, headless Chrom
 - Legacy classes confirmed as no-ops on this page: hero section background `rgba(0, 0, 0, 0)`, `.accent-bar` background `rgba(0, 0, 0, 0)`, hero figure `box-shadow: none`.
 - Screenshots viewed: `/curriculum` at 1440 light (top), 1440 dark (week 3 explorer), and 390 light (top and week explorer).
 
+Run on December 23, 2026, for the live domain deploy of `eb43dda` (curl over HTTP; no browser):
+
+- GitHub Production deployment `8803031456` for `eb43dda` created at 20:41:53 UTC, status `success`. Earlier deployment `8802918803` for `2c42e66` (20:36:50 UTC, `success`) served the clean workshop pass + neutral revision.
+- `npm run build` of the `eb43dda` tree: exit 0; 1882 modules; JS `/assets/index-gLf70e2S.js` 528.88 kB (157.85 kB gzip), CSS `/assets/index-BRSY21SL.css` 58.92 kB (10.74 kB gzip). Vite prints a chunk-size warning because the JS bundle is over 500 kB. Sitemap regenerated with 9 URLs.
+- `https://www.projectdigitaldivide.org/` returns 200 with title `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`, canonical `https://www.projectdigitaldivide.org/`, theme-color `#FAF9F6`, and assets `/assets/index-gLf70e2S.js` + `/assets/index-BRSY21SL.css`; both files are byte-identical (md5) to the local build.
+- The live JS bundle contains `/curriculum`, `Arduino Uno`, `/numbers`, `/donate`, `/hardware`, "Where it came from", "Chip in for parts", `first-meeting.mp4`, and `alvin-pickup-hand-truck.jpg`; no `kicker` text.
+- `/sitemap.xml` returns 200 (`application/xml`, 1,424 bytes) and is byte-identical to `public/sitemap.xml`: 9 URLs (`/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, both posts; no `/hardware`). `/robots.txt` returns 200 (`text/plain`).
+- `/curriculum`, `/numbers`, `/donate`, `/about`, `/newsletter`, `/volunteer`, and `/hardware` return 200 SPA HTML (the `/hardware` -> `/numbers` redirect is client-side and was not run in a browser). `/nope` returns 200, as expected from the rewrite.
+- `https://projectdigitaldivide.org/` returns 308 to `https://www.projectdigitaldivide.org/`.
+- Files: `/media/first-meeting.mp4` 200 `video/mp4` 9,174,510 bytes; `/media/first-meeting-poster.jpg` 200 `image/jpeg` 46,496 bytes; `/photos/alvin-pickup-hand-truck.jpg` 200 `image/jpeg` 64,808 bytes; `/photos/joshua-working-laptop.jpg` 200 `image/jpeg` 95,246 bytes; `/news/klein-pickup-2.jpg` 200 `image/jpeg` 89,654 bytes; `/PDD2048light.jpg`, `/PDD2048dark.jpeg`, `/logo.webp`, partner logos, `/team/michelle.jpg`, `/bench-joshua.jpg`, and other checked photos return 200 with image content types.
+- Not checked: `/curriculum` in a browser (week tabs, `#week-N` hash links, reduce-motion behavior, light/dark layout on the live domain); the other live pages in a browser; the `/hardware` redirect in a browser; form sending.
+
 Not checked in this pass:
 
 - Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY` and a verified sender). Only UI state and validation were exercised.
-- The live site after this pass and the neutral revision (titles, assets, `/numbers`, `/donate`, the `/hardware` redirect, and the neutral palette on `www.projectdigitaldivide.org` are not re-verified yet).
+- The live site in a browser: the December 23 HTTP check of the live deploy passed (see above), but no click-through, screenshots, theme toggle, week-tab test, or browser check of the `/hardware` redirect ran on `www.projectdigitaldivide.org`.
 - Browsers other than headless Chromium (no Safari or Firefox run).
 - Emulated `prefers-reduced-transparency`, `prefers-contrast`, and `prefers-reduced-motion` in a browser; the CSS rules are present but were not exercised in Playwright.
 - First-meeting video playback with sound. Nobody listened to the audio in the workspace.
 - Real HTTP 404 status codes on Vercel (the SPA rewrite returns 200 with the noindex page).
 - Real phones or tablets; views were emulated at 390x844 in headless Chromium only.
-- The curriculum page on the live domain (checked on the local dev server only).
 - Touch swipe on the phone week tabs on a real device (the 390 px tab row was measured, not swiped).
 
 ## Open items and follow-ups
@@ -332,7 +352,7 @@ Not checked in this pass:
 3. **Three photos for the Numbers page.** Shoot on a clean desk in bright light: (1) an open Dell Latitude 3130, (2) a stack of Lenovo 500e Gen 3 Chromebooks, (3) a flat-lay of coiled Dell 65W and Lenovo 45W USB-C chargers. Add them under `public/photos/` (for example `/photos/numbers-dell-3130.jpg`, `/photos/numbers-lenovo-500e.jpg`, `/photos/numbers-chargers.jpg`), update `photo`, `photoAlt`, and `photoCaption` in `inventoryCards`, and remove the `PhotoPlaceholder` for the chargers card. Until then the Dell card uses `/photos/laptop-stacks.jpg`, the Lenovo card uses `/news/klein-pickup-3.jpg`, and the chargers card shows an honest placeholder.
 4. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` carries the real token. Confirm the property in Search Console, then request indexing for `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` (and `/hardware` once so the redirect is picked up). This needs a signed-in Search Console account.
 5. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
-6. **Visual pass on the live site.** Click through `/`, `/about`, `/curriculum`, `/newsletter`, both posts, `/numbers`, `/volunteer`, `/donate`, `/hardware`, and an unknown URL at phone and desktop widths in both themes after the deploy.
+6. **Visual pass on the live site.** The December 23 HTTP check of the live deploy (`eb43dda`) passed (assets, sitemap, routes, media, photos; see Checks), but nobody has clicked through the live site in a browser. Click through `/`, `/about`, `/curriculum`, `/newsletter`, both posts, `/numbers`, `/volunteer`, `/donate`, `/hardware`, and an unknown URL at phone and desktop widths in both themes.
 7. **Higher-resolution photos.** The 13 LinkedIn photos are 800 px wide. Replace them with camera originals (about 1600 px wide, JPEG around 80) when available.
 8. **Instagram photos** must be exported by hand (login wall).
 9. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and old screenshots at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`) are unused. `README.md` is older than the redesigns. Clean these in a later pass; nothing depends on them.
@@ -402,7 +422,8 @@ Do not break:
 - **December 23, 2026 (390 px dark-mode page review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, and both posts at 390x844 in dark mode. Fixed stat label alignment on Numbers (`StatGrid` value min-heights) and logo sizing before lazy load (`logoWidth`/`logoHeight` in `partners` and `batches`, passed to `width`/`height` on the logo images). Commit subject `fix(mobile-dark): align Numbers stat labels and size partner logos before load`.
 - **December 23, 2026 (390 px light-mode page review and Home dark-mode review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` in light mode at 390x844, and Home in dark mode at 390x844. No defects found; docs-only commit `docs: record 390 px light-mode and Home dark-mode reviews`.
 - **December 23, 2026 (curriculum page):** `eb43dda feat(curriculum): add the eight-week Arduino workshop tab` adds `/curriculum` (`Curriculum.jsx`, `src/data/curriculum.js`, `src/components/curriculum/*`), the `curriculum` SEO entry, the `/curriculum` sitemap URL (9 URLs), and Curriculum links in the Navbar and Footer. Docs updated separately (`docs: record curriculum page in the handoff`).
-- **Open after this pass:** HCB giving URL, valuation sheet confirmation, three Numbers photos, curriculum styling alignment, live-domain check, form end-to-end test (see Open items).
+- **December 23, 2026 (live deploy and domain check):** Vercel Production deployments `8803031456` for `eb43dda` (20:41:53 UTC, `success`) and `8802918803` for `2c42e66` (20:36:50 UTC, `success`). The live site serves `eb43dda`: live JS `/assets/index-gLf70e2S.js` (528.88 kB, 157.85 kB gzip) and CSS `/assets/index-BRSY21SL.css` (58.92 kB, 10.74 kB gzip) are byte-identical to a local build of `main`; `sitemap.xml` matches `public/sitemap.xml` (9 URLs with `/curriculum`, `/numbers`, `/donate`); the live bundle contains the Curriculum, Numbers, and Donate routes; `/curriculum` and the other routes return 200 SPA HTML; media and photos return 200 with the right content types; the apex redirects 308 to `www`. Not checked: the live site in a browser.
+- **Open after this pass:** HCB giving URL, valuation sheet confirmation, three Numbers photos, curriculum styling alignment, form end-to-end test, browser click-through on the live site (see Open items). The live-domain HTTP check is done.
 
 ## For an AI agent or a new maintainer
 

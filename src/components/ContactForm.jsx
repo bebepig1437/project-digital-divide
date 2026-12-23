@@ -36,8 +36,8 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-[16px] border-[1.5px] border-line bg-surface p-8 sm:p-10">
-        <CheckCircle2 className="text-brand-teal dark:text-brand-cyan" size={28} aria-hidden="true" />
+      <div className="rounded-[10px] border border-line bg-surface p-8 sm:p-10">
+        <CheckCircle2 className="text-brand-accent" size={28} aria-hidden="true" />
         <h3 className="mt-4 text-2xl font-bold leading-tight">Thanks for reaching out.</h3>
         <p className="mt-2 max-w-sm text-muted">We will get back to you at the email you gave us.</p>
         <button type="button" onClick={() => setStatus('idle')} className="btn-secondary mt-6">
@@ -52,7 +52,7 @@ export default function ContactForm() {
     <>
       <form
         onSubmit={handleSubmit}
-        className="grid gap-5 rounded-[16px] border-[1.5px] border-line bg-surface p-6 sm:p-8"
+        className="grid gap-5 rounded-[10px] border border-line bg-surface p-6 sm:p-8"
       >
         {/* Honeypot: hidden from people, catches bots */}
         <input
@@ -127,7 +127,7 @@ export default function ContactForm() {
           </button>
           <Link
             to="/volunteer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-heading underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+            className="link-accent inline-flex items-center gap-1 text-sm"
           >
             Want to help on the bench? Volunteer
           </Link>
@@ -138,7 +138,7 @@ export default function ContactForm() {
         Prefer email? Write to{' '}
         <a
           href={`mailto:${site.email}`}
-          className="font-medium text-heading underline decoration-brand-teal/40 underline-offset-2 dark:decoration-brand-cyan/40"
+          className="link-accent text-xs decoration-1 underline-offset-2 [overflow-wrap:anywhere]"
         >
           {site.email}
         </a>

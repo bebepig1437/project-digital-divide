@@ -12,7 +12,8 @@ const links = [
   { to: '/donate', label: 'Donate' },
 ]
 
-const pillActive = 'bg-brand-pale/60 font-semibold text-brand-slate dark:bg-brand-cyan/15 dark:text-brand-cyan'
+const navActive =
+  'font-semibold text-heading underline decoration-brand-accent decoration-2 underline-offset-[7px]'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -53,8 +54,8 @@ export default function Navbar() {
               end={l.to === '/'}
               className={({ isActive }) =>
                 [
-                  'rounded-full px-3 py-1.5 text-sm transition duration-150',
-                  isActive ? pillActive : 'font-medium text-ink/80 hover:bg-wash hover:text-heading',
+                  'px-3 py-2 text-sm transition-colors duration-150',
+                  isActive ? navActive : 'font-medium text-ink hover:text-heading',
                 ].join(' ')
               }
             >
@@ -74,7 +75,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-full p-2.5 text-heading transition duration-150 hover:bg-wash active:scale-95 motion-reduce:transform-none"
+            className="rounded-lg p-2.5 text-heading transition duration-150 hover:bg-wash active:scale-95 motion-reduce:transform-none"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -94,8 +95,10 @@ export default function Navbar() {
                 end={l.to === '/'}
                 className={({ isActive }) =>
                   [
-                    'rounded-xl px-3 py-3 font-display text-lg font-semibold tracking-tight transition duration-150',
-                    isActive ? pillActive : 'text-heading hover:bg-wash',
+                    'px-1 py-2.5 font-display text-lg font-semibold tracking-tight transition-colors duration-150',
+                    isActive
+                      ? 'text-heading underline decoration-brand-accent decoration-2 underline-offset-4'
+                      : 'text-ink hover:text-heading',
                   ].join(' ')
                 }
               >

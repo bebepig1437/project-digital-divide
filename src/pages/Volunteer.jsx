@@ -13,10 +13,10 @@ const roles = [
 ]
 
 const linkClass =
-  'font-medium text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+  'link-accent [overflow-wrap:anywhere]'
 
 const pillBase =
-  'inline-flex items-center rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.97] motion-reduce:transform-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand-teal peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface'
+  'inline-flex items-center rounded-lg border px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.97] motion-reduce:transform-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand-navy peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface dark:peer-focus-visible:ring-brand-accent'
 
 export default function Volunteer() {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
@@ -50,10 +50,9 @@ export default function Volunteer() {
     <>
       <Seo {...seo.volunteer} />
 
-      <section className="hero-wash border-b border-line">
+      <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <span className="accent-bar block h-1.5 w-14 rounded-full" aria-hidden="true" />
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
             Join the team
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -106,7 +105,7 @@ export default function Volunteer() {
             </p>
             <Link
               to="/donate#contact"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+              className="link-accent mt-4 inline-flex items-center gap-1.5 text-sm font-semibold"
             >
               Donate or request a laptop
             </Link>
@@ -115,8 +114,8 @@ export default function Volunteer() {
 
         <div>
           {status === 'success' ? (
-            <div className="rounded-[16px] border-[1.5px] border-line bg-surface p-8 sm:p-10">
-              <CheckCircle2 className="text-brand-teal dark:text-brand-cyan" size={28} aria-hidden="true" />
+            <div className="rounded-[10px] border border-line bg-surface p-8 sm:p-10">
+              <CheckCircle2 className="text-brand-accent" size={28} aria-hidden="true" />
               <h2 className="mt-4 text-2xl font-bold leading-tight sm:text-3xl">Thanks — we got it.</h2>
               <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
                 One of us will email you back soon.
@@ -129,7 +128,7 @@ export default function Volunteer() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="grid gap-5 rounded-[16px] border-[1.5px] border-line bg-surface p-6 sm:p-8"
+              className="grid gap-5 rounded-[10px] border border-line bg-surface p-6 sm:p-8"
             >
               {/* Honeypot: hidden from people, catches bots */}
               <input
@@ -242,8 +241,8 @@ export default function Volunteer() {
                           className={[
                             pillBase,
                             active
-                              ? 'border-brand-teal bg-brand-teal text-white dark:border-brand-cyan dark:bg-brand-cyan dark:text-canvas'
-                              : 'border-line bg-canvas text-ink hover:border-brand-teal hover:text-brand-slate dark:hover:border-brand-cyan dark:hover:text-brand-cyan',
+                              ? 'border-brand-navy bg-brand-navy text-white dark:border-brand-accent dark:bg-brand-accent dark:text-[#0E1B1F]'
+                              : 'border-line bg-canvas text-ink hover:border-heading/30 hover:text-heading dark:hover:border-heading/40',
                           ].join(' ')}
                         >
                           {r.label}

@@ -7,6 +7,10 @@ export default {
       colors: {
         // Brand palette (from the logo)
         brand: {
+          navy: '#2D556E',
+          navyDeep: '#1F3F52',
+          accent: '#4DB7A9',
+          accentSoft: '#67C9BD',
           slate: '#1A5C75',
           teal: '#278693',
           cyan: '#46C0A9',

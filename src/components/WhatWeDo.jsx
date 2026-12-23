@@ -31,8 +31,7 @@ export default function WhatWeDo() {
         </figure>
 
         <div>
-          <span className="accent-bar block h-1.5 w-12 rounded-full" aria-hidden="true" />
-          <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
             From pickup to a student&apos;s desk
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
@@ -48,7 +47,7 @@ export default function WhatWeDo() {
             {routes.map((route) => (
               <li
                 key={route.label}
-                className="rounded-[14px] border-[1.5px] border-line bg-surface p-4 sm:p-5"
+                className="rounded-[10px] border border-line bg-surface p-4 sm:p-5"
               >
                 <p className="font-display text-lg font-bold leading-snug tracking-tight text-heading">
                   {route.label}

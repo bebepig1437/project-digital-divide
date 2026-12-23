@@ -11,8 +11,7 @@ export default function Testimonials({
     <section className={className}>
       <div className="container-content grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <div>
-          <span className="accent-bar block h-1.5 w-12 rounded-full" aria-hidden="true" />
-          <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">{title}</h2>
+          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">{title}</h2>
         </div>
 
         <div className="grid gap-10">

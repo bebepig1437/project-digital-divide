@@ -23,8 +23,8 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-canvas p-6 text-heading">
-          <div className="w-full max-w-md rounded-2xl border-[1.5px] border-line bg-surface p-8">
-            <AlertTriangle size={24} className="text-teal-700 dark:text-brand-cyan" />
+          <div className="w-full max-w-md rounded-[10px] border border-line bg-surface p-8">
+            <AlertTriangle size={24} className="text-brand-navy dark:text-brand-accent" />
             <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-heading">
               Something went wrong
             </h1>

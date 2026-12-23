@@ -21,7 +21,7 @@ const num = (n) => n.toLocaleString('en-US')
 const usd = (n) => `$${num(n)}`
 
 const chip =
-  'inline-flex items-center rounded-full border border-line bg-wash px-2.5 py-0.5 text-xs font-medium text-ink'
+  'inline-flex items-center rounded-md border border-line bg-wash px-2.5 py-0.5 text-xs font-medium text-ink'
 
 export default function Numbers() {
   const summary = [
@@ -36,10 +36,9 @@ export default function Numbers() {
       <Seo {...seo.numbers} />
 
       {/* ---- Header ---- */}
-      <section className="hero-wash">
+      <section>
         <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
-          <span className="accent-bar block h-1.5 w-16 rounded-full" aria-hidden="true" />
-          <h1 className="mt-5 text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
             Numbers
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">
@@ -73,7 +72,7 @@ export default function Numbers() {
             {inventoryCards.map((card) => (
               <li
                 key={card.id}
-                className="flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-3"
+                className="flex h-full flex-col rounded-[10px] border border-line bg-surface p-3"
               >
                 <figure className="photo-frame">
                   {card.photo ? (
@@ -87,7 +86,7 @@ export default function Numbers() {
                     <PhotoPlaceholder
                       label="Chargers"
                       className="aspect-[4/3] w-full"
-                      rounded="rounded-[8px]"
+                      rounded="rounded-[6px]"
                     />
                   )}
                   <figcaption>{card.photoCaption}</figcaption>
@@ -122,7 +121,7 @@ export default function Numbers() {
                   <div className="mt-auto pt-7">
                     <p className="font-display text-2xl font-extrabold leading-none tracking-tight tabular-nums text-heading">
                       {usd(card.used.value)}{' '}
-                      <span className="font-sans text-base font-semibold text-brand-slate dark:text-brand-cyan">
+                      <span className="font-sans text-base font-semibold text-muted">
                         used value
                       </span>
                     </p>
@@ -165,7 +164,7 @@ export default function Numbers() {
           </ul>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            <div className="rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6">
+            <div className="rounded-[10px] border border-line bg-surface p-5 sm:p-6">
               <h3 className="text-xl font-bold leading-tight tracking-tight">
                 Operating systems in testing
               </h3>
@@ -173,7 +172,7 @@ export default function Numbers() {
                 {bench.operatingSystems.map((os) => (
                   <li
                     key={os}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas px-3.5 py-2.5"
+                    className="flex items-center justify-between gap-3 rounded-md border border-line bg-canvas px-3.5 py-2.5"
                   >
                     <span className="text-sm font-semibold text-heading">{os}</span>
                     <span className="status-tag status-open text-[11px]">In testing</span>
@@ -182,7 +181,7 @@ export default function Numbers() {
               </ul>
             </div>
 
-            <div className="rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6">
+            <div className="rounded-[10px] border border-line bg-surface p-5 sm:p-6">
               <h3 className="text-xl font-bold leading-tight tracking-tight">What we check</h3>
               <ul className="mt-4 grid gap-2.5">
                 {bench.checks.map((check) => (
@@ -190,7 +189,7 @@ export default function Numbers() {
                     <Check
                       size={16}
                       strokeWidth={2.5}
-                      className="mt-1 flex-none text-brand-teal dark:text-brand-cyan"
+                      className="mt-1 flex-none text-brand-accent"
                       aria-hidden="true"
                     />
                     <span>{check}</span>
@@ -220,7 +219,7 @@ export default function Numbers() {
               {batches.map((batch) => (
               <article
                 key={batch.district}
-                className="flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6"
+                className="flex h-full flex-col rounded-[10px] border border-line bg-surface p-5 sm:p-6"
               >
                 <div className="flex h-10 items-center">
                   <img
@@ -262,7 +261,7 @@ export default function Numbers() {
 
           <Link
             to="/newsletter/klein-isd-pickup"
-            className="mt-8 inline-flex text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+            className="link-accent mt-8 inline-flex text-sm font-semibold"
           >
             Read the Klein ISD pickup story
           </Link>
@@ -272,12 +271,12 @@ export default function Numbers() {
       {/* ---- Methodology accordion ---- */}
       <section className="border-t border-line pb-16 sm:pb-24">
         <div className="container-content pt-10 sm:pt-12">
-          <details className="group rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6">
+          <details className="group rounded-[10px] border border-line bg-surface p-5 sm:p-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-heading sm:text-xl [&::-webkit-details-marker]:hidden">
               How we estimated these values
               <ChevronDown
                 size={18}
-                className="flex-none text-brand-teal transition-transform duration-200 group-open:rotate-180 dark:text-brand-cyan"
+                className="flex-none text-muted transition-transform duration-200 group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
@@ -287,7 +286,7 @@ export default function Numbers() {
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {valueTotals.map((row) => (
-                  <div key={row.id} className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
+                  <div key={row.id} className="rounded-md border border-line bg-canvas p-4 sm:p-5">
                     <p className="text-xs font-medium text-muted">{row.basis}</p>
                     <p className="mt-2 font-display text-3xl font-extrabold leading-none tracking-tight tabular-nums text-heading">
                       {usd(row.value)}

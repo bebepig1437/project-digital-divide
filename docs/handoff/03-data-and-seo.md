@@ -55,7 +55,7 @@ Rules:
 
 ### 7.3 Team, contributors, testimonials, config
 
-- `src/data/team.js`: `team` array. Active leads render on About as a 3-column portrait grid in `TeamGrid`; `active: false` hides a member without deleting the bio. Each active lead has `focus` (shown in `.role-pill`), `hook` (the one-sentence card line), `photo`, `altPhoto`, `altPhotoLabel`, and `bio` (shown in the glass dialog). Inactive entries keep `focus`, `photo: null`, and `bio`.
+- `src/data/team.js`: `team` array. Active leads render on About as a 3-column portrait grid in `TeamGrid`; `active: false` hides a member without deleting the bio. Each active lead has `focus` (shown in the neutral `.role-pill` chip), `hook` (the one-sentence card line), `photo`, `altPhoto`, `altPhotoLabel`, and `bio` (shown in the glass dialog). Inactive entries keep `focus`, `photo: null`, and `bio`.
   - Michelle Truong, Narrative & Workshops. Hook: "Asked Alvin ISD for retired laptops and stayed on the thread for four months." Bio: "Michelle opened the district conversation that secured our first 100 laptops. She sent the first inquiry to Alvin ISD, stayed on it through four months of reviews until the board approved the transfer, and now writes grant narratives, runs social media, and designs the student build workshops." (shortened in the clean workshop pass to match Joseph and Joshua).
   - Joseph Hu, Operations & Web. Hook: "Keeps the batches moving, volunteers onboarded, and this website standing."
   - Joshua de Leon, Hardware & Systems. Hook: "Runs the bench where every laptop gets checked, fixed, and tested."
@@ -104,7 +104,7 @@ Rules:
 - `index.html` carries the Home defaults for non-JavaScript crawlers and link previews (title, description, robots, canonical, Open Graph, Twitter).
 - Every managed static tag has `data-rh="true"`. `react-helmet-async` looks for that attribute when it updates head tags. Without it, Helmet adds a second set of tags next to the static ones. That was the real cause of mixed Google descriptions: every inner page had two descriptions and two canonicals, with the Home values first.
 - Do not remove `data-rh="true"` from those tags, and do not add new static SEO tags without it. Non-Helmet tags that should stay untouched (geo tags, keywords, favicon, fonts, JSON-LD, theme-color) do not carry the attribute.
-- `theme-color` is `#F7FBFA` (light) and `#0D1B20` (dark); the inline pre-paint script swaps it with the theme.
+- `theme-color` is `#FAF9F6` (light) and `#0E1B1F` (dark); the inline pre-paint script swaps it with the theme.
 - When `Seo` renders, the static defaults are replaced by the page's own tags.
 
 ### 8.4 sitemap.xml, robots.txt, JSON-LD, Search Console

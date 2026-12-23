@@ -1,7 +1,7 @@
 import { ImageIcon } from 'lucide-react'
 
 // A clearly-marked stand-in for a real photo.
-export default function PhotoPlaceholder({ label = 'Photo', className = '', rounded = 'rounded-[4px]' }) {
+export default function PhotoPlaceholder({ label = 'Photo', className = '', rounded = 'rounded-[6px]' }) {
   return (
     <div
       className={[

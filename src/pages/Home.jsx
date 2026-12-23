@@ -62,21 +62,20 @@ export default function Home() {
       <Seo {...seo.home} />
 
       {/* ---- 1. Hero ---- */}
-      <section ref={heroRef} className="hero-wash relative overflow-hidden">
+      <section ref={heroRef} className="relative overflow-hidden">
         <BirdPets
           containerRef={heroRef}
           landmarkRef={h1Ref}
           count={birdCount}
           seed={birdSeed}
-          className="pointer-events-none absolute inset-0 z-20 select-none text-brand-teal dark:text-brand-cyan"
+          className="pointer-events-none absolute inset-0 z-20 select-none text-brand-accent"
         />
         <div className="container-content relative z-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div>
-              <span className="accent-bar block h-1.5 w-16 rounded-full" aria-hidden="true" />
               <h1
                 ref={h1Ref}
-                className="mt-5 font-display text-[clamp(2.6rem,6.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-heading"
+                className="font-display text-[clamp(2.6rem,6.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-heading"
               >
                 Good laptops, back in students&apos; hands.
               </h1>
@@ -96,10 +95,6 @@ export default function Home() {
             </div>
 
             <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-4 rounded-[24px] bg-brand-pale/45 dark:bg-brand-slate/50"
-              />
               <figure className="photo-frame relative">
                 <img
                   src="/news/klein-pickup-2.jpg"
@@ -141,7 +136,7 @@ export default function Home() {
             </div>
             <Link
               to="/newsletter"
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+              className="link-accent inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
             >
               All posts
               <ArrowRight size={14} aria-hidden="true" />
@@ -149,7 +144,7 @@ export default function Home() {
           </div>
 
           {latestPosts.length === 0 ? (
-            <p className="mt-8 rounded-[14px] border-[1.5px] border-line bg-surface p-6 text-base text-muted">
+            <p className="mt-8 rounded-[10px] border border-line bg-surface p-6 text-base text-muted">
               No posts yet. Check back soon.
             </p>
           ) : (
@@ -184,13 +179,13 @@ export default function Home() {
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-slate dark:group-hover:text-brand-cyan">
+                      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-navy dark:group-hover:text-brand-accent">
                         {post.title}
                       </h3>
                       <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                         {post.excerpt}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-slate dark:text-brand-cyan">
+                      <span className="link-accent mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold group-hover:decoration-brand-navy dark:group-hover:decoration-brand-accentSoft">
                         Read the article
                         <ArrowRight
                           size={14}
@@ -208,31 +203,31 @@ export default function Home() {
       </section>
 
       {/* ---- 5. Compact action footer ---- */}
-      <section className="border-t border-line py-16 sm:py-20">
+      <section className="bg-brand-navy py-16 text-white sm:py-20">
         <div className="container-content grid gap-5 md:grid-cols-2">
-          <div className="flex h-full flex-col items-start gap-4 rounded-[18px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
-            <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+          <div className="flex h-full flex-col items-start gap-4 rounded-[10px] border border-white/15 bg-white/[0.06] p-6 sm:p-8">
+            <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
               Join the bench.
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-muted">
+            <p className="max-w-md text-base leading-relaxed text-white/80">
               Test laptops, mentor at a workshop, or reach out to a school district. We will reply by
               email.
             </p>
-            <Link to="/volunteer" className="btn-primary mt-auto">
+            <Link to="/volunteer" className="btn-primary mt-auto bg-white text-brand-navy hover:bg-[#F4F4F5] focus-visible:ring-brand-accent focus-visible:ring-offset-brand-navy dark:bg-white dark:text-brand-navy dark:hover:bg-[#F4F4F5]">
               Volunteer
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="flex h-full flex-col items-start gap-4 rounded-[18px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
-            <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+          <div className="flex h-full flex-col items-start gap-4 rounded-[10px] border border-white/15 bg-white/[0.06] p-6 sm:p-8">
+            <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
               Donate parts or request a laptop.
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-muted">
+            <p className="max-w-md text-base leading-relaxed text-white/80">
               Have spare chargers, parts, or retired laptops? Tell us what you have, or ask for a
               laptop for a student.
             </p>
-            <Link to="/donate" className="btn-secondary mt-auto">
+            <Link to="/donate" className="btn-secondary mt-auto border-white/35 bg-transparent text-white hover:border-white/70 hover:bg-white/10 focus-visible:ring-brand-accent focus-visible:ring-offset-brand-navy dark:bg-transparent dark:text-white dark:hover:border-white/70 dark:hover:bg-white/10">
               Donate or contact us
               <ArrowRight size={15} aria-hidden="true" />
             </Link>

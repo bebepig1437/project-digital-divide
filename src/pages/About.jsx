@@ -18,8 +18,7 @@ export default function About() {
       <Seo {...seo.about} />
 
       <section className="container-content pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <span className="accent-bar block h-1.5 w-16 rounded-full" aria-hidden="true" />
-        <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+        <h1 className="max-w-4xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
           Three students, one bench, two districts.
         </h1>
         <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
@@ -62,8 +61,7 @@ export default function About() {
       <section className="border-y border-line bg-wash py-16 sm:py-20" aria-label="First-meeting video">
         <div className="container-content grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
           <div>
-            <span className="accent-bar block h-1.5 w-12 rounded-full" aria-hidden="true" />
-            <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
               First meeting, 2026.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
@@ -72,7 +70,7 @@ export default function About() {
             </p>
             <Link
               to="/newsletter"
-              className="mt-5 inline-flex text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+              className="link-accent mt-5 inline-flex text-sm font-semibold"
             >
               Read the newsletter
             </Link>
@@ -94,12 +92,12 @@ export default function About() {
                 <source src="/media/first-meeting.mp4" type="video/mp4" />
               </video>
               {!playing && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[8px] bg-brand-slate/15">
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-[#0E1B1F]/25">
                   <button
                     type="button"
                     onClick={() => videoRef.current?.play()}
                     aria-label="Play the first meeting video"
-                    className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal text-white shadow-lg transition duration-150 hover:bg-brand-slate active:scale-95 motion-reduce:transform-none dark:bg-brand-cyan dark:text-canvas dark:hover:bg-brand-pale"
+                    className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-navy text-white shadow-lg transition duration-150 hover:bg-brand-navyDeep active:scale-95 motion-reduce:transform-none dark:bg-brand-accent dark:text-[#0E1B1F] dark:hover:bg-brand-accentSoft"
                   >
                     <Play size={26} className="ml-1" aria-hidden="true" />
                   </button>

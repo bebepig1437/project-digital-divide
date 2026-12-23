@@ -5,10 +5,10 @@ import { seo } from '../lib/seo'
 import Reveal from '../components/Reveal'
 
 const hoverTitle =
-  'transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-cyan'
+  'transition-colors duration-150 group-hover:text-brand-navy dark:group-hover:text-brand-accent'
 
 const readLink =
-  'inline-block text-sm font-semibold text-heading underline decoration-brand-teal/40 underline-offset-4 transition-colors group-hover:text-brand-slate group-hover:decoration-brand-slate dark:group-hover:text-brand-cyan dark:group-hover:decoration-brand-cyan'
+  'link-accent inline-block text-sm font-semibold group-hover:decoration-brand-navy dark:group-hover:decoration-brand-accentSoft'
 
 function StatusTag({ status }) {
   if (!status) return null
@@ -22,10 +22,9 @@ export default function Newsletter() {
     <>
       <Seo {...seo.newsletter} />
 
-      <section className="hero-wash border-b border-line">
+      <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <span className="accent-bar block h-1.5 w-14 rounded-full" aria-hidden="true" />
-          <h1 className="mt-5 text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
             Newsletter
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
@@ -99,7 +98,7 @@ export default function Newsletter() {
                               src={post.image}
                               alt={post.imageAlt || ''}
                               loading="lazy"
-                              className="hidden h-24 w-36 flex-none rounded-[10px] border border-line object-cover sm:block"
+                              className="hidden h-24 w-36 flex-none rounded-[6px] border border-line object-cover sm:block"
                             />
                           ) : null}
                           <div>

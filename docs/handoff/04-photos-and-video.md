@@ -44,7 +44,7 @@ Data in `src/data/photos.js`:
 ### 9.3 Photo rules
 
 - Real photos only. Captions must be true to the frame: plain, sentence case, one or two short lines. Alt text describes the frame for someone who cannot see it; the caption adds context or date. Alt text and caption live in `src/data/photos.js` (gallery photos), in `inventoryCards` (Numbers photos), or in the Markdown image line / frontmatter (post photos).
-- Treatment: the **`.photo-frame`** system for every page photo: `rounded-[14px] border-[1.5px] border-line bg-surface p-2 sm:p-2.5` with `box-shadow: 6px 6px 0 rgb(var(--c-frame-shadow))` (`#A3E8DE` light, `#1A5C75` dark), image `rounded-[8px]`, caption inside the frame (`figcaption` at 13px ink). Markdown figures get the same frame through `.prose-pdd figure`. Crops: hero and newsletter cards `aspect-[3/2]`; WhatWeDo and Donate/Volunteer `aspect-[4/3]`; About gallery, team cards, and dialog photo `aspect-[4/5]`; contributor photos square (`aspect-square`); Numbers cards `aspect-[4/3]`.
+- Treatment: the **`.photo-frame`** system for every page photo: `rounded-[10px] border border-line bg-surface p-2 sm:p-2.5` (1px hairline: `#E4E4E7` light, `#263940` dark) with a soft neutral shadow (`0 1px 2px rgb(17 24 28 / 0.05), 0 10px 24px -16px rgb(17 24 28 / 0.28)`; dark black-based `0 1px 2px rgb(0 0 0 / 0.35), 0 12px 26px -16px rgb(0 0 0 / 0.65)`), image `rounded-[6px]`, caption inside the frame (`figcaption` at 13px `text-muted`). No colored frame border or offset shadow. Markdown figures get the same frame through `.prose-pdd figure`. Crops: hero and newsletter cards `aspect-[3/2]`; WhatWeDo and Donate/Volunteer `aspect-[4/3]`; About gallery, team cards, and dialog photo `aspect-[4/5]`; contributor photos square (`aspect-square`); Numbers cards `aspect-[4/3]`.
 - Below-the-fold images use `loading="lazy"`. The Home hero image keeps `width="800" height="533"`. Keep dimensions in sync if the aspect ratio changes.
 - About gallery tilts: first and third photos use `.tilt-l` / `.tilt-r` (1 degree), straighten on hover, none under 640px or reduced motion.
 - Distinct shots: Hero = `klein-pickup-2.jpg`; Klein newsletter card = `klein-pickup-1.jpg`; Welcome card = `bench-joshua.jpg`; About = `aboutGallery` + video poster. Keep those distinct when swapping photos.
@@ -77,7 +77,7 @@ Added December 23, 2026 (commit `7b51fc1`). The team supplied `9V0A8854.mov` thr
   ```
 
 - Poster: `/media/first-meeting-poster.jpg` (`public/media/first-meeting-poster.jpg`, 46 KB, 1280x720, same 16:9 aspect). Frame at 3.6 s, where Michelle is smiling at the camera; the 2 s frame is softer. Command: `ffmpeg -ss 00:00:03.6 -i public/media/first-meeting.mp4 -frames:v 1 -q:v 3 public/media/first-meeting-poster.jpg`. This poster is the custom thumbnail; no separate poster image was made.
-- Embed (clean workshop pass): `src/pages/About.jsx`, in a wash band between the About gallery strip and `TeamGrid`. Two columns on `lg`: left is the copy (accent bar, h2 "First meeting, 2026.", a short blurb, "Read the newsletter" link); right is a `.photo-frame` holding the video and a centered teal play button overlay:
+- Embed (clean workshop pass; neutral colors from the revision): `src/pages/About.jsx`, in a wash band between the About gallery strip and `TeamGrid`. Two columns on `lg`: left is the copy (h2 "First meeting, 2026.", a short blurb, "Read the newsletter" link using `.link-accent`; no accent bar); right is a `.photo-frame` holding the video and a centered play button overlay (navy in light mode, accent teal with dark text in dark mode, over a `bg-[#0E1B1F]/25` scrim):
 
   ```jsx
   <figure className="photo-frame">
@@ -96,12 +96,12 @@ Added December 23, 2026 (commit `7b51fc1`). The team supplied `9V0A8854.mov` thr
         <source src="/media/first-meeting.mp4" type="video/mp4" />
       </video>
       {!playing && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[8px] bg-brand-slate/15">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-[#0E1B1F]/25">
           <button
             type="button"
             onClick={() => videoRef.current?.play()}
             aria-label="Play the first meeting video"
-            className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-teal text-white ... dark:bg-brand-cyan dark:text-canvas"
+            className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-navy text-white ... hover:bg-brand-navyDeep dark:bg-brand-accent dark:text-[#0E1B1F] dark:hover:bg-brand-accentSoft"
           >
             <Play size={26} className="ml-1" aria-hidden="true" />
           </button>

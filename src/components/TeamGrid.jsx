@@ -33,8 +33,7 @@ export default function TeamGrid() {
   return (
     <section className="py-16 sm:py-24" aria-labelledby="team-heading">
       <div className="container-content">
-        <span className="accent-bar block h-1.5 w-12 rounded-full" aria-hidden="true" />
-        <h2 id="team-heading" className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+        <h2 id="team-heading" className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
           Three leads, one bench.
         </h2>
 
@@ -42,33 +41,33 @@ export default function TeamGrid() {
           {roster.map((m) => (
             <article
               key={m.name}
-              className="group relative flex h-full flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_rgb(var(--c-frame-shadow))] motion-reduce:transform-none motion-reduce:transition-none"
+              className="group relative flex h-full flex-col rounded-[10px] border border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
             >
               {m.photo ? (
                 <img
                   src={m.photo}
                   alt={m.name}
                   loading="lazy"
-                  className="aspect-[4/5] w-full rounded-[10px] border border-line object-cover"
+                  className="aspect-[4/5] w-full rounded-[6px] border border-line object-cover"
                 />
               ) : (
                 <PhotoPlaceholder
                   label={`${m.name.split(' ')[0]} photo`}
                   className="aspect-[4/5] w-full"
-                  rounded="rounded-[10px]"
+                  rounded="rounded-[6px]"
                 />
               )}
               <div className="flex flex-1 flex-col items-start px-1.5 pb-1 pt-4">
                 <span className="role-pill">{m.focus}</span>
                 <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight">{m.name}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{m.hook}</p>
-                <span className="mt-auto pt-4 text-sm font-semibold text-brand-slate dark:text-brand-cyan">
+                <span className="link-accent mt-auto pt-4 text-sm font-semibold">
                   Read more +
                 </span>
               </div>
               <button
                 type="button"
-                className="absolute inset-0 rounded-[16px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="absolute inset-0 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 aria-haspopup="dialog"
                 aria-label={`Read more about ${m.name}`}
                 onClick={() => open(m)}
@@ -93,7 +92,7 @@ export default function TeamGrid() {
               type="button"
               onClick={close}
               aria-label="Close bio"
-              className="absolute right-3 top-3 z-10 rounded-full border border-white/60 bg-white/70 p-2 text-heading transition duration-150 hover:bg-white active:scale-95 motion-reduce:transform-none dark:border-white/25 dark:bg-white/10 dark:text-heading dark:hover:bg-white/20"
+              className="absolute right-3 top-3 z-10 rounded-lg border border-white/60 bg-white/70 p-2 text-heading transition duration-150 hover:bg-white active:scale-95 motion-reduce:transform-none dark:border-white/25 dark:bg-white/10 dark:text-heading dark:hover:bg-white/20"
             >
               <X size={18} aria-hidden="true" />
             </button>
@@ -103,13 +102,13 @@ export default function TeamGrid() {
                 <img
                   src={isAlt ? member.altPhoto : member.photo}
                   alt={isAlt ? `${member.name} as a young child` : member.name}
-                  className="aspect-[4/5] w-full rounded-[14px] border border-line object-cover"
+                  className="aspect-[4/5] w-full rounded-[6px] border border-line object-cover"
                 />
               ) : (
                 <PhotoPlaceholder
                   label={`${member.name.split(' ')[0]} photo`}
                   className="aspect-[4/5] w-full"
-                  rounded="rounded-[14px]"
+                  rounded="rounded-[6px]"
                 />
               )}
               {member.altPhoto && (

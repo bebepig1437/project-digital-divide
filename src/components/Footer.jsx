@@ -12,11 +12,11 @@ const footerLinks = [
 ]
 
 const socialLink =
-  'rounded-full border border-white/20 p-2.5 text-white/85 transition duration-150 hover:border-white/50 hover:bg-white/10 hover:text-white active:scale-95 motion-reduce:transform-none'
+  'rounded-lg border border-white/25 p-2.5 text-white/85 transition duration-150 hover:border-white/50 hover:bg-white/10 hover:text-white active:scale-95 motion-reduce:transform-none'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-brand-cyan/40 bg-brand-slate text-white dark:border-line dark:bg-[#0A161B] dark:text-[#E6F3F3]">
+    <footer className="bg-brand-navyDeep text-white dark:border-t dark:border-line dark:bg-[#0B171B] dark:text-[#E7ECEE]">
       <div className="container-content grid gap-10 py-14 md:grid-cols-[1.3fr_0.7fr_auto] md:gap-12">
         <div>
           <div className="flex items-center gap-3">
@@ -61,7 +61,7 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="border-t border-white/20">
+      <div className="border-t border-white/15">
         <div className="container-content flex flex-col gap-2 py-5 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Project Digital Divide.</p>
           <p>Pearland, Texas · Houston area</p>

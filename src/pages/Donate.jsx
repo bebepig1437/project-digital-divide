@@ -13,13 +13,13 @@ const wishlistItems = ['Chargers', 'Batteries', 'SSDs', 'Cleaning supplies']
 const dropItems = ['Model', 'Count', 'Pickup location']
 
 const chipClass =
-  'rounded-full border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading'
+  'rounded-md border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading'
 
 const linkClass =
-  'font-medium text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate [overflow-wrap:anywhere] dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+  'link-accent [overflow-wrap:anywhere]'
 
 const cardClass =
-  'flex h-full min-w-0 flex-col rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6'
+  'flex h-full min-w-0 flex-col rounded-[10px] border border-line bg-surface p-5 sm:p-6'
 
 export default function Donate() {
   const hcbExternal = Boolean(donate.hcbUrl)
@@ -30,10 +30,9 @@ export default function Donate() {
     <>
       <Seo {...seo.donate} />
 
-      <section className="hero-wash border-b border-line">
+      <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <span className="accent-bar block h-1.5 w-14 rounded-full" aria-hidden="true" />
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
             Donate
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -62,9 +61,9 @@ export default function Donate() {
               {parts.map((p) => (
                 <li
                   key={p.label}
-                  className="inline-flex items-baseline gap-1.5 rounded-full border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading"
+                  className="inline-flex items-baseline gap-1.5 rounded-md border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading"
                 >
-                  <span className="font-mono tabular-nums text-brand-slate dark:text-brand-cyan">
+                  <span className="font-mono tabular-nums text-heading">
                     {p.price}
                   </span>
                   {p.label}
@@ -86,8 +85,7 @@ export default function Donate() {
           </article>
 
           <article className={cardClass}>
-            <span className="accent-bar block h-1 w-10 rounded-full" aria-hidden="true" />
-            <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight">Amazon wishlist</h2>
+            <h2 className="text-2xl font-bold leading-tight tracking-tight">Amazon wishlist</h2>
             <p className="mt-2 text-base leading-relaxed text-muted">
               The small supplies we go through fastest. One button opens the list.
             </p>
@@ -111,8 +109,7 @@ export default function Donate() {
           </article>
 
           <article className={cardClass}>
-            <span className="accent-bar block h-1 w-10 rounded-full" aria-hidden="true" />
-            <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight">
+            <h2 className="text-2xl font-bold leading-tight tracking-tight">
               Donate laptops or drop-off
             </h2>
             <p className="mt-2 text-base leading-relaxed text-muted">
@@ -167,7 +164,7 @@ export default function Donate() {
                 href="https://hackclub.com/hcb"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-heading underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+                className="link-accent"
               >
                 HCB
               </a>

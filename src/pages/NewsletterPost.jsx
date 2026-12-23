@@ -7,7 +7,7 @@ import { seo, siteUrl } from '../lib/seo'
 import { posts, getPost, formatDate } from '../lib/posts'
 
 const backLink =
-  'inline-flex items-center gap-1.5 text-sm font-medium text-heading underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+  'link-accent inline-flex items-center gap-1.5 text-sm'
 
 function MarkdownImage({ src, alt, title }) {
   return (
@@ -43,8 +43,7 @@ export default function NewsletterPost() {
       <>
         <Seo {...seo.notFound} noindex />
         <section className="mx-auto w-full max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
-          <span className="accent-bar block h-1.5 w-14 rounded-full" aria-hidden="true" />
-          <h1 className="mt-5 text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
             Post not found
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
@@ -123,7 +122,7 @@ export default function NewsletterPost() {
           {nextPost && (
             <Link to={`/newsletter/${nextPost.slug}`} className="group max-w-xs text-left sm:text-right">
               <span className="block font-mono text-xs text-muted">Read next</span>
-              <span className="mt-1 block font-display text-base font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-cyan">
+              <span className="mt-1 block font-display text-base font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-navy dark:group-hover:text-brand-accent">
                 {nextPost.title}
               </span>
             </Link>

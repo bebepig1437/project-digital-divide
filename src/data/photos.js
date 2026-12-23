@@ -66,26 +66,5 @@ export const photos = {
   },
 }
 
-export const homeGallery = [
-  photos.alvinLoading,
-  photos.kleinWarehouse,
-  photos.michelleLaptops,
-  photos.laptopStacks,
-  photos.joshuaWorking,
-  photos.michelleLaughing,
-  photos.josephStacks,
-  photos.asleepOnLaptops,
-]
-
-export const aboutGallery = [
-  photos.kleinWarehouse,
-  photos.michelleLaptops,
-  photos.joshuaCoffee,
-]
-
-export const hardwareGallery = [
-  photos.alvinLoading,
-  photos.alvinTrunk,
-  photos.kleinWarehouse,
-  photos.kleinTrunk,
-]
+// About page strip: one candid shot of each lead, framed as bench photos.
+export const aboutGallery = [photos.michelleLaptops, photos.joshuaCoffee, photos.josephStacks]

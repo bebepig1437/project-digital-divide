@@ -1,6 +1,6 @@
 // About Us team member bios.
-// Rendered as alternating photo/text rows.
-// Drop real headshots into /public (e.g. /team/sahil.jpg) and set `photo`.
+// Rendered as portrait cards in TeamGrid; clicking a card opens the full bio
+// in a glass dialog with the baby-photo toggle.
 // `active: false` keeps a member's copy in the file while hiding them from
 // the About roster (Sahil and Kaleb are not currently active leads).
 
@@ -9,15 +9,17 @@ export const team = [
     name: 'Michelle Truong',
     active: true,
     focus: 'Narrative & Workshops',
+    hook: 'Asked Alvin ISD for retired laptops and stayed on the thread for four months.',
     photo: '/team/michelle.jpg',
     altPhoto: '/team/babymichelle.jpg',
     altPhotoLabel: 'Baby photo',
-    bio: "Michelle opened the district conversation that secured our first 100 laptops. She sent the initial inquiry to Alvin ISD's superintendent, followed the thread through the technology services office, and stayed on it through four months of reviews until the board approved the transfer. Beyond district communications, she writes the narrative sections of our grant proposals, manages our social media updates, and designs the curriculum for student build workshops. She tracks bench metrics to produce clear case studies, making sure our setup procedures and deployment counts are documented accurately.",
+    bio: "Michelle opened the district conversation that secured our first 100 laptops. She sent the first inquiry to Alvin ISD, stayed on it through four months of reviews until the board approved the transfer, and now writes grant narratives, runs social media, and designs the student build workshops.",
   },
   {
     name: 'Joseph Hu',
     active: true,
     focus: 'Operations & Web',
+    hook: 'Keeps the batches moving, volunteers onboarded, and this website standing.',
     photo: '/team/joseph.jpg',
     altPhoto: '/team/babyjoseph.jpg',
     altPhotoLabel: 'Baby photo',
@@ -27,6 +29,7 @@ export const team = [
     name: 'Joshua de Leon',
     active: true,
     focus: 'Hardware & Systems',
+    hook: 'Runs the bench where every laptop gets checked, fixed, and tested.',
     photo: '/team/josh.jpg',
     altPhoto: '/team/babyjoshua.jpg',
     altPhotoLabel: 'Baby photo',

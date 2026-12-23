@@ -1,25 +1,13 @@
 import { useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import BirdPets from '../components/BirdPets/BirdPets.jsx'
-import GlassImpactLedger from '../components/GlassImpactLedger'
-import HardwareAcceptanceMatrix from '../components/HardwareAcceptanceMatrix'
+import StatGrid from '../components/StatGrid'
+import WhatWeDo from '../components/WhatWeDo'
 import { posts, formatDate } from '../lib/posts'
-import { inventoryTotals, batches, pilotStatus } from '../data/inventory'
-import { homeGallery } from '../data/photos'
-
-const objectives = [
-  'We pick up retired laptops from school districts',
-  'We wipe them and install light software that runs on older machines',
-  'Students learn to set up a laptop at our workshops',
-  'Counselors tell us which families need one',
-  'We keep notes on every step so others can repeat it',
-]
-
-const quietLink =
-  'w-fit text-sm font-semibold text-teal-700 underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-teal-700 dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+import { inventoryTotals, pilotStatus } from '../data/inventory'
 
 export default function Home() {
   const heroRef = useRef(null)
@@ -51,11 +39,11 @@ export default function Home() {
   const stats = [
     {
       value: inventoryTotals.items.toLocaleString('en-US'),
-      label: 'items collected: 200 laptops and 200 chargers',
+      label: 'items collected',
     },
     {
       value: inventoryTotals.laptops.toLocaleString('en-US'),
-      label: 'laptops sourced from Alvin and Klein ISD',
+      label: 'laptops sourced',
     },
     {
       value: inventoryTotals.districts.toLocaleString('en-US'),
@@ -63,7 +51,7 @@ export default function Home() {
     },
     {
       value: `$${pilotStatus.laptopUnitCost}`,
-      label: 'unit cost per laptop, cleaning included',
+      label: 'unit cost per laptop',
     },
   ]
 
@@ -73,24 +61,24 @@ export default function Home() {
     <>
       <Seo {...seo.home} />
 
-      {/* ---- Opening ---- */}
-      <section ref={heroRef} className="relative overflow-hidden border-b border-line/15">
+      {/* ---- 1. Hero ---- */}
+      <section ref={heroRef} className="hero-wash relative overflow-hidden">
         <BirdPets
           containerRef={heroRef}
           landmarkRef={h1Ref}
           count={birdCount}
           seed={birdSeed}
-          className="pointer-events-none absolute inset-0 z-20 select-none text-teal-700 dark:text-brand-cyan"
+          className="pointer-events-none absolute inset-0 z-20 select-none text-brand-teal dark:text-brand-cyan"
         />
-        <div className="container-content relative z-10 py-14 sm:py-20 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
+        <div className="container-content relative z-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pt-20">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div>
-              <p className="kicker">Pearland, Texas · Student-run</p>
+              <span className="accent-bar block h-1.5 w-16 rounded-full" aria-hidden="true" />
               <h1
                 ref={h1Ref}
-                className="mt-4 font-display text-[clamp(2.75rem,7.5vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-heading"
+                className="mt-5 font-display text-[clamp(2.6rem,6.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-heading"
               >
-                Project Digital Divide
+                Good laptops, back in students&apos; hands.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
                 Three high schoolers in Pearland take laptops retired by school districts, set them up
@@ -101,174 +89,46 @@ export default function Home() {
                 <Link to="/volunteer" className="btn-primary">
                   Volunteer
                 </Link>
-                <Link to="/hardware" className="btn-secondary">
-                  See what we've collected
+                <Link to="/numbers" className="btn-secondary">
+                  See the numbers
                 </Link>
               </div>
             </div>
 
-            <figure>
-              <img
-                src="/news/klein-pickup-2.jpg"
-                alt="The Project Digital Divide team with the loaded car after the Klein ISD pickup"
-                width="800"
-                height="533"
-                className="aspect-[3/2] w-full rounded-[4px] border border-line/15 object-cover"
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[24px] bg-brand-pale/45 dark:bg-brand-slate/50"
               />
-              <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
-                Klein ISD pickup, December 2026. 100 Lenovo 500e Gen 3 Chromebooks loaded up.
-              </figcaption>
-            </figure>
-          </div>
-
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line/15 pt-6 sm:mt-16 sm:grid-cols-4 sm:gap-8">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse">
-                <dt className="mt-2 font-mono text-xs leading-relaxed text-muted">{s.label}</dt>
-                <dd className="font-display text-3xl font-extrabold leading-none tracking-tight text-heading tabular-nums sm:text-4xl">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ---- Mission & Objectives ---- */}
-      <section id="mission" className="py-20 sm:py-28">
-        <div className="container-content grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-          <div>
-            <h2 className="max-w-2xl text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
-              Laptops sit in closets while students go without. We connect the two.
-            </h2>
-            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted sm:text-[17px]">
-              <p>
-                Districts replace laptops every few years, and good ones often get sold or recycled.
-                Meanwhile, some kids nearby do their homework on a parent's phone.
-              </p>
-              <p>
-                Most of them still work. We clean them, set them up, and get them to students through
-                counselors and workshops.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-bold leading-tight tracking-tight">What we do</h3>
-            <ul className="mt-4 border-t border-line/15">
-              {objectives.map((o) => (
-                <li
-                  key={o}
-                  className="flex gap-3 border-b border-line/15 py-3.5 text-base leading-relaxed text-ink"
-                >
-                  <Check
-                    size={15}
-                    strokeWidth={2.5}
-                    className="mt-1 flex-none text-teal-700 dark:text-brand-cyan"
-                    aria-hidden="true"
-                  />
-                  <span>{o}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ---- The ledger: collected hardware, pilot status, value ranges ---- */}
-      <GlassImpactLedger />
-
-      {/* ---- Bench & placement ---- */}
-      <HardwareAcceptanceMatrix />
-
-      {/* ---- Photo roll: pickups, stacks, build sessions ---- */}
-      <section className="border-t border-line/15 py-20 sm:py-28">
-        <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
-            Pickups, stacks, and late nights.
-          </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-            Real photos from both districts and the build table.
-          </p>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-12 sm:gap-6">
-            {homeGallery.map((p, i) => (
-              <figure
-                key={p.src}
-                className={
-                  i === 0
-                    ? 'sm:col-span-7'
-                    : i === 1
-                      ? 'sm:col-span-5'
-                      : 'sm:col-span-6 lg:col-span-4'
-                }
-              >
+              <figure className="photo-frame relative">
                 <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  className="aspect-[3/2] w-full rounded-[4px] border border-line/15 object-cover"
+                  src="/news/klein-pickup-2.jpg"
+                  alt="The Project Digital Divide team with the loaded car after the Klein ISD pickup"
+                  width="800"
+                  height="533"
+                  className="aspect-[3/2] object-cover"
                 />
-                <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
-                  {p.caption}
+                <figcaption>
+                  The team with the loaded car after the Klein ISD pickup, December 2026.
                 </figcaption>
               </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---- Where the hardware comes from ---- */}
-      <section className="border-t border-line/15 py-20 sm:py-28">
-        <div className="container-content">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
-                Where the hardware comes from
-              </h2>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-                Two Houston-area school districts have passed retired devices to us. Both batches are
-                collected.
-              </p>
             </div>
-            <Link to="/hardware" className={quietLink}>
-              Full inventory and value notes
-            </Link>
           </div>
-
-          <ul className="mt-8 border-t border-line/15">
-            {batches.map((b) => (
-              <li
-                key={b.district}
-                className="grid gap-4 border-b border-line/15 py-6 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:gap-6"
-              >
-                <div className="flex h-10 items-center">
-                  <img
-                    src={b.logo}
-                    alt={`${b.district} logo`}
-                    loading="lazy"
-                    className="h-9 w-auto max-w-[7.5rem] object-contain object-left"
-                  />
-                </div>
-                <div>
-                  <p className="font-display text-xl font-bold leading-snug tracking-tight text-heading">
-                    {b.district}{' '}
-                    <span className="font-sans text-base font-normal text-muted">· {b.model}</span>
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted sm:text-base">{b.detail}</p>
-                </div>
-                <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-2">
-                  <span className="status-tag status-done">{b.status}</span>
-                  <span className="font-mono text-xs text-muted">{b.date}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      {/* ---- Latest from the newsletter ---- */}
-      <section className="border-t border-line/15 bg-wash py-20 sm:py-28">
+      {/* ---- 2. Impact bar (single stat block) ---- */}
+      <section className="pb-14 sm:pb-20" aria-label="Impact so far">
+        <div className="container-content">
+          <StatGrid items={stats} />
+        </div>
+      </section>
+
+      {/* ---- 3. What we do + three routes ---- */}
+      <WhatWeDo />
+
+      {/* ---- 4. Latest 2 updates ---- */}
+      <section className="py-16 sm:py-24">
         <div className="container-content">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -279,57 +139,65 @@ export default function Home() {
                 Notes from the bench: what we picked up, what we fixed, and what we learned.
               </p>
             </div>
-            <Link to="/newsletter" className={quietLink}>
+            <Link
+              to="/newsletter"
+              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-teal underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+            >
               All posts
+              <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
 
           {latestPosts.length === 0 ? (
-            <p className="mt-8 border-t border-line/15 pt-6 text-base text-muted">
+            <p className="mt-8 rounded-[14px] border-[1.5px] border-line bg-surface p-6 text-base text-muted">
               No posts yet. Check back soon.
             </p>
           ) : (
-            <ul className="mt-8 border-t border-line/15">
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-6">
               {latestPosts.map((post) => (
-                <li key={post.slug} className="border-b border-line/15">
-                  <Link to={`/newsletter/${post.slug}`} className="group block py-6">
-                    <div className="flex flex-col gap-5 sm:flex-row sm:gap-7">
-                      {post.image ? (
+                <li key={post.slug} className="h-full">
+                  <Link
+                    to={`/newsletter/${post.slug}`}
+                    className="photo-frame group flex h-full flex-col text-ink transition duration-200 hover:-translate-y-1 active:scale-[0.99] motion-reduce:transform-none"
+                  >
+                    {post.image ? (
+                      <figure>
                         <img
                           src={post.image}
                           alt={post.imageAlt || post.title}
                           loading="lazy"
-                          className="aspect-[3/2] w-full flex-none rounded-[4px] border border-line/15 object-cover sm:w-56"
+                          className="aspect-[3/2]"
                         />
-                      ) : null}
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <time className="font-mono text-xs text-muted" dateTime={post.date}>
-                            {formatDate(post.date)}
-                          </time>
-                          {post.status ? (
-                            <span
-                              className={`status-tag ${post.status === 'Collected' ? 'status-done' : 'status-open'}`}
-                            >
-                              {post.status}
-                            </span>
-                          ) : null}
-                        </div>
-                        <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-teal-700 dark:group-hover:text-brand-cyan">
-                          {post.title}
-                        </h3>
-                        <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-                          {post.excerpt}
-                        </p>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-brand-cyan">
-                          Read the article
-                          <ArrowRight
-                            size={14}
-                            className="transition-transform duration-150 group-hover:translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </span>
+                        <figcaption>{post.imageAlt || post.title}</figcaption>
+                      </figure>
+                    ) : null}
+                    <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <time className="font-mono text-xs text-muted" dateTime={post.date}>
+                          {formatDate(post.date)}
+                        </time>
+                        {post.status ? (
+                          <span
+                            className={`status-tag ${post.status === 'Collected' ? 'status-done' : 'status-open'}`}
+                          >
+                            {post.status}
+                          </span>
+                        ) : null}
                       </div>
+                      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-teal dark:group-hover:text-brand-cyan">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
+                        {post.excerpt}
+                      </p>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-teal dark:text-brand-cyan">
+                        Read the article
+                        <ArrowRight
+                          size={14}
+                          className="transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transform-none"
+                          aria-hidden="true"
+                        />
+                      </span>
                     </div>
                   </Link>
                 </li>
@@ -339,24 +207,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- Closing call to action ---- */}
-      <section className="border-t border-line/15 py-20 sm:py-28">
-        <div className="container-content flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="max-w-2xl text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
-              We need hands on the bench.
+      {/* ---- 5. Compact action footer ---- */}
+      <section className="border-t border-line py-16 sm:py-20">
+        <div className="container-content grid gap-5 md:grid-cols-2">
+          <div className="flex h-full flex-col items-start gap-4 rounded-[18px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
+            <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+              Join the bench.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-              If you can help test laptops, mentor at a workshop, or reach out to schools, tell us what
-              you can do. We will reply by email.
+            <p className="max-w-md text-base leading-relaxed text-muted">
+              Test laptops, mentor at a workshop, or reach out to a school district. We will reply by
+              email.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/volunteer" className="btn-primary">
+            <Link to="/volunteer" className="btn-primary mt-auto">
               Volunteer
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
-            <Link to="/#contact" className="btn-secondary">
-              Contact us
+          </div>
+
+          <div className="flex h-full flex-col items-start gap-4 rounded-[18px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
+            <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+              Donate parts or request a laptop.
+            </h2>
+            <p className="max-w-md text-base leading-relaxed text-muted">
+              Have spare chargers, parts, or retired laptops? Tell us what you have, or ask for a
+              laptop for a student.
+            </p>
+            <Link to="/donate" className="btn-secondary mt-auto">
+              Donate or contact us
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
         </div>

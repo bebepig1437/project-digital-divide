@@ -6,6 +6,9 @@ import Seo from '../components/Seo'
 import { seo, siteUrl } from '../lib/seo'
 import { posts, getPost, formatDate } from '../lib/posts'
 
+const backLink =
+  'inline-flex items-center gap-1.5 text-sm font-medium text-heading underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-brand-slate dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan'
+
 function MarkdownImage({ src, alt, title }) {
   return (
     <figure>
@@ -40,8 +43,8 @@ export default function NewsletterPost() {
       <>
         <Seo {...seo.notFound} noindex />
         <section className="mx-auto w-full max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
-          <p className="kicker">Newsletter</p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <span className="accent-bar block h-1.5 w-14 rounded-full" aria-hidden="true" />
+          <h1 className="mt-5 text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
             Post not found
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
@@ -79,14 +82,11 @@ export default function NewsletterPost() {
       />
 
       <article className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
-        <Link
-          to="/newsletter"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-heading underline decoration-line/30 underline-offset-4 transition-colors hover:decoration-teal-700 dark:hover:decoration-brand-cyan"
-        >
-          <ArrowLeft size={14} /> All posts
+        <Link to="/newsletter" className={backLink}>
+          <ArrowLeft size={14} aria-hidden="true" /> All posts
         </Link>
 
-        <header className="mt-8 border-b border-line/15 pb-8">
+        <header className="mt-8 border-b border-line pb-8">
           <div className="flex flex-wrap items-center gap-3">
             <time dateTime={post.date} className="font-mono text-xs text-muted sm:text-[13px]">
               {formatDate(post.date)}
@@ -104,15 +104,9 @@ export default function NewsletterPost() {
         </header>
 
         {post.image && !coverInBody && (
-          <figure className="mt-9">
-            <img
-              src={post.image}
-              alt={post.imageAlt || post.title}
-              className="aspect-[3/2] w-full rounded-[4px] border border-line/15 object-cover"
-            />
-            <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
-              {post.imageAlt || post.title}
-            </figcaption>
+          <figure className="photo-frame mt-9">
+            <img src={post.image} alt={post.imageAlt || post.title} className="aspect-[3/2]" />
+            <figcaption>{post.imageAlt || post.title}</figcaption>
           </figure>
         )}
 
@@ -122,17 +116,14 @@ export default function NewsletterPost() {
           </ReactMarkdown>
         </div>
 
-        <footer className="mt-14 flex flex-wrap items-start justify-between gap-6 border-t border-line/15 pt-6">
-          <Link
-            to="/newsletter"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-heading underline decoration-line/30 underline-offset-4 transition-colors hover:decoration-teal-700 dark:hover:decoration-brand-cyan"
-          >
-            <ArrowLeft size={14} /> Back to all posts
+        <footer className="mt-14 flex flex-wrap items-start justify-between gap-6 border-t border-line pt-6">
+          <Link to="/newsletter" className={backLink}>
+            <ArrowLeft size={14} aria-hidden="true" /> Back to all posts
           </Link>
           {nextPost && (
             <Link to={`/newsletter/${nextPost.slug}`} className="group max-w-xs text-left sm:text-right">
               <span className="block font-mono text-xs text-muted">Read next</span>
-              <span className="mt-1 block font-display text-base font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-teal-700 dark:group-hover:text-brand-cyan">
+              <span className="mt-1 block font-display text-base font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-cyan">
                 {nextPost.title}
               </span>
             </Link>

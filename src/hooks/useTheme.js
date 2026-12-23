@@ -21,7 +21,7 @@ export function applyTheme(theme) {
   root.style.colorScheme = dark ? 'dark' : 'light'
 
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = dark ? '#0C181E' : '#F3F0E9'
+  if (meta) meta.content = dark ? '#0D1B20' : '#F7FBFA'
 }
 
 /**

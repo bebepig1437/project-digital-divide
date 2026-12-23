@@ -316,6 +316,9 @@
   .prose-pdd blockquote {
     @apply my-6 border-l-4 border-teal/40 pl-4 italic text-muted;
   }
+  .prose-pdd img {
+    @apply my-6 w-full rounded-2xl border border-line/10 shadow-sm;
+  }
 }
 
 /* Respect users who prefer reduced motion */

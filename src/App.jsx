@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import ErrorBoundary from './components/ErrorBoundary'
 import Home from './pages/Home'
 import About from './pages/About'
+import Curriculum from './pages/Curriculum'
 import Newsletter from './pages/Newsletter'
 import NewsletterPost from './pages/NewsletterPost'
 import Numbers from './pages/Numbers'
@@ -17,6 +18,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/curriculum" element={<Curriculum />} />
           <Route path="/newsletter" element={<Newsletter />} />
           <Route path="/newsletter/:slug" element={<NewsletterPost />} />
           <Route path="/numbers" element={<Numbers />} />

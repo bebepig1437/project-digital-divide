@@ -18,6 +18,12 @@ export const seo = {
       'Meet the three high schoolers behind Project Digital Divide in Pearland, Texas. We pick up retired laptops, fix them at our bench, and place them with students.',
     path: '/about',
   },
+  curriculum: {
+    title: 'Curriculum | Project Digital Divide',
+    description:
+      'The eight-week Arduino workshop curriculum from Project Digital Divide in Pearland, Texas. Pairs of students share one Arduino Uno kit and build a blinking signal, lockout buzzer, tripwire alarm, servo vault, light theremin, and reflex game in 60-minute sessions.',
+    path: '/curriculum',
+  },
   newsletter: {
     title: 'Newsletter | Project Digital Divide',
     description:

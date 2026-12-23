@@ -7,6 +7,7 @@ import ThemeToggle from './ThemeToggle'
 const links = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/curriculum', label: 'Curriculum' },
   { to: '/newsletter', label: 'Newsletter' },
   { to: '/numbers', label: 'Numbers' },
   { to: '/donate', label: 'Donate' },

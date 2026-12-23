@@ -1,0 +1,128 @@
+/* Curriculum illustrations: token fills + calm motion, scoped under .ca- classes. */
+
+.ca-fill-surface {
+  fill: rgb(var(--c-surface));
+}
+.ca-fill-wash {
+  fill: rgb(var(--c-wash));
+}
+.ca-fill-canvas {
+  fill: rgb(var(--c-canvas));
+}
+.ca-fill-line {
+  fill: rgb(var(--c-line));
+}
+.ca-fill-heading {
+  fill: rgb(var(--c-heading));
+}
+.ca-fill-muted {
+  fill: rgb(var(--c-muted));
+}
+.ca-hole {
+  fill: rgb(var(--c-muted));
+  opacity: 0.45;
+}
+
+.ca-hero-art,
+.ca-week-art,
+.ca-safety-icon,
+.ca-mission-art {
+  display: block;
+  overflow: visible;
+}
+
+/* Hero traffic light: one LED lit at a time, slow. */
+.ca-hero-led {
+  animation: ca-led-traffic 4.8s ease-in-out infinite;
+}
+.ca-hero-led--yellow {
+  animation-delay: -1.6s;
+}
+.ca-hero-led--green {
+  animation-delay: -3.2s;
+}
+@keyframes ca-led-traffic {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  36%,
+  94% {
+    opacity: 0.26;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Single target LEDs */
+.ca-target {
+  animation: ca-target 2.6s ease-in-out infinite;
+}
+.ca-target--late {
+  animation-delay: -1.3s;
+}
+@keyframes ca-target {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Tripwire beam */
+.ca-beam {
+  stroke-dasharray: 7 6;
+  animation: ca-beam 4s linear infinite;
+}
+@keyframes ca-beam {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+/* Sound waves */
+.ca-wave {
+  animation: ca-wave 3s ease-in-out infinite;
+}
+.ca-wave--2 {
+  animation-delay: -1s;
+}
+@keyframes ca-wave {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Theremin glow */
+.ca-glow {
+  animation: ca-glow 3.4s ease-in-out infinite;
+}
+@keyframes ca-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-hero-led,
+  .ca-target,
+  .ca-beam,
+  .ca-wave,
+  .ca-glow {
+    animation: none;
+  }
+  .ca-glow {
+    opacity: 1;
+  }
+}

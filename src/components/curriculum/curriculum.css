@@ -1,0 +1,58 @@
+/* Breadboard-hole dot texture for the hero and spot-art cards. */
+.curriculum-dots {
+  background-image: radial-gradient(rgb(var(--c-line)) 1.25px, transparent 1.35px);
+  background-size: 14px 14px;
+  background-position: 0 0;
+}
+
+/* Dashed wire that links the LED nodes down the overview signal path. */
+.curriculum-wire {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(var(--c-line)) 0,
+    rgb(var(--c-line)) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Masking-tape strip that pins the hero bench card. */
+.curriculum-tape {
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgb(26 92 117 / 0.14);
+}
+
+.dark .curriculum-tape {
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.28);
+}
+
+/* Phone week tabs swipe sideways without showing a scrollbar. */
+.week-tabs {
+  scrollbar-width: none;
+}
+
+.week-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* A quiet swap when the selected week's panel changes. */
+.week-panel {
+  animation: week-panel-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes week-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .week-panel {
+    animation: none;
+  }
+}

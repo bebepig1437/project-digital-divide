@@ -5,6 +5,7 @@ import { site } from '../config'
 const footerLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/curriculum', label: 'Curriculum' },
   { to: '/newsletter', label: 'Newsletter' },
   { to: '/numbers', label: 'Numbers' },
   { to: '/volunteer', label: 'Volunteer' },

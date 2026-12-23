@@ -226,7 +226,7 @@ export default function Numbers() {
                     src={batch.logo}
                     alt={`${batch.district} logo`}
                     loading="lazy"
-                    className="h-9 w-auto max-w-[8rem] object-contain object-left"
+                    className="logo-mark"
                   />
                 </div>
                 <h3 className="mt-4 text-xl font-bold leading-tight tracking-tight">

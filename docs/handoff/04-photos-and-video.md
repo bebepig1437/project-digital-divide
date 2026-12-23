@@ -30,7 +30,7 @@ Decision on record: **use LinkedIn** for photos from the project's posts; it is 
 | `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Not on a page today (kept in `photos.js` and the album) |
 | `/bench-joshua.jpg` | Joshua at the bench with three laptops running different systems | Repo asset | Welcome post cover (Home "Latest" card + article lead) |
 
-Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch cards and About partner cards), `/team/*` headshots and baby photos, `/media/first-meeting-poster.jpg` (video poster).
+Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch cards and About partner cards; both use the `.logo-mark` class, which adds a small white plate in dark mode so the dark-navy Klein ISD mark stays readable), `/team/*` headshots and baby photos, `/media/first-meeting-poster.jpg` (video poster).
 
 Album: `public/photos/README.md` shows every photo in `public/` (the 13 LinkedIn photos, bench photo, video poster, team photos, and logos) with captions, file paths, and direct link patterns. GitHub renders it when you open `public/photos/`. Vite copies it into `dist/photos/README.md` with the rest of `public/`.
 

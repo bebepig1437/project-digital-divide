@@ -87,7 +87,7 @@ export default function WiderCircle() {
                         src={partner.logo}
                         alt={`${partner.name} logo`}
                         loading="lazy"
-                        className="h-9 w-auto max-w-[8rem] object-contain object-left"
+                        className="logo-mark"
                       />
                     ) : (
                       <span

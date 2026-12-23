@@ -120,6 +120,17 @@
     @apply inline-flex items-center rounded-md border border-line bg-wash px-2.5 py-1 text-xs font-semibold text-ink;
   }
 
+  /* Partner and batch logos keep their real colors; in dark mode the mark sits
+     on a small white plate so dark-navy logos (Klein ISD) stay readable. */
+  .logo-mark {
+    @apply h-9 w-auto max-w-[8rem] object-contain object-left;
+  }
+
+  .dark .logo-mark {
+    @apply h-8 rounded-md bg-white p-1;
+    box-sizing: content-box;
+  }
+
   /* Photo frame: white mat, hairline border, soft shadow. No color tint. */
   .photo-frame {
     @apply rounded-[10px] border border-line bg-surface p-2 sm:p-2.5;

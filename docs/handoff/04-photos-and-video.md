@@ -45,34 +45,43 @@ Galleries in `src/data/photos.js`:
 - 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 12 current files total about 676 KB together).
 - Do not add stock photos, AI-generated images, or composites of the team.
 
-### 9.4 First-meeting video (pending)
+### 9.4 First-meeting video
 
-The team wants a video from the first meeting on the site. The only source given is a path on a team member's Mac: `/Users/home/Documents/Project Digital Divide/media/9V0A8854.mov`. It is not accessible from the cloud workspace and was not in the connected Google Drive on December 23, 2026 (Drive only had an unrelated "First Meeting - Hack Club" Google Slides deck). Nothing has been added yet.
+Added December 23, 2026 (commit `7b51fc1`). The team supplied `9V0A8854.mov` through Google Drive (`https://drive.google.com/file/d/1NunffyMtYcmhtpG21fZNIViVBLaCHhEI/view`). The raw file is not in the repo; the working copy was kept at `.freebuff/media/9V0A8854.mov`.
 
-To finish the job, get the file into the project first (upload it in the chat, put it in Google Drive, or copy it into `public/media/`). Then:
+- Source: 12,571,866 bytes, 32.2 s, 1280x720 landscape, 29.97 fps, H.264 High (yuvj420p, bt709), AAC stereo 48 kHz, no rotation.
+- Web file: `/media/first-meeting.mp4` (`public/media/first-meeting.mp4`, 9,174,510 bytes). H.264 High, yuv420p (tv, bt709), 1280x720, 30 fps, AAC 128k stereo 48 kHz, `+faststart`. Made with ffmpeg 7.0.2:
 
-1. Inspect it with `ffprobe`: duration, resolution, codec, rotation, audio. iPhone `.mov` files are often HEVC or H.264 at 4K or portrait, sometimes with rotation metadata.
-2. Convert to a web-friendly MP4: H.264 High profile, `yuv420p`, AAC 128k stereo, `-movflags +faststart`, 720p or 1080p, 30 fps; target roughly 15-20 MB or less for a short clip. Example: `ffmpeg -i input.mov -vf "scale=-2:1080:flags=lanczos" -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/media/first-meeting.mp4`. If the source is portrait, keep it portrait and skip the forced scale. An optional WebM/VP9 source can be added for size.
-3. Extract a poster frame as JPG (same aspect as the video, under about 150 KB): `ffmpeg -ss 00:00:02 -i public/media/first-meeting.mp4 -frames:v 1 -q:v 3 public/media/first-meeting-poster.jpg`.
-4. Host the MP4 from `public/media/` (Vercel serves it; keep files out of git only if they are very large). Do not commit the raw `.mov`.
-5. Embed it on the About page (below the photo strip, before the team section) or in the Welcome post body, inside a `<figure>`:
+  ```bash
+  ffmpeg -i .freebuff/media/9V0A8854.mov \
+    -map 0:v:0 -map 0:a:0 \
+    -vf "scale=in_range=full:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p" \
+    -c:v libx264 -profile:v high -preset slow -crf 23 -pix_fmt yuv420p \
+    -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 30 \
+    -c:a aac -b:a 128k -ac 2 -ar 48000 -movflags +faststart -map_metadata -1 \
+    public/media/first-meeting.mp4
+  ```
 
-```jsx
-<figure>
-  <video
-    controls
-    playsInline
-    preload="metadata"
-    poster="/media/first-meeting-poster.jpg"
-    className="aspect-video w-full rounded-[4px] border border-line/15"
-  >
-    <source src="/media/first-meeting.mp4" type="video/mp4" />
-  </video>
-  <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
-    First meeting, 2026.
-  </figcaption>
-</figure>
-```
+- Poster: `/media/first-meeting-poster.jpg` (`public/media/first-meeting-poster.jpg`, 46 KB, 1280x720, same 16:9 aspect). Frame at 3.6 s, where Michelle is smiling at the camera; the 2 s frame is softer. Command: `ffmpeg -ss 00:00:03.6 -i public/media/first-meeting.mp4 -frames:v 1 -q:v 3 public/media/first-meeting-poster.jpg`.
+- Embed: `src/pages/About.jsx`, in a `<figure>` between the photo strip and the team section (`TeamHorizonExpander`), inside its own `container-content` section:
 
-   No autoplay, no loop, no muted autoplaying background video. If anyone speaks on camera, add a transcript or WebVTT captions.
-6. Check the page in light and dark mode at 390 and 1440 px. The video element keeps its own controls and colors.
+  ```jsx
+  <figure>
+    <video
+      controls
+      playsInline
+      preload="metadata"
+      poster="/media/first-meeting-poster.jpg"
+      className="aspect-video w-full rounded-[4px] border border-line/15"
+    >
+      <source src="/media/first-meeting.mp4" type="video/mp4" />
+    </video>
+    <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">
+      First meeting, 2026.
+    </figcaption>
+  </figure>
+  ```
+
+  No autoplay, no loop, no muted autoplaying background video.
+- Captions: none. The audio track is continuous music with a steady beat (no speech-like gaps in the spectrogram), so no one speaks on camera. Nobody in the build workspace listened to the audio; add a transcript or WebVTT captions if someone does speak.
+- Checks: ffmpeg decode exits 0; `moov` comes before `mdat`; on `/about` at 1440 and 390 px in light and dark mode the player shows the poster, `readyState` 4, `videoWidth` 1280, the caption "First meeting, 2026.", and sits just above "Three leads, one bench." No horizontal overflow at 390 px.

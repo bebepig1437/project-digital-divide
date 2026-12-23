@@ -34,7 +34,7 @@ Use only real facts on the site. Never invent numbers, quotes, specs, or events.
 - Newsletter posts (Markdown in `src/content/posts/`):
   - `klein-isd-pickup.md` - "Our Second Batch: Klein ISD", 2026-12-20, status "Collected".
   - `welcome.md` - "Welcome to Project Digital Divide", 2026-06-13, status "First batch".
-- Fiscal sponsor: HCB (https://hackclub.com/hcb). The footer and contact section say "fiscally sponsored by HCB." Note: the JSON-LD in `index.html` currently declares `nonprofitStatus: Nonprofit501c3`; check which statement is right and make them agree.
+- Fiscal sponsor: HCB (https://hackclub.com/hcb). The footer and contact section say "fiscally sponsored by HCB." The project is not itself a 501(c)(3), so the JSON-LD in `index.html` does not declare `nonprofitStatus` (removed in `a9c7065`).
 - Social: Instagram https://www.instagram.com/projectdigitaldivide/ ; GitHub https://github.com/projectdigitaldivide/website ; the Amazon wishlist link is in the contact section (id `contact`).
 
 ## 3. Stack, commands, deploy
@@ -65,7 +65,7 @@ npm run preview
 | Route | Page file | Title | Purpose |
 | --- | --- | --- | --- |
 | `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | Opening, mission, ledger, bench and placement, photo roll, districts, latest posts, volunteer call |
-| `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Team, photo strip, leads, wider circle, school staff quotes |
+| `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Team, photo strip, first-meeting video, leads, wider circle, school staff quotes |
 | `/newsletter` | `src/pages/Newsletter.jsx` | Newsletter \| Project Digital Divide | Featured post plus earlier posts |
 | `/newsletter/:slug` | `src/pages/NewsletterPost.jsx` | `<Post title>` \| Project Digital Divide | Article page (Markdown); unknown slug shows "Post not found" with noindex |
 | `/hardware` | `src/pages/Hardware.jsx` | Hardware \| Project Digital Divide | Value summary, breakdown table, value notes, districts, photo log |
@@ -90,9 +90,10 @@ Global chrome (`src/components/Layout.jsx`): skip link ("Skip to content"), stic
 
 1. Header: kicker "About", h1 "Three students, one bench, two districts.", two intro paragraphs.
 2. Three-photo strip (`aboutGallery`: Klein warehouse, Michelle with laptops, Joshua coffee break).
-3. `TeamHorizonExpander` ("Three leads, one bench."): alternating photo/text rows for active leads, with a "Show baby photo" toggle per lead. Inactive leads are filtered out.
-4. `WiderCircle`: "Outreach & volunteers" (contributor cards) and "Districts & sponsors" (partner rows with logos and status tags, then sponsors or the "Be our first sponsor" block).
-5. `Testimonials` ("What school staff say"): two quotes from Heather Brown, Executive Director of Technology Services for Alvin ISD (`aboutTestimonials` in `src/data/testimonials.js`).
+3. First-meeting video: `public/media/first-meeting.mp4` with poster `public/media/first-meeting-poster.jpg`, in a `<figure>` with the caption "First meeting, 2026." (chapter 4, section 9.4).
+4. `TeamHorizonExpander` ("Three leads, one bench."): alternating photo/text rows for active leads, with a "Show baby photo" toggle per lead. Inactive leads are filtered out.
+5. `WiderCircle`: "Outreach & volunteers" (contributor cards) and "Districts & sponsors" (partner rows with logos and status tags, then sponsors or the "Be our first sponsor" block).
+6. `Testimonials` ("What school staff say"): two quotes from Heather Brown, Executive Director of Technology Services for Alvin ISD (`aboutTestimonials` in `src/data/testimonials.js`).
 
 **Newsletter (`/newsletter`)**: header, featured post (newest: large image, date, status tag, title, excerpt, "Read the article"), then "Earlier posts" rows with thumbnail, date, tag, title, excerpt, "Read".
 

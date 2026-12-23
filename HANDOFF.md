@@ -120,7 +120,7 @@ Recent history (newest first):
 
 | Commit | Date (UTC) | What it does |
 | --- | --- | --- |
-| (this docs commit) | 2026-12-23 | `docs: record 390 px light-mode and Home dark-mode reviews` - docs-only; the review found no defects |
+| `772c69b` | 2026-12-23 | `docs: record 390 px light-mode and Home dark-mode reviews` - docs-only; the review found no defects |
 | `322a0c4` | 2026-12-23 | `fix(mobile-dark): align Numbers stat labels and size partner logos before load` - `StatGrid` value min-heights, `logoWidth`/`logoHeight` on partner and batch logos |
 | `be7f61a` | 2026-12-23 | `fix(dark): keep partner logos readable on dark cards` - `.logo-mark` white plate in dark mode |
 | `7483dfe` | 2026-12-23 | `docs: record neutral revision commit hash` |

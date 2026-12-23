@@ -16,7 +16,12 @@ This pass, on December 23, 2026:
 6. **Handoff documents.** `HANDOFF.md` and the five chapters in `docs/handoff/` were first committed to `main` through the GitHub API. The branch was rebased on them, so the PR brings `main` to one tree: `255e237 feat(site): redesign pages around the hardware ledger and photo log` (44 files, +1958 / -995) on top of the docs.
 7. **Follow-up fixes on the PR branch.** `7c00f88` points the footer GitHub icon and the JSON-LD `sameAs` at `https://github.com/projectdigitaldivide/website`. `a9c7065` removes `nonprofitStatus: Nonprofit501c3` from the JSON-LD, because the project is fiscally sponsored by HCB and is not itself a 501(c)(3).
 8. **First-meeting video.** The team supplied `9V0A8854.mov` through Google Drive on December 23, 2026. `7b51fc1` adds the compressed MP4 and poster under `public/media/` and the player on the About page (section 9.4).
-9. **Merged to main.** PR #2 (branch `freebuff/1ee9c8d570a6b5ee50db09bd`) was merged into `main` on December 23, 2026, with this docs update in the same pull request. `main` now holds the redesign, the fixes, and the video.
+9. **Merged to main.** PR #2 (branch `freebuff/1ee9c8d570a6b5ee50db09bd`) was merged into `main` on December 23, 2026 at merge commit `710323d`, with this docs update in the same pull request. `main` now holds the redesign, the fixes, and the video.
+10. **PR #1 commits in main history.** PR #1's original commits `4fc6975` and `921942a` were merged into `main` with merge commit `1cc4931` (parents `710323d` and `921942a`). Their file changes were already on `main` as `6a4e5d3` and `a364ec4`, so the file tree did not change.
+11. **Branch cleanup.** The merged branch `freebuff/1ee9c8d570a6b5ee50db09bd` was deleted from GitHub on December 23, 2026. Only `main` remains. The workspace's local branch still exists but is not on GitHub.
+12. **Vercel reconnect and production deploy.** After the repo moved to the `projectdigitaldivide` organization, Vercel stopped creating deployments. The live site stayed on the Production deployment from `a364ec4` (01:52 UTC) even after PR #2 merged. The Vercel project was reconnected to `projectdigitaldivide/website`; a new push was needed to start a build. Empty commit `16c56cf` (`chore: trigger Vercel production deploy`) was pushed to `main`; Vercel created a Production deployment at 15:08:49 UTC and the live HTML updated at 15:09:03 UTC.
+13. **Live verification.** After the deploy, the live site served the new title and new hashed bundles, the video and poster returned the right content types, the apex domain redirected to `www`, and `/about` returned 200 (see section 11).
+14. **Handoff rewrite.** `HANDOFF.md` was rewritten as the full master reference for the whole site (project facts, routes, stack, git history, hosting and deployment runbook, domain and DNS, environment variables, local development, editing quick reference, design and SEO summaries, checks, open items, troubleshooting, change log). Chapters 1, 4, and 5 were updated to match.
 
 ## 11. Checks: what passed and what was not checked
 
@@ -34,20 +39,30 @@ Run on December 23, 2026, after the follow-up fixes and the video:
 - `npm run build`: exit 0 after `7b51fc1`. `dist/media/` gets `first-meeting.mp4` (9,174,510 bytes) and `first-meeting-poster.jpg` (46,496 bytes) from `public/media/`.
 - First-meeting video: 32.2 s, 1280x720, 30 fps, H.264 High/yuv420p (tv, bt709), AAC 128k stereo, `moov` before `mdat`; `ffmpeg -i public/media/first-meeting.mp4 -f null -` exits 0. Poster is 1280x720 and 46 KB. On `/about` at 1440 and 390 px in light and dark theme, the player loads the poster and video (`readyState` 4, `videoWidth` 1280), shows the caption "First meeting, 2026.", sits between the photo strip and "Three leads, one bench.", and the page has no horizontal overflow at 390 px.
 
+Run on December 23, 2026, after the Vercel production deploy from the org repo:
+
+- GitHub Production deployment for `16c56cf` created at 15:08:49 UTC; live HTML updated at 15:09:03 UTC.
+- `https://www.projectdigitaldivide.org/`: 200, title `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`, assets `/assets/index-yj1_pYZv.js` and `/assets/index-COL22Ovo.css`. The JS bundle contains the `first-meeting` media reference.
+- `https://projectdigitaldivide.org/`: 308 to `https://www.projectdigitaldivide.org/`.
+- `/media/first-meeting.mp4`: 200, `content-type: video/mp4`, 9,174,510 bytes. `/media/first-meeting-poster.jpg`: 200, `content-type: image/jpeg`. `/about`: 200 (SPA HTML).
+- `robots.txt` and `sitemap.xml` serve the expected content (7 sitemap URLs).
+
 Not checked:
 
 - Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY`). Only the UI states were built and the build passed.
+- Full visual review of the live site after the December 23 production deploy (only titles, asset names, and media headers were checked).
 - Full visual review of the Welcome and Klein posts beyond image-load checks (only the Klein header at 390 was viewed).
 - Dark mode on every page (spot-checked on the Home photo roll).
 - Browsers other than headless Chromium (no Safari or Firefox run).
 - Real HTTP status codes on Vercel (the SPA rewrite means unknown URLs return 200 with the noindex page).
 - First-meeting video playback with sound. Nobody listened to the audio in the workspace; the spectrogram shows continuous music with a steady beat, so no captions were added.
+- Vercel dashboard settings directly (the deploy connection was confirmed through GitHub deployments and the live site response).
 
 Testing tips from the build session: `Reveal` blocks start at `opacity-0` until scrolled into view, and `html { scroll-behavior: smooth }` breaks instant scrolling in scripts. For Playwright checks, set `document.documentElement.style.scrollBehavior = 'auto'` and step-scroll the page so lazy images load; wait for `document.fonts.ready` before screenshotting. During the redesign, the dev server was run as `npm run dev -- --host 0.0.0.0 --port 3000`. Local scratch work (design brief, LinkedIn originals, screenshots) lives in `.freebuff/`, which is gitignored.
 
 ## 12. Open items and follow-ups
 
-Done on December 23, 2026, all in `main` through PR #2: pushing the redesign, the old repo links (`7c00f88`), the nonprofit status text (`a9c7065`), and the first-meeting video (`7b51fc1`). See section 10.
+Done on December 23, 2026: pushing the redesign, the old repo links (`7c00f88`), the nonprofit status text (`a9c7065`), and the first-meeting video (`7b51fc1`) in `main` through PR #2 (`710323d`); merging PR #1's two commits into `main` history (`1cc4931`); deleting the merged Freebuff branch; reconnecting Vercel to `projectdigitaldivide/website` and shipping the new design with production deploy `16c56cf`. See section 10.
 
 Still open:
 
@@ -59,6 +74,8 @@ Still open:
 6. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
 7. **Value notes wording.** The "Why the used range is tight" section still quotes market bands ($60-$90, $40-$65 band, $5-$8 bulk, $9-$19 single). They explain why estimates are low; simplify to single numbers only if the team asks.
 8. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
+9. **Visual pass on the live site.** Click through `/`, `/about`, `/newsletter`, both posts, `/hardware`, `/volunteer`, and an unknown URL at phone and desktop widths in both themes. The post-deploy check only covered headers, asset names, and media content types.
+10. **Old clone remotes.** A local clone made before the repo transfer may still have `origin` at `bebepig1437/project-digital-divide`. GitHub redirects it, but update it to `https://github.com/projectdigitaldivide/website.git` when convenient.
 
 ## 13. Conventions and "do not break" list
 

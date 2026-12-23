@@ -47,7 +47,9 @@ Use only real facts on the site. Never invent numbers, quotes, specs, or events.
   - `TO_EMAIL` (optional; code default and `.env.example` value: `josephbhu2010@gmail.com`)
   - `FROM_EMAIL` (optional; default `Project Digital Divide <onboarding@resend.dev>`; `.env.example` suggests `Project Digital Divide <team@projectdigitaldivide.org>` after the domain is verified on Resend)
   - While using Resend's sandbox sender, `TO_EMAIL` must match the Resend account owner email.
-- Deploy: Vercel (README shows the Vercel badge; live at projectdigitaldivide.org). `vercel.json` rewrites every path except `/api/*` to `/index.html` (single-page app). Note: this means an unknown URL such as `/nope` returns HTTP 200 with the 404 page and a `noindex` meta tag, not HTTP 404.
+- Repo: https://github.com/projectdigitaldivide/website (org `projectdigitaldivide`; transferred from `bebepig1437/project-digital-divide`, whose URL redirects). Default branch: `main`; the only branch on GitHub today.
+- Deploy: Vercel. The Vercel project is connected to `projectdigitaldivide/website`, production branch `main`. A push or merge to `main` starts a Production build (`npm run build`, output `dist/`). Live at https://www.projectdigitaldivide.org; the apex https://projectdigitaldivide.org returns HTTP 308 to `www`. After the repo transfer on December 23, 2026, the project needed a reconnect and a new push: empty commit `16c56cf` triggered the first Production deploy of the new design (15:08:49 UTC), and the live site updated at 15:09:03 UTC. Details and troubleshooting are in `HANDOFF.md` ("Hosting, domain, and deployment").
+- `vercel.json` rewrites every path except `/api/*` to `/index.html` (single-page app). Note: this means an unknown URL such as `/nope` returns HTTP 200 with the 404 page and a `noindex` meta tag, not HTTP 404.
 - Commands:
 
 ```bash

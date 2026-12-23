@@ -48,7 +48,7 @@ function SignalNode({ lit = false, onWash = false }) {
       <span
         className={[
           'h-2.5 w-2.5 rounded-full transition-colors duration-150',
-          lit ? 'bg-brand-cyan' : 'bg-line group-hover:bg-brand-cyan/70',
+          lit ? 'bg-brand-accent' : 'bg-line group-hover:bg-brand-accent/75',
         ].join(' ')}
       />
     </span>
@@ -91,12 +91,11 @@ export default function Curriculum() {
       <Seo {...seo.curriculum} />
 
       {/* Hero */}
-      <section className="hero-wash border-b border-line">
+      <section>
         <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div className="min-w-0">
-              <span className="accent-bar block h-1.5 w-14 rounded-full" aria-hidden="true" />
-              <h1 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+              <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
                 Eight weeks, one Arduino, built in pairs.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -106,29 +105,21 @@ export default function Curriculum() {
               </p>
             </div>
 
-            <div className="relative min-w-0">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[24px] bg-brand-pale/45 dark:bg-brand-slate/50"
-              />
-              <figure className="relative overflow-hidden rounded-[18px] border-[1.5px] border-line bg-surface p-4 shadow-[6px_6px_0_rgb(var(--c-frame-shadow))] sm:p-6">
-                <span
-                  aria-hidden="true"
-                  className="curriculum-tape pointer-events-none absolute left-5 top-2 z-10 h-3.5 w-14 -rotate-3 bg-brand-pale/80 dark:bg-brand-cyan/25"
-                />
-                <span
-                  aria-hidden="true"
-                  className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
-                />
-                <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-teal dark:text-brand-cyan" />
-                <figcaption className="relative mt-2 text-center text-[13px] leading-snug text-ink">
-                  One Arduino Uno per pair. USB power only.
-                </figcaption>
+            <div className="min-w-0">
+              <figure className="photo-frame">
+                <div className="relative overflow-hidden rounded-[6px] bg-wash px-4 py-5 sm:px-6 sm:py-7">
+                  <span
+                    aria-hidden="true"
+                    className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
+                  />
+                  <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-navy dark:text-brand-accent" />
+                </div>
+                <figcaption>One Arduino Uno per pair. USB power only.</figcaption>
               </figure>
             </div>
           </div>
 
-          <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-[16px] border-[1.5px] border-line bg-surface sm:grid-cols-4">
+          <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-[10px] border border-line bg-surface sm:grid-cols-4">
             {curriculumMeta.facts.map((fact, i) => (
               <div
                 key={fact.label}
@@ -150,11 +141,11 @@ export default function Curriculum() {
               <a
                 key={link.href}
                 href={link.href}
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-slate underline decoration-brand-teal/40 underline-offset-4 transition-colors duration-150 hover:decoration-brand-slate dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan"
+                className="link-accent group inline-flex items-center gap-2 text-sm"
               >
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-brand-cyan transition-transform duration-150 group-hover:scale-125 motion-reduce:transform-none"
+                  className="h-1.5 w-1.5 rounded-full bg-brand-accent transition-transform duration-150 group-hover:scale-125 motion-reduce:transform-none"
                 />
                 {link.label}
               </a>
@@ -177,15 +168,15 @@ export default function Curriculum() {
             {safetyRules.map((rule) => (
               <li
                 key={rule.id}
-                className="flex gap-4 rounded-[16px] border-[1.5px] border-line bg-surface p-5 sm:p-6"
+                className="flex gap-4 rounded-[10px] border border-line bg-surface p-5 sm:p-6"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-12 w-12 flex-none items-center justify-center rounded-[12px] border-[1.5px] border-line bg-wash"
+                  className="flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-line bg-wash"
                 >
                   <SafetyIcon
                     name={rule.id}
-                    className="h-8 w-8 text-brand-teal dark:text-brand-cyan"
+                    className="h-8 w-8 text-brand-navy dark:text-brand-accent"
                   />
                 </span>
                 <div className="min-w-0">
@@ -211,7 +202,7 @@ export default function Curriculum() {
             pairs.
           </p>
 
-          <div className="mt-8 rounded-[18px] border-[1.5px] border-line bg-surface p-1.5 sm:p-2">
+          <div className="mt-8 rounded-[10px] border border-line bg-surface p-1.5 sm:p-2">
             <ol className="relative list-none p-0">
               {weeks.map((week) => {
                 const isActive = activeWeek === week.number
@@ -222,7 +213,7 @@ export default function Curriculum() {
                       aria-pressed={isActive}
                       onClick={() => selectWeek(week.number, { scrollToExplorer: true })}
                       className={[
-                        'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-[14px] px-4 py-4 text-left transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
+                        'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-lg px-4 py-4 text-left transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
                         overviewGrid,
                         isActive ? 'bg-wash' : 'hover:bg-wash',
                       ].join(' ')}
@@ -235,7 +226,7 @@ export default function Curriculum() {
                           className={[
                             'font-display text-2xl font-extrabold leading-none tabular-nums transition-colors duration-150 sm:text-3xl',
                             isActive
-                              ? 'text-brand-slate dark:text-brand-cyan'
+                              ? 'text-heading'
                               : 'text-muted/70 group-hover:text-heading',
                           ].join(' ')}
                         >
@@ -266,7 +257,7 @@ export default function Curriculum() {
                 <a
                   href="#capstone"
                   className={[
-                    'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-[14px] bg-wash px-4 py-4 transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
+                    'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-lg bg-wash px-4 py-4 transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
                     overviewGrid,
                   ].join(' ')}
                 >
@@ -274,14 +265,14 @@ export default function Curriculum() {
 
                   <span className="relative z-20 flex flex-col items-center gap-1.5 lg:flex-row lg:gap-3">
                     <SignalNode lit onWash />
-                    <span className="font-display text-2xl font-extrabold leading-none tabular-nums text-brand-slate dark:text-brand-cyan sm:text-3xl">
+                    <span className="font-display text-2xl font-extrabold leading-none tabular-nums text-heading sm:text-3xl">
                       12
                     </span>
                   </span>
 
                   <span className="min-w-0">
                     <span className="role-pill">Capstone</span>
-                    <span className="mt-1.5 block font-display text-lg font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate sm:text-xl dark:group-hover:text-brand-cyan">
+                    <span className="mt-1.5 block font-display text-lg font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-navy sm:text-xl dark:group-hover:text-brand-accent">
                       {capstone.title}
                     </span>
                     <span className={`${overviewLabel} mt-2`}>Core concept</span>
@@ -347,7 +338,7 @@ export default function Curriculum() {
                   {capstone.materials.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm leading-snug text-ink"
+                      className="inline-flex max-w-full items-center rounded-md border border-line bg-surface px-2.5 py-0.5 text-xs font-medium leading-5 text-ink"
                     >
                       {item}
                     </li>
@@ -365,16 +356,18 @@ export default function Curriculum() {
             </div>
 
             <div className="min-w-0">
-              <figure className="relative overflow-hidden rounded-[18px] border-[1.5px] border-line bg-surface p-5 shadow-[6px_6px_0_rgb(var(--c-frame-shadow))] sm:p-6">
-                <span
-                  aria-hidden="true"
-                  className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
-                />
-                <WeekArt
-                  art="capstone"
-                  className="relative mx-auto h-auto w-full max-w-[340px] text-brand-teal dark:text-brand-cyan"
-                />
-                <figcaption className="relative mt-2 text-center text-[13px] leading-snug text-ink">
+              <figure className="photo-frame">
+                <div className="relative overflow-hidden rounded-[6px] bg-wash px-4 py-5 sm:px-6">
+                  <span
+                    aria-hidden="true"
+                    className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
+                  />
+                  <WeekArt
+                    art="capstone"
+                    className="relative mx-auto h-auto w-full max-w-[340px] text-brand-navy dark:text-brand-accent"
+                  />
+                </div>
+                <figcaption>
                   Each team gets 60 seconds to pitch, then 30 seconds for one question and one Glow
                   and Grow.
                 </figcaption>

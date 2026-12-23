@@ -6,7 +6,7 @@ function PitchLine({ text }) {
     part.startsWith('[') && part.endsWith(']') ? (
       <span
         key={i}
-        className="rounded-md bg-brand-pale/60 px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-brand-slate dark:bg-brand-cyan/15 dark:text-brand-cyan"
+        className="rounded-md border border-line bg-canvas px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-heading"
       >
         {part}
       </span>
@@ -27,10 +27,7 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
         The 60-second pitch frame
       </Heading>
 
-      <div
-        className={`relative mt-3 min-w-0 overflow-hidden rounded-[14px] border-[1.5px] border-line py-5 pl-7 pr-5 sm:py-6 sm:pl-8 sm:pr-6 ${toneClass}`}
-      >
-        <span aria-hidden="true" className="accent-bar absolute inset-y-0 left-0 w-1.5" />
+      <div className={`mt-3 min-w-0 rounded-[10px] border border-line p-5 sm:p-6 ${toneClass}`}>
         <ol className="grid list-none grid-cols-1 gap-3.5 p-0">
           {pitchFrame.map((line, i) => (
             <li

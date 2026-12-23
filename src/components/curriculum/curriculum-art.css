@@ -18,6 +18,47 @@
 .ca-fill-muted {
   fill: rgb(var(--c-muted));
 }
+/* Brand accents follow the navy-in-light / accent-in-dark pairing used by buttons. */
+.ca-fill-accent {
+  fill: rgb(var(--c-focus));
+}
+.ca-stroke-accent {
+  stroke: rgb(var(--c-focus));
+}
+.ca-fill-soft {
+  fill: rgb(var(--c-line));
+}
+.ca-stroke-soft {
+  stroke: rgb(var(--c-line));
+}
+.ca-fill-white {
+  fill: #ffffff;
+}
+.ca-stroke-white {
+  stroke: #ffffff;
+}
+/* Physical LED and resistor colors, kept small so the art stays mostly neutral. */
+.ca-fill-red {
+  fill: #e05a4f;
+}
+.ca-stroke-red {
+  stroke: #e05a4f;
+}
+.ca-fill-yellow {
+  fill: #e3b23c;
+}
+.ca-stroke-yellow {
+  stroke: #e3b23c;
+}
+.ca-fill-green {
+  fill: #3f9e6e;
+}
+.ca-fill-brown {
+  fill: #8a5a3c;
+}
+.ca-stroke-brown {
+  stroke: #8a5a3c;
+}
 .ca-hole {
   fill: rgb(var(--c-muted));
   opacity: 0.45;

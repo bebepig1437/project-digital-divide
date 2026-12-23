@@ -16,16 +16,6 @@
   );
 }
 
-/* Masking-tape strip that pins the hero bench card. */
-.curriculum-tape {
-  border-radius: 2px;
-  box-shadow: 0 1px 0 rgb(26 92 117 / 0.14);
-}
-
-.dark .curriculum-tape {
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.28);
-}
-
 /* Phone week tabs swipe sideways without showing a scrollbar. */
 .week-tabs {
   scrollbar-width: none;

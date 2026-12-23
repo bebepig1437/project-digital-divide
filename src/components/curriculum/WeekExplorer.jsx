@@ -3,11 +3,10 @@ import WeekDot from './WeekDot'
 import WeekPanel from './WeekPanel'
 
 const tabBase =
-  'group flex w-auto shrink-0 snap-start items-center gap-3 rounded-[14px] border-[1.5px] px-3.5 py-2.5 text-left transition duration-150 active:scale-[0.98] motion-reduce:transform-none lg:w-full lg:gap-3.5 lg:px-4 lg:py-3'
-const tabActive =
-  'border-brand-teal bg-surface lg:shadow-[6px_6px_0_rgb(var(--c-frame-shadow))] dark:border-brand-cyan'
+  'group flex w-auto shrink-0 snap-start items-center gap-3 rounded-[10px] border px-3.5 py-2.5 text-left transition duration-150 active:scale-[0.98] motion-reduce:transform-none lg:w-full lg:gap-3.5 lg:px-4 lg:py-3'
+const tabActive = 'border-brand-navy bg-surface dark:border-brand-accent'
 const tabIdle =
-  'border-line bg-wash hover:border-brand-teal hover:bg-surface dark:hover:border-brand-cyan'
+  'border-line bg-wash hover:border-heading/25 hover:bg-surface dark:hover:border-heading/30'
 
 const pad = (number) => String(number).padStart(2, '0')
 
@@ -99,13 +98,13 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
                 </span>
                 <WeekDot
                   lit={isActive}
-                  className={isActive ? '' : 'group-hover:bg-brand-cyan'}
+                  className={isActive ? '' : 'group-hover:bg-brand-accent'}
                 />
               </span>
               <span className="min-w-0">
                 <span
                   className={`hidden font-mono text-[10.5px] font-semibold leading-none lg:block ${
-                    isActive ? 'text-brand-slate dark:text-brand-cyan' : 'text-muted'
+                    isActive ? 'text-heading' : 'text-muted'
                   }`}
                 >
                   Week {week.number}
@@ -134,7 +133,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
               aria-labelledby={`week-tab-${week.number}`}
               hidden={!isActive}
               tabIndex={0}
-              className="week-panel min-w-0 scroll-mt-24 overflow-hidden rounded-[18px] border-[1.5px] border-line bg-surface focus-visible:outline-offset-4"
+              className="week-panel min-w-0 scroll-mt-24 overflow-hidden rounded-[10px] border border-line bg-surface focus-visible:outline-offset-4"
             >
               <WeekPanel
                 week={week}

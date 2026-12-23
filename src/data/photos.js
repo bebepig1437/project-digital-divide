@@ -29,6 +29,11 @@ export const photos = {
     alt: 'A box of Dell Latitude 3130 laptops in the back of a car',
     caption: 'A box of Dell Latitude 3130s in the trunk.',
   },
+  alvinHandTruck: {
+    src: '/photos/alvin-pickup-hand-truck.jpg',
+    alt: 'A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door',
+    caption: 'Moving the first stacks of Dell Latitude 3130s through the front hall.',
+  },
   laptopStacks: {
     src: '/photos/laptop-stacks.jpg',
     alt: 'Stacks of Dell Latitude 3130 laptops on the floor with one open and booting',
@@ -88,4 +93,5 @@ export const hardwareGallery = [
   photos.alvinTrunk,
   photos.kleinWarehouse,
   photos.kleinTrunk,
+  photos.alvinHandTruck,
 ]

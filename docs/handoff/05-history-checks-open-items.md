@@ -48,6 +48,12 @@ Run on December 23, 2026, after the Vercel production deploy from the org repo:
 - `/media/first-meeting.mp4`: 200, `content-type: video/mp4`, 9,174,510 bytes. `/media/first-meeting-poster.jpg`: 200, `content-type: image/jpeg`. `/about`: 200 (SPA HTML).
 - `robots.txt` and `sitemap.xml` serve the expected content (7 sitemap URLs).
 
+Run on December 23, 2026, after the 13th photo went onto the site:
+
+- `npm run build`: exit 0. `dist/photos/alvin-pickup-hand-truck.jpg` is byte-identical to the LinkedIn file (64,808 bytes).
+- The dev server returns 200 for `/photos/alvin-pickup-hand-truck.jpg` and the `/hardware` route. `hardwareGallery` has 5 entries (including `alvinHandTruck`); the Welcome post has 4 inline photos plus its lead photo.
+- Not checked: the updated Hardware photo log and Welcome post in a browser (no browser run on this change).
+
 Not checked:
 
 - Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY`). Only the UI states were built and the build passed.

@@ -19,6 +19,8 @@ District technology departments receive countless vague requests for free equipm
 
 ![Three team members loading a box of Dell Latitude 3130 laptops into the back of a car](/photos/alvin-pickup-loading.jpg "Loading the first batch of Dell Latitude 3130s.")
 
+![A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door](/photos/alvin-pickup-hand-truck.jpg "Moving the first stacks of Dell Latitude 3130s through the front hall.")
+
 ## The setup work
 
 Getting a machine from retired by the district to usable by a ninth grader is installation and configuration, not heavy repair. The screens, keyboards, and drives work, and the batteries hold a charge. About one in five machines needs a minor part swapped; the rest need software.

@@ -102,7 +102,7 @@ export default function Footer({ showContact = true }) {
               <Instagram size={16} />
             </a>
             <a
-              href="https://github.com/bebepig1437/project-digital-divide"
+              href="https://github.com/projectdigitaldivide/website"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"

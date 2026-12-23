@@ -10,9 +10,9 @@ export default function ThemeToggle({ theme, onToggle, className = '' }) {
       aria-label={label}
       aria-pressed={dark}
       title={label}
-      className={`rounded-full p-2 text-heading transition hover:bg-brand-pale/40 hover:text-brand-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${className}`}
+      className={`rounded-md p-2.5 text-heading transition duration-150 hover:bg-line/10 active:scale-95 motion-reduce:transform-none ${className}`}
     >
-      {dark ? <Sun size={20} /> : <Moon size={20} />}
+      {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   )
 }

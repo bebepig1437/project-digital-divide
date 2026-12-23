@@ -21,27 +21,21 @@ This is the handoff for the website. Read it before changing anything. It covers
 
 | Item | Value |
 | --- | --- |
-| Default branch on GitHub | `main` (had `a364ec4` before this handoff was added) |
-| Handoff docs | `HANDOFF.md` plus five chapters in `docs/handoff/`, committed to `main` through the GitHub API |
-| Working branch (local) | `freebuff/1ee9c8d570a6b5ee50db09bd` |
-| Redesign commit (local, not yet pushed) | `a2c1f0b` - `feat(site): redesign pages around the hardware ledger and photo log` |
-| Parent of the redesign commit | the current `main` tip (rebased on `a364ec4`, then on the docs commits) |
+| Default branch on GitHub | `main` - holds the December redesign, the SEO fixes, the first-meeting video, and these docs (PR #2 merged) |
+| Pull request | PR #2, https://github.com/projectdigitaldivide/website/pull/2 - branch `freebuff/1ee9c8d570a6b5ee50db09bd` into `main` |
+| Commits on the PR branch | `255e237` redesign, `7c00f88` repo links, `a9c7065` nonprofit status, `7b51fc1` first-meeting video, plus this docs update |
 | Size of the redesign | 44 files changed, +1958 / -995 |
 | Working tree | clean |
-| Redesign push status | NOT pushed yet |
 
-### Why the redesign is not pushed yet
+### Where things stand
 
-The repo moved from `bebepig1437/project-digital-divide` to the organization `projectdigitaldivide/website`. Two separate things broke:
+The repo moved from `bebepig1437/project-digital-divide` to the organization `projectdigitaldivide/website`. Pushing to the branch and opening pull requests work now. PR #2 collects the redesign and the follow-up fixes and was merged into `main` on December 23, 2026.
 
-1. The build chat's push tool still points at the old repo location and returns "GitHub repository or installation is unavailable." It still returned that error after the organization's OAuth app access was approved. This needs the Freebuff project's GitHub connection re-pointed at `projectdigitaldivide/website` (disconnect and reconnect GitHub for the project, with the Freebuff GitHub app installed on the `projectdigitaldivide` organization).
-2. Writing through the GitHub API was first blocked by the organization's OAuth App access restrictions (HTTP 403). That is now fixed: API commits to `main` work, and the branch `freebuff/1ee9c8d570a6b5ee50db09bd` exists on the remote (currently pointing at `a364ec4`).
-
-The redesign commit `a2c1f0b` includes the full December redesign and 10 new photos. It cannot go through the API because the photos are binary files, so it waits for the chat's push tool. Once the push works, one push updates the branch; open a pull request from `freebuff/1ee9c8d570a6b5ee50db09bd` into `main`.
+The first-meeting video arrived through Google Drive and is on the About page (chapter 4, section 9.4). The raw `.mov` is not in the repo. Chapter 5 lists what is still open.
 
 ## The one-paragraph summary
 
-Project Digital Divide is a student-run laptop program in Pearland, Texas. The site is a React 18 + Vite 5 + Tailwind 3.4 single-page app deployed on Vercel. It has a Markdown newsletter, a Hardware page that documents 400 collected items and their low-end value ($9,500 used / $27,000 retail replacement), and contact and volunteer forms that email the team through a Resend-backed Vercel function. In December 2026 the site was rebuilt around a "bench log" design direction: warm paper canvas, deep slate ink, one teal accent from the logo, three typefaces (Bricolage Grotesque for display, Instrument Sans for body, IBM Plex Mono for data and captions), hairline rules instead of cards, and real photos from the project's pickups and build sessions with plain captions. Every title follows `<Page> | Project Digital Divide`, every page has its own description, and `src/lib/seo.js` + `src/components/Seo.jsx` are the single source for page metadata.
+Project Digital Divide is a student-run laptop program in Pearland, Texas. The site is a React 18 + Vite 5 + Tailwind 3.4 single-page app deployed on Vercel. It has a Markdown newsletter, a Hardware page that documents 400 collected items and their low-end value ($9,500 used / $27,000 retail replacement), and contact and volunteer forms that email the team through a Resend-backed Vercel function. In December 2026 the site was rebuilt around a "bench log" design direction: warm paper canvas, deep slate ink, one teal accent from the logo, three typefaces (Bricolage Grotesque for display, Instrument Sans for body, IBM Plex Mono for data and captions), hairline rules instead of cards, and real photos from the project's pickups and build sessions with plain captions. The About page also carries a 32-second first-meeting video between the photo strip and the team section. Every title follows `<Page> | Project Digital Divide`, every page has its own description, and `src/lib/seo.js` + `src/components/Seo.jsx` are the single source for page metadata.
 
 ## Quick start
 
@@ -56,10 +50,9 @@ Forms need `RESEND_API_KEY` (see `.env.example`). Deploy target: Vercel (`vercel
 
 ## Top open items
 
-- Push the redesign commit and open a pull request once the Freebuff GitHub connection points at `projectdigitaldivide/website`.
-- Replace remaining old-repo links with `projectdigitaldivide/website`: the Footer GitHub icon (`src/components/Footer.jsx`) and the `sameAs` list in the JSON-LD in `index.html`.
-- Add the first-meeting video. The file is on a team member's Mac at `/Users/home/Documents/Project Digital Divide/media/9V0A8854.mov`; it is not in the repo or Google Drive yet. See chapter 4.
 - Put a real token in the `google-site-verification` meta tag in `index.html` (currently a placeholder).
 - Set `RESEND_API_KEY`, confirm `TO_EMAIL`, and verify the sending domain on Resend before launch mail.
+- Replace the 800 px LinkedIn photos with camera originals when the team has them (chapter 5).
+- Clean up dead code and old screenshots listed in chapter 5.
 
 The full list is in chapter 5.

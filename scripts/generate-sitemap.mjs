@@ -10,6 +10,7 @@ const staticRoutes = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/about', changefreq: 'monthly', priority: '0.8' },
   { loc: '/newsletter', changefreq: 'weekly', priority: '0.8' },
+  { loc: '/hardware', changefreq: 'monthly', priority: '0.8' },
   { loc: '/volunteer', changefreq: 'monthly', priority: '0.8' },
 ]
 
@@ -55,15 +56,12 @@ try {
       loc: `/newsletter/${slug}`,
       changefreq: 'monthly',
       priority: '0.7',
+      date: data.date,
     })
   }
 
   // Newest posts first.
-  postRoutes.sort((a, b) => {
-    const da = new Date(a.loc.split('/').pop())
-    const db = new Date(b.loc.split('/').pop())
-    return db - da
-  })
+  postRoutes.sort((a, b) => new Date(b.date) - new Date(a.date))
 
   const allRoutes = [...staticRoutes, ...postRoutes]
   const urlXml = allRoutes.map((r) => urlEntry(r.loc, r.changefreq, r.priority)).join('\n')

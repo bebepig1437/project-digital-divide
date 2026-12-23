@@ -2,106 +2,83 @@ import { useState } from 'react'
 import { team } from '../data/team'
 import PhotoPlaceholder from './PhotoPlaceholder'
 
+// The About roster shows active leads only; inactive members stay out.
+// Leads render as alternating photo/text rows with a per-member baby-photo toggle.
 export default function TeamHorizonExpander() {
-  // The About roster shows active leads only; inactive members stay out.
   const roster = team.filter((m) => m.active !== false)
-  const [active, setActive] = useState(1) // Default to Joseph Hu (index 1)
-  // Per-member photo choice: toggling one lead never changes another's photo.
   const [altShown, setAltShown] = useState({})
 
   return (
-    <div className="w-full">
-      <div className="mx-auto max-w-6xl">
-        {/* Panoramic Horizontal Expander */}
-        <div className="flex w-full flex-col gap-4 sm:gap-5 overflow-hidden rounded-3xl border border-line/15 bg-surface p-3 shadow-sm md:h-[620px] md:flex-row md:gap-3.5 md:p-3.5">
+    <section className="border-t border-line/15 py-16 sm:py-24" aria-labelledby="team-heading">
+      <div className="container-content">
+        <h2 id="team-heading" className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          Three leads, one bench.
+        </h2>
+
+        <div className="mt-10 sm:mt-14">
           {roster.map((member, i) => {
-            const isExpanded = active === i
+            const isAlt = Boolean(altShown[member.name] && member.altPhoto)
+            const photoOnRight = i % 2 === 1
 
             return (
-              <div
+              <article
                 key={member.name}
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
-                className={`relative cursor-pointer overflow-hidden rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-                  isExpanded
-                    ? 'md:flex-[6] bg-brand-slate/30 ring-1 ring-brand-cyan/40'
-                    : 'h-[64px] md:h-auto md:flex-[1] bg-brand-slate/10 hover:bg-brand-slate/20'
-                }`}
+                className="grid gap-6 border-t border-line/15 py-10 first:border-t-0 first:pt-0 sm:gap-8 sm:py-14 lg:grid-cols-12 lg:items-start lg:gap-14"
               >
-                {/* Background Image / Placeholder */}
-                <div className="absolute inset-0">
+                <div
+                  className={[
+                    'lg:row-start-1',
+                    photoOnRight ? 'lg:col-start-8 lg:col-end-13' : 'lg:col-start-1 lg:col-end-6',
+                  ].join(' ')}
+                >
                   {member.photo ? (
                     <img
-                      src={altShown[member.name] && member.altPhoto ? member.altPhoto : member.photo}
-                      alt={member.name}
-                      className={`h-full w-full object-cover transition-all duration-700 ${
-                        isExpanded ? 'scale-100 filter-none' : 'scale-105 opacity-60 grayscale hover:opacity-80'
-                      }`}
+                      src={isAlt ? member.altPhoto : member.photo}
+                      alt={isAlt ? `${member.name} as a young child` : member.name}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full rounded-[4px] border border-line/15 object-cover"
                     />
                   ) : (
                     <PhotoPlaceholder
                       label={`${member.name.split(' ')[0]} photo`}
-                      className={`h-full w-full rounded-2xl transition-all duration-500 ${
-                        isExpanded ? 'opacity-100' : 'opacity-40'
-                      }`}
+                      className="aspect-[4/5] w-full"
                     />
                   )}
-                  {/* Subtle dark gradient overlay for text legibility when expanded */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-t from-brand-slate/95 via-brand-slate/60 to-transparent transition-opacity duration-500 ${
-                      isExpanded ? 'opacity-95' : 'opacity-50'
-                    }`}
-                  />
                 </div>
 
-                {/* Collapsed State: Vertical Name Label */}
                 <div
-                  className={`absolute inset-0 flex items-end p-4 transition-opacity duration-300 ${
-                    isExpanded ? 'pointer-events-none opacity-0' : 'opacity-100'
-                  }`}
+                  className={[
+                    'lg:row-start-1',
+                    photoOnRight ? 'lg:col-start-1 lg:col-end-7' : 'lg:col-start-7 lg:col-end-13',
+                  ].join(' ')}
                 >
-                  <p className="font-display text-sm font-bold tracking-wide text-white md:[writing-mode:vertical-rl] md:rotate-180">
-                    {member.name}
+                  <p className="font-mono text-xs font-medium tracking-wide text-teal-700 dark:text-brand-cyan">
+                    {member.role || member.focus}
                   </p>
-                </div>
-
-                {/* Expanded State: Full Bio & Details */}
-                <div
-                  className={`relative z-10 flex min-h-full flex-col justify-end p-6 text-white transition-all duration-500 sm:p-8 md:p-10 ${
-                    isExpanded
-                      ? 'translate-y-0 opacity-100 delay-100'
-                      : 'pointer-events-none translate-y-6 opacity-0'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-brand-cyan">
-                      {member.role || member.focus}
-                    </p>
-                  </div>
-                  <h3 className="mt-2 sm:mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+                  <h3 className="mt-2 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
                     {member.name}
                   </h3>
-                  <p className="mt-4 sm:mt-5 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base sm:leading-relaxed">
+                  <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted sm:text-lg">
                     {member.bio}
                   </p>
                   {member.altPhoto && (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setAltShown((s) => ({ ...s, [member.name]: !s[member.name] }))
-                      }}
-                      className="mt-4 self-start rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold text-white transition hover:bg-white/20"
+                      aria-pressed={isAlt}
+                      onClick={() => setAltShown((s) => ({ ...s, [member.name]: !s[member.name] }))}
+                      className="btn-secondary mt-6 px-3.5 py-2 text-xs"
                     >
-                      {altShown[member.name] ? 'Show current photo' : `Show ${member.altPhotoLabel?.toLowerCase() || 'alternate photo'}`}
+                      {isAlt
+                        ? 'Show current photo'
+                        : `Show ${member.altPhotoLabel?.toLowerCase() || 'alternate photo'}`}
                     </button>
                   )}
                 </div>
-              </div>
+              </article>
             )
           })}
         </div>
       </div>
-    </div>
+    </section>
   )
 }

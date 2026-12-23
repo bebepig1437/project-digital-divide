@@ -12,10 +12,11 @@ This pass, on December 23, 2026:
 2. **SEO unification.** Added `src/lib/seo.js` and `src/components/Seo.jsx`. Every page title now uses the same `|` separator: `<Page> | Project Digital Divide` (Home is `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`; posts are `<Post title> | Project Digital Divide`). No `&` in any title or description. Each page has its own two-sentence description. Found and fixed the real cause of mixed Google text: static tags in `index.html` lacked `data-rh="true"`, so Helmet added a second description and canonical on every inner page and the Home values stayed first. Now every route has exactly one description, one canonical, and matching title/OG/Twitter tags.
 3. **Photo pass ("use lots of photos"; LinkedIn vs Instagram).** Chose LinkedIn: its public company page gave 12 real photos at 800 px, while Instagram only showed a login wall. Added 10 new photo files (1 in `public/news/`, 9 in `public/photos/`), created `src/data/photos.js` with true captions and alt text, and added: Home photo roll "Pickups, stacks, and late nights." (8 photos), About three-photo strip (3), Hardware "Photo log" (4), Klein post photos (3: added klein-pickup-1 and moved klein-pickup-2 into the body), Welcome post photos (4: lead bench photo plus 3 new).
 4. **Value display: lower ends only.** Home ledger and Hardware summary now show $9,500 used value and $27,000 retail replacement value instead of ranges; the basis note was reworded ("Both totals are the low end of each estimate..."). Then the Hardware breakdown table rows were changed from ranges to low-end totals with matching per-unit figures: Dell Latitude 3130 $4,000 ($40 each) / $14,000 ($140 each); Lenovo 500e Gen 3 $4,500 ($45 each) / $10,000 ($100 each); Lenovo 45W charger $500 ($5 each) / $1,500 ($15 each); Dell 65W charger $500 ($5 each) / $1,500 ($15 each). Rows add up to $9,500 and $27,000.
-5. **Repo move and push fixes.** GitHub ownership moved to the `projectdigitaldivide` organization (`https://github.com/projectdigitaldivide/website`). The redesign branch was rebased onto the new `main` (`a364ec4`). Writing through the GitHub API was first blocked by the organization's OAuth App access restrictions; an org owner fixed that, and API commits to `main` now work. The build chat's push tool still returns "GitHub repository or installation is unavailable" because it points at the old repo location. Final local commit: `a2c1f0b feat(site): redesign pages around the hardware ledger and photo log` (44 files, +1958 / -995).
-6. **Handoff documents.** `HANDOFF.md` and the five chapters in `docs/handoff/` were committed to `main` through the GitHub API (since the redesign push is still blocked). The branch `freebuff/1ee9c8d570a6b5ee50db09bd` exists on the remote at `a364ec4` and will fast-forward when the redesign commit is pushed.
-
-The first-meeting video request came in during this pass and is still pending because the file is not reachable from the workspace (see section 9.4).
+5. **Repo move and push fixes.** GitHub ownership moved to the `projectdigitaldivide` organization (`https://github.com/projectdigitaldivide/website`). The redesign branch was rebased onto the new `main` (`a364ec4`) and later onto the handoff docs (`dbbf1b6`). Writing through the GitHub API was first blocked by the organization's OAuth App access restrictions; an org owner fixed that. The build chat's push tool later started working again, so the branch was pushed and PR #2 opened (https://github.com/projectdigitaldivide/website/pull/2).
+6. **Handoff documents.** `HANDOFF.md` and the five chapters in `docs/handoff/` were first committed to `main` through the GitHub API. The branch was rebased on them, so the PR brings `main` to one tree: `255e237 feat(site): redesign pages around the hardware ledger and photo log` (44 files, +1958 / -995) on top of the docs.
+7. **Follow-up fixes on the PR branch.** `7c00f88` points the footer GitHub icon and the JSON-LD `sameAs` at `https://github.com/projectdigitaldivide/website`. `a9c7065` removes `nonprofitStatus: Nonprofit501c3` from the JSON-LD, because the project is fiscally sponsored by HCB and is not itself a 501(c)(3).
+8. **First-meeting video.** The team supplied `9V0A8854.mov` through Google Drive on December 23, 2026. `7b51fc1` adds the compressed MP4 and poster under `public/media/` and the player on the About page (section 9.4).
+9. **Merged to main.** PR #2 (branch `freebuff/1ee9c8d570a6b5ee50db09bd`) was merged into `main` on December 23, 2026, with this docs update in the same pull request. `main` now holds the redesign, the fixes, and the video.
 
 ## 11. Checks: what passed and what was not checked
 
@@ -28,6 +29,11 @@ Run on December 23, 2026, after the last code change:
 - Screenshots viewed: Home photo roll at 1440 (light and dark) and 390, About strip at 1440, Hardware photo log at 1440, Klein post header at 390.
 - Redesign pass checks: every route renders with the right H1 and title; no horizontal overflow at 320, 375, 390, 768, 1024, 1440; mobile menu opens and closes; theme toggle switches and persists; contact section reveals on scroll; light and dark themes at 1440 and 390.
 
+Run on December 23, 2026, after the follow-up fixes and the video:
+
+- `npm run build`: exit 0 after `7b51fc1`. `dist/media/` gets `first-meeting.mp4` (9,174,510 bytes) and `first-meeting-poster.jpg` (46,496 bytes) from `public/media/`.
+- First-meeting video: 32.2 s, 1280x720, 30 fps, H.264 High/yuv420p (tv, bt709), AAC 128k stereo, `moov` before `mdat`; `ffmpeg -i public/media/first-meeting.mp4 -f null -` exits 0. Poster is 1280x720 and 46 KB. On `/about` at 1440 and 390 px in light and dark theme, the player loads the poster and video (`readyState` 4, `videoWidth` 1280), shows the caption "First meeting, 2026.", sits between the photo strip and "Three leads, one bench.", and the page has no horizontal overflow at 390 px.
+
 Not checked:
 
 - Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY`). Only the UI states were built and the build passed.
@@ -35,24 +41,24 @@ Not checked:
 - Dark mode on every page (spot-checked on the Home photo roll).
 - Browsers other than headless Chromium (no Safari or Firefox run).
 - Real HTTP status codes on Vercel (the SPA rewrite means unknown URLs return 200 with the noindex page).
-- The first-meeting video (file not available).
+- First-meeting video playback with sound. Nobody listened to the audio in the workspace; the spectrogram shows continuous music with a steady beat, so no captions were added.
 
 Testing tips from the build session: `Reveal` blocks start at `opacity-0` until scrolled into view, and `html { scroll-behavior: smooth }` breaks instant scrolling in scripts. For Playwright checks, set `document.documentElement.style.scrollBehavior = 'auto'` and step-scroll the page so lazy images load; wait for `document.fonts.ready` before screenshotting. During the redesign, the dev server was run as `npm run dev -- --host 0.0.0.0 --port 3000`. Local scratch work (design brief, LinkedIn originals, screenshots) lives in `.freebuff/`, which is gitignored.
 
 ## 12. Open items and follow-ups
 
-1. **Push the redesign commit** (`a2c1f0b`, branch `freebuff/1ee9c8d570a6b5ee50db09bd`). GitHub API writes work now, but the chat's push tool still points at the old repo. Re-point the Freebuff project's GitHub connection at `projectdigitaldivide/website` (with the Freebuff GitHub app installed on the organization), then push the branch and open a pull request into `main`. The local branch should first be rebased onto `main` so it includes these handoff docs.
-2. **Old repo links in code.** `src/components/Footer.jsx` links the GitHub icon to `https://github.com/bebepig1437/project-digital-divide`; `index.html` JSON-LD `sameAs` lists `bebepig1437/project-digital-divide` and `sahilmohammed-ai/project-digital-divide`. Change them to `https://github.com/projectdigitaldivide/website`.
-3. **Google Search Console token.** `google-site-verification` in `index.html` is placeholder text. Replace it and request indexing for the main routes after deploying.
-4. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is a personal Gmail, `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
-5. **Nonprofit status text.** JSON-LD says `Nonprofit501c3`; the footer and contact copy say "fiscally sponsored by HCB." Verify which is accurate and make them agree.
-6. **First-meeting video.** Get the file, convert and embed it (section 9.4).
-7. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals when available.
-8. **Instagram photos** must be exported by hand (login wall).
-9. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and the `testimonials` export in `src/data/testimonials.js` are unused. Old screenshots live at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`). `README.md` is older than this redesign (outdated file tree and notes). Clean these in a later pass; nothing depends on them.
-10. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
-11. **Value notes wording.** The "Why the used range is tight" section still quotes market bands ($60-$90, $40-$65 band, $5-$8 bulk, $9-$19 single). They explain why estimates are low; simplify to single numbers only if the team asks.
-12. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
+Done on December 23, 2026, all in `main` through PR #2: pushing the redesign, the old repo links (`7c00f88`), the nonprofit status text (`a9c7065`), and the first-meeting video (`7b51fc1`). See section 10.
+
+Still open:
+
+1. **Google Search Console token.** `google-site-verification` in `index.html` is placeholder text. Replace it and request indexing for the main routes after deploying.
+2. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is a personal Gmail, `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
+3. **Higher-resolution photos.** The 12 LinkedIn photos are 800 px wide. Replace them with camera originals when available.
+4. **Instagram photos** must be exported by hand (login wall).
+5. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and the `testimonials` export in `src/data/testimonials.js` are unused. Old screenshots live at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`). `README.md` is older than this redesign (outdated file tree and notes). Clean these in a later pass; nothing depends on them.
+6. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
+7. **Value notes wording.** The "Why the used range is tight" section still quotes market bands ($60-$90, $40-$65 band, $5-$8 bulk, $9-$19 single). They explain why estimates are low; simplify to single numbers only if the team asks.
+8. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
 
 ## 13. Conventions and "do not break" list
 
@@ -77,6 +83,7 @@ Do not break:
 - `Layout` hides the contact section on `/volunteer`.
 - The `.grain` overlay and `BirdPets` stay `pointer-events-none`; BirdPets is `aria-hidden` decoration.
 - Every photo keeps real alt text and a true mono caption; photos use `rounded-[4px] border border-line/15`.
+- The first-meeting video keeps `controls`, `playsInline`, `preload="metadata"`, its poster, and the figcaption "First meeting, 2026." No autoplay, loop, or muted autoplay.
 - Focus rings, skip link, labels, and status text stay in place.
 
 ## 14. File map
@@ -90,7 +97,7 @@ Do not break:
 | `src/index.css` | Tokens (light/dark CSS variables), base styles, shared classes, prose, grain, bird animations, reduced-motion rules |
 | `tailwind.config.js` | Brand colors, semantic token colors, fonts, `max-w-content` (76rem) |
 | `src/pages/Home.jsx` | Hero + birds, stats, mission, ledger, bench/placement, photo roll, districts, latest posts, CTA |
-| `src/pages/About.jsx` | Header, photo strip, TeamHorizonExpander, WiderCircle, Testimonials |
+| `src/pages/About.jsx` | Header, photo strip, first-meeting video, TeamHorizonExpander, WiderCircle, Testimonials |
 | `src/pages/Newsletter.jsx` | Featured post + earlier posts |
 | `src/pages/NewsletterPost.jsx` | Article renderer (Markdown), cover logic, 404 state, Read next |
 | `src/pages/Hardware.jsx` | Value summary, breakdown table, value notes, districts, photo log, closing links |
@@ -121,7 +128,7 @@ Do not break:
 | `src/content/posts/*.md` | Newsletter posts |
 | `api/submit.js` | Vercel function: contact + volunteer email via Resend |
 | `scripts/generate-sitemap.mjs` | Build-time sitemap generator |
-| `public/` | Logo files, `news/`, `photos/`, `team/`, `partners/`, `robots.txt`, `sitemap.xml`, `bench-joshua.jpg` |
+| `public/` | Logo files, `news/`, `photos/`, `team/`, `partners/`, `media/` (`first-meeting.mp4`, `first-meeting-poster.jpg`), `robots.txt`, `sitemap.xml`, `bench-joshua.jpg` |
 | `vercel.json` | SPA rewrites |
 | `vite.config.js` | Vite + React plugin + dev `/api/submit` middleware |
 | `.env.example` | Resend env variable template |

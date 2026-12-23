@@ -22,30 +22,26 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-brand-pale/15 flex items-center justify-center p-6 text-heading">
-          <div className="max-w-md w-full bg-surface rounded-3xl p-8 border border-line/15 shadow-xl text-center">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600">
-              <AlertTriangle size={32} />
-            </div>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-heading">
+        <div className="flex min-h-screen items-center justify-center bg-canvas p-6 text-heading">
+          <div className="w-full max-w-md rounded-md border border-line/20 bg-surface p-8">
+            <AlertTriangle size={24} className="text-teal-700 dark:text-brand-cyan" />
+            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-heading">
               Something went wrong
             </h1>
-            <p className="mt-3 text-sm text-muted leading-relaxed">
-              An unexpected error occurred while displaying this page. Reloading the page usually clears transient issues.
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              An unexpected error occurred while displaying this page. Reloading the page usually clears
+              temporary issues.
             </p>
 
             {import.meta.env.DEV && this.state.error && (
-              <div className="mt-4 p-3 bg-red-50 text-red-700 rounded-xl text-xs font-mono text-left overflow-auto max-h-32">
+              <div className="mt-4 max-h-32 overflow-auto rounded-md border border-line/15 bg-wash p-3 text-left font-mono text-xs text-ink">
                 {this.state.error.toString()}
               </div>
             )}
 
-            <button
-              onClick={this.handleReload}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-slate px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-slate/90 dark:bg-brand-cyan dark:text-navy-950 dark:hover:bg-brand-pale"
-            >
+            <button onClick={this.handleReload} className="btn-primary mt-6">
               <RotateCcw size={15} />
-              Reload Page
+              Reload page
             </button>
           </div>
         </div>

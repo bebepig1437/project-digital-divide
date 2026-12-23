@@ -90,6 +90,6 @@ Rules:
 
 - `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: 7 URLs (`/`, `/about`, `/newsletter`, `/hardware`, `/volunteer`, plus the two posts). Add new static routes there.
 - `public/robots.txt` allows all crawlers and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
-- JSON-LD in `index.html`: NGO schema with name, URL, logo, email, address (Pearland, TX), areaServed, and `sameAs`; its description matches the Home description. Two cleanup items: `sameAs` still lists old GitHub URLs (`bebepig1437/project-digital-divide`, `sahilmohammed-ai/project-digital-divide`), and `nonprofitStatus` says `Nonprofit501c3` while the footer says fiscally sponsored by HCB.
+- JSON-LD in `index.html`: NGO schema with name, URL, logo, email, address (Pearland, TX), areaServed, and `sameAs`; its description matches the Home description. `sameAs` lists only `https://github.com/projectdigitaldivide/website` (`7c00f88`). `nonprofitStatus` is not present (`a9c7065`): the project is fiscally sponsored by HCB, not a 501(c)(3) itself.
 - `google-site-verification` in `index.html` is still placeholder text; replace it with the real Search Console token.
 - After deploying, use Search Console "Request indexing" for the main pages so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.

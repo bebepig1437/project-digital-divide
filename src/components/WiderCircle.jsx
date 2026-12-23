@@ -1,171 +1,156 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ImageIcon, Sparkles } from 'lucide-react'
-import Reveal from './Reveal'
+import { ArrowUpRight } from 'lucide-react'
 import { contributors, partners, sponsors } from '../data/contributors'
 
 const SPONSOR_TYPES = ['School', 'Business', 'Partner']
 
 export default function WiderCircle() {
-  // One or two contributors get wide cards on desktop; more than that falls
-  // back to the four-up grid so the section still scales.
-  const wideCards = contributors.length <= 2
-
   return (
-    <section className="pt-16 sm:pt-20 pb-10 sm:pb-20" aria-labelledby="wider-circle-heading">
+    <section
+      id="wider-circle-heading"
+      aria-labelledby="wider-circle-title"
+      className="border-y border-line/15 bg-wash py-16 sm:py-24"
+    >
       <div className="container-content">
-        <h2 id="wider-circle-heading" className="text-3xl font-bold leading-tight sm:text-4xl">Outreach &amp; volunteers</h2>
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2
+              id="wider-circle-title"
+              className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl"
+            >
+              Outreach &amp; volunteers
+            </h2>
+          </div>
 
-        {contributors.length > 0 && (
-          <div className={`mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 ${wideCards ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
-            {contributors.map((person, i) => (
-              <Reveal key={person.name || person.role} delay={i * 40} className="h-full">
-                <article className={`flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-surface shadow-sm ${wideCards ? 'lg:flex-row' : ''}`}>
-                  <div className={`aspect-[9/8] w-full overflow-hidden bg-raised ${wideCards ? 'lg:aspect-auto lg:w-[42%] lg:shrink-0' : ''}`}>
+          {contributors.length > 0 && (
+            <div className="grid gap-10 sm:grid-cols-2">
+              {contributors.map((person) => (
+                <article key={person.name || person.role}>
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-line/15 bg-raised">
                     {person.photo ? (
                       <img
                         src={person.photo}
                         alt={person.name || person.role}
+                        loading="lazy"
                         className="h-full w-full object-cover object-[50%_30%]"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center border border-dashed border-line/20 bg-brand-pale/25 text-heading/40">
-                        <ImageIcon size={28} strokeWidth={1.5} />
-                        <span className="sr-only">Contributor photo coming soon</span>
+                      <div className="flex h-full w-full items-center justify-center font-mono text-xs text-muted">
+                        Photo coming soon
                       </div>
                     )}
                   </div>
-
-                  <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-brand-cyan">
-                      {person.name ? person.role : 'Contributor'}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-lg font-bold leading-tight tracking-tight text-heading">
-                      {person.name || person.role}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-                      {person.contribution}
-                    </p>
-                    {person.link && (
-                      <a
-                        href={person.link}
-                        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-heading underline underline-offset-2 hover:decoration-2 dark:hover:text-brand-pale sm:text-sm"
-                      >
-                        Learn more <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                  </div>
+                  <p className="mt-4 font-mono text-xs font-medium tracking-wide text-teal-700 dark:text-brand-cyan">
+                    {person.role}
+                  </p>
+                  <h3 className="mt-1.5 text-xl font-bold leading-tight tracking-tight sm:text-2xl">
+                    {person.name || person.role}
+                  </h3>
+                  <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-muted">
+                    {person.contribution}
+                  </p>
+                  {person.link && (
+                    <a
+                      href={person.link}
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-teal-700 underline decoration-brand-teal/40 underline-offset-4 transition-colors hover:decoration-teal-700 dark:text-brand-cyan dark:decoration-brand-cyan/40"
+                    >
+                      Learn more <ArrowUpRight size={14} />
+                    </a>
+                  )}
                 </article>
-              </Reveal>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </div>
 
-        <div className="mt-12 sm:mt-14">
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Districts &amp; sponsors</h2>
+        <div className="mt-16 border-t border-line/15 pt-10 sm:mt-20 sm:pt-14">
+          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+            Districts &amp; sponsors
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+            Two districts have handed over retired devices so far.
+          </p>
 
-          <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {partners.map((partner, i) => (
-              <Reveal key={partner.name} delay={i * 40} className="h-full">
-                <div className="flex h-full flex-col rounded-2xl border border-line/10 bg-surface p-4 shadow-sm">
-                  <div className="flex h-10 items-center">
-                    {partner.logo ? (
-                      <img
-                        src={partner.logo}
-                        alt=""
-                        loading="lazy"
-                        className="h-10 w-auto max-w-[8rem] object-contain object-left"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand-teal/20 bg-brand-pale/40 font-display text-xs font-bold tracking-tight text-heading"
-                      >
-                        {partner.short || partner.name.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-3 font-display text-sm font-bold text-heading sm:text-base">
+          <ul className="mt-8">
+            {partners.map((partner) => (
+              <li
+                key={partner.name}
+                className="grid gap-4 border-t border-line/15 py-6 sm:grid-cols-[10rem_1fr_auto] sm:items-start sm:gap-8"
+              >
+                <div className="flex h-10 items-center">
+                  {partner.logo ? (
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      loading="lazy"
+                      className="h-9 w-auto max-w-[8rem] object-contain object-left"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-line/25 font-display text-xs font-bold tracking-tight text-heading"
+                    >
+                      {partner.short || partner.name.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <p className="font-display text-lg font-bold tracking-tight text-heading">
                     {partner.name}
                   </p>
                   {partner.note && (
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    <p className="mt-1 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
                       {partner.note}
                     </p>
                   )}
                 </div>
-              </Reveal>
+                {partner.status && (
+                  <span className="status-tag status-done w-fit sm:justify-self-end">
+                    {partner.status}
+                  </span>
+                )}
+              </li>
             ))}
+          </ul>
 
-            {sponsors.length > 0 ? (
-              sponsors.map((sponsor) => (
-                <a
+          {sponsors.length > 0 ? (
+            <div>
+              {sponsors.map((sponsor) => (
+                <div
                   key={sponsor.name}
-                  href={sponsor.link || '/volunteer'}
-                  className="group flex h-full flex-col rounded-2xl border border-line/10 bg-surface p-4 shadow-sm transition hover:border-brand-teal/40 hover:shadow-md"
+                  className="grid gap-4 border-t border-line/15 py-6 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-8"
                 >
-                  {sponsor.logo ? (
-                    <img
-                      src={sponsor.logo}
-                      alt={sponsor.name}
-                      className="h-8 w-auto object-contain"
-                    />
-                  ) : (
-                    <p className="font-display text-sm font-bold text-heading sm:text-base">
+                  <div>
+                    <p className="font-display text-lg font-bold tracking-tight text-heading">
                       {sponsor.name}
                     </p>
-                  )}
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-brand-teal dark:text-brand-cyan">
+                    {sponsor.note && (
+                      <p className="mt-1 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
+                        {sponsor.note}
+                      </p>
+                    )}
+                  </div>
+                  <span className="status-tag status-open w-fit sm:justify-self-end">
                     {sponsor.tier}
-                  </p>
-                  {sponsor.note && (
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                      {sponsor.note}
-                    </p>
-                  )}
-                </a>
-              ))
-            ) : (
-              <div className="flex h-full flex-col rounded-2xl border border-dashed border-line/25 bg-surface/60 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-teal dark:text-brand-cyan">
-                  Open
-                </p>
-                <p className="mt-2 font-display text-sm font-bold text-heading sm:text-base">
-                  Sponsor types
-                </p>
-                <ul className="mt-3 space-y-0.5 text-sm text-muted">
-                  {SPONSOR_TYPES.map((type) => (
-                    <li key={type}>{type}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {sponsors.length === 0 && (
-              <Link
-                to="/volunteer"
-                className="group flex h-full flex-col justify-between rounded-2xl bg-brand-slate p-4 text-white shadow-sm transition hover:bg-brand-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-              >
-                <Sparkles className="text-brand-pale" size={18} />
-                <div className="mt-4">
-                  <p className="font-display text-sm font-bold sm:text-base">Be our first sponsor</p>
-                  <p className="mt-1 text-sm leading-relaxed text-white/80">
-                    Cover parts or shipping, or fund a batch of laptops.
-                  </p>
+                  </span>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-pale sm:text-sm">
-                  Get in touch <ArrowUpRight size={14} />
-                </span>
+              ))}
+            </div>
+          ) : (
+            <div className="grid gap-4 border-t border-line/15 py-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
+              <div>
+                <p className="font-display text-lg font-bold tracking-tight text-heading">
+                  Be our first sponsor
+                </p>
+                <p className="mt-1 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
+                  Cover parts or shipping, or fund a batch of laptops.
+                </p>
+                <p className="mt-2 font-mono text-xs text-muted">{SPONSOR_TYPES.join(' · ')}</p>
+              </div>
+              <Link to="/volunteer" className="btn-secondary w-fit px-4 py-2.5">
+                Get in touch <ArrowUpRight size={14} />
               </Link>
-            )}
-          </div>
-
-          {sponsors.length > 0 && (
-            <Link
-              to="/volunteer"
-              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-heading underline underline-offset-2 hover:decoration-2 dark:hover:text-brand-pale"
-            >
-              Become a sponsor <ArrowUpRight size={15} />
-            </Link>
+            </div>
           )}
         </div>
       </div>

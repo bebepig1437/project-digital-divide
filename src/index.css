@@ -2,35 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Semantic color tokens, defined as CSS variables so a single `.dark` class on
-   <html> swaps the whole theme without per-component variants.
-   Values are space-separated RGB triplets so Tailwind's alpha modifiers
-   (e.g. bg-surface/90) keep working. */
+/* Semantic color tokens as CSS variables. A single `.dark` class on <html>
+   swaps the whole theme. Values are space-separated RGB triplets so Tailwind
+   alpha modifiers (e.g. bg-surface/90) keep working. */
 :root {
-  --c-canvas: 255 255 255;  /* page background */
-  --c-wash: 240 248 250;    /* alternating section background (light: #F0F8FA) */
-  --c-surface: 255 255 255; /* cards / panels (light: white) */
-  --c-raised: 255 255 255;  /* elevated cards (light: white) */
-  --c-ink: 16 42 54;        /* body text (light: #102A36) */
-  --c-muted: 82 114 130;    /* secondary text (light: #527282) */
-  --c-heading: 26 92 117;   /* headings/labels (light: #1A5C75) */
-  --c-line: 26 92 117;      /* borders base (light: #1A5C75, used at low alpha) */
-  --c-hero: 255 255 255;    /* hero text on navy banner (light: white) */
-  --c-hero-muted: 255 255 255; /* hero secondary text (light: white/90) */
+  --c-canvas: 243 240 233;   /* paper */
+  --c-wash: 233 228 217;     /* deeper paper band */
+  --c-surface: 250 248 243;  /* paper panel */
+  --c-raised: 255 255 255;
+  --c-ink: 22 38 45;         /* body text */
+  --c-muted: 78 98 106;      /* secondary text */
+  --c-heading: 13 43 54;     /* deep slate headings */
+  --c-line: 26 92 117;       /* border base, used at low alpha */
+  --c-focus: 23 86 95;
   color-scheme: light;
 }
 
 .dark {
-  --c-canvas: 15 26 33;     /* #0F1A21 deep slate canvas */
-  --c-wash: 10 18 24;       /* #0A1218 alternating section background */
-  --c-surface: 22 34 44;    /* #16222B card surface */
-  --c-raised: 27 44 56;     /* #1B2C38 elevated surface */
-  --c-ink: 231 238 241;     /* #E7EEF1 body text */
-  --c-muted: 159 192 204;   /* #9FC0CC secondary text */
-  --c-heading: 216 237 241; /* #D8EDF1 headings/labels */
-  --c-line: 163 232 222;    /* borders base (dark: pale cyan, used at low alpha) */
-  --c-hero: 216 237 241;    /* #D8EDF1 hero text on dark cover */
-  --c-hero-muted: 159 192 204; /* #9FC0CC hero secondary text */
+  --c-canvas: 12 24 30;
+  --c-wash: 9 19 24;
+  --c-surface: 18 34 42;
+  --c-raised: 24 44 54;
+  --c-ink: 232 233 226;
+  --c-muted: 158 176 182;
+  --c-heading: 243 241 234;
+  --c-line: 163 232 222;
+  --c-focus: 70 192 169;
   color-scheme: dark;
 }
 
@@ -47,7 +44,21 @@
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight text-heading;
+    @apply font-display text-heading;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-line) / 0.25);
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid rgb(var(--c-focus));
+    outline-offset: 2px;
   }
 }
 
@@ -56,105 +67,129 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-8;
   }
 
-  .text-gradient {
-    @apply bg-brand-gradient bg-clip-text text-transparent;
+  .kicker {
+    @apply font-mono text-xs font-medium tracking-wide text-teal-700 dark:text-brand-cyan;
   }
 
-  .hero-banner-bg {
-    background-color: #143a56;
-    background-image:
-      linear-gradient(90deg, #143a56 0%, #185573 20%, #1c7385 40%, #269699 60%, #37bba5 80%, #4eccb0 100%);
-    background-size: 100% 100%;
-    transition: background-color 700ms ease;
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-heading px-5 py-3
+      text-sm font-semibold text-canvas transition duration-150
+      hover:bg-teal-700 hover:text-white active:scale-[0.98] motion-reduce:transform-none
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2
+      focus-visible:ring-offset-canvas dark:hover:bg-brand-cyan dark:hover:text-navy-950
+      disabled:pointer-events-none disabled:opacity-60;
   }
 
-  /* Dark-mode cover as a crossfade overlay. Its paint is the single source of
-     truth for the dark palette: locked #0B141C base, the #2D556E → #4DB7A9
-     ramp drifting laterally, and the brand-slate/brand-cyan breathe. Toggling
-     .dark fades this layer in over the light gradient (700ms). */
-  .hero-banner-bg::after {
-    content: "";
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line/30 px-5 py-3
+      text-sm font-semibold text-heading transition duration-150
+      hover:border-teal-700 hover:text-teal-700 active:scale-[0.98] motion-reduce:transform-none
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2
+      focus-visible:ring-offset-canvas dark:hover:border-brand-cyan dark:hover:text-brand-cyan
+      disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-heading;
+  }
+
+  .field-input {
+    @apply w-full rounded-md border border-line/30 bg-canvas px-3.5 py-2.5 text-ink
+      placeholder:text-muted/70 transition duration-150
+      focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-brand-teal/25
+      dark:focus:border-brand-cyan;
+  }
+
+  .status-tag {
+    @apply inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 font-mono text-xs font-medium leading-5;
+  }
+
+  .status-done {
+    @apply bg-teal-700 text-white dark:bg-brand-cyan dark:text-navy-950;
+  }
+
+  .status-open {
+    @apply border border-line/30 text-muted;
+  }
+
+  /* Markdown styling for newsletter posts */
+  .prose-pdd {
+    @apply text-[1.0625rem] leading-[1.75] text-ink sm:text-lg;
+  }
+
+  .prose-pdd h2 {
+    @apply mt-12 mb-3 font-display text-2xl font-bold leading-[1.15] tracking-tight text-heading sm:text-3xl;
+  }
+
+  .prose-pdd h3 {
+    @apply mt-9 mb-2 font-display text-xl font-bold leading-snug tracking-tight text-heading sm:text-2xl;
+  }
+
+  .prose-pdd p {
+    @apply my-5 text-ink;
+  }
+
+  .prose-pdd a {
+    @apply font-medium text-teal-700 underline decoration-brand-teal/40 underline-offset-4 transition-colors
+      hover:decoration-teal-700 dark:text-brand-cyan dark:decoration-brand-cyan/40 dark:hover:decoration-brand-cyan;
+  }
+
+  .prose-pdd ul {
+    @apply my-5 list-none space-y-2 pl-0;
+  }
+
+  .prose-pdd ul > li {
+    @apply relative pl-5;
+  }
+
+  .prose-pdd ul > li::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0;
-    background-image:
-      linear-gradient(270deg, #0B141C 0%, #2D556E 35%, #4DB7A9 100%);
-    background-size: 200% 100%;
-    background-position: 0% 50%;
-    animation:
-      pdd-gradient-drift 14s ease-in-out infinite alternate,
-      pdd-gradient-breathe 20s ease-in-out infinite alternate;
-    transition: opacity 700ms ease;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    background-color: #278693;
   }
 
-  .dark .hero-banner-bg::after {
-    opacity: 1;
+  .dark .prose-pdd ul > li::before {
+    background-color: #46c0a9;
   }
 
-  /* Drift the reversed dark-mode hero gradient side to side.
-     Disabled automatically for prefers-reduced-motion. */
-  @keyframes pdd-gradient-drift {
-    0% {
-      background-position: 0% 50%;
-    }
-    100% {
-      background-position: 100% 50%;
-    }
+  .prose-pdd ol {
+    @apply my-5 list-decimal space-y-2 pl-5;
   }
 
-  /* Breathe the mid/highlight stops within the original brand color family:
-     #2D556E <-> #1A5C75 (brand.slate), #4DB7A9 <-> #46C0A9 (brand.cyan).
-     The canvas stop #0B141C is locked at every keyframe. */
-  @keyframes pdd-gradient-breathe {
-    0% {
-      background-image:
-        linear-gradient(270deg, #0B141C 0%, #2D556E 35%, #4DB7A9 100%);
-    }
-    100% {
-      background-image:
-        linear-gradient(270deg, #0B141C 0%, #1A5C75 35%, #46C0A9 100%);
-    }
+  .prose-pdd li {
+    @apply text-ink;
   }
 
-  /* Logo glow pulse in brand cyan / pale at low alpha. */
-  @keyframes pdd-logo-pulse {
-    0%, 100% {
-      box-shadow: 0 0 0 0 rgba(70, 192, 169, 0.35);
-    }
-    50% {
-      box-shadow: 0 0 20px 8px rgba(163, 232, 222, 0.45);
-    }
+  .prose-pdd strong {
+    @apply font-semibold text-heading;
   }
 
-  .hero-logo {
-    animation: pdd-logo-pulse 6s ease-in-out infinite;
+  .prose-pdd blockquote {
+    @apply my-8 border-l-2 border-brand-teal pl-5 text-lg leading-relaxed text-heading dark:border-brand-cyan sm:text-xl;
   }
 
-  /* Hero content reveal on load. */
-  @keyframes pdd-hero-reveal {
-    0% {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .prose-pdd hr {
+    @apply my-10 border-line/15;
   }
 
-  .hero-reveal {
-    animation: pdd-hero-reveal 0.8s ease-out forwards;
-    opacity: 0;
+  .prose-pdd figure {
+    @apply my-9;
   }
 
-  .hero-reveal:nth-child(2) {
-    animation-delay: 0.15s;
+  .prose-pdd figure img,
+  .prose-pdd img {
+    @apply w-full rounded-[4px] border border-line/15;
   }
 
-  /* ---- Perched hero birds (static, sit on headline/logo perch points) ---- */
-  /* Perched: wings folded, subtle contented breathing (scaleY 0.98, 4s loop). */
+  .prose-pdd figcaption {
+    @apply mt-2 font-mono text-xs leading-relaxed text-muted;
+  }
+
+  /* Perched hero birds: sit on the headline perch points. */
   .pdd-perched {
     animation: pdd-breathe 4s ease-in-out infinite;
     transform-origin: 50% 100%;
@@ -170,10 +205,6 @@
     }
   }
 
-  /* Pet polish. Defined AFTER .pdd-perched so these one-shots win the
-     animation property while active; removing the class resumes breathing. */
-
-  /* Landing flare: one 200ms "catching itself" pop right after touchdown. */
   .pdd-perched.pdd-land-flare {
     animation: pdd-land-flare 0.2s ease-out;
   }
@@ -190,8 +221,6 @@
     }
   }
 
-  /* Perched idle variation (every 3-6s, driven by the host loop): head tilt,
-     tail flick, or a wing/body ruffle — static breathing reads as dead. */
   .pdd-perched.pdd-idle-tilt {
     animation: pdd-idle-tilt 0.4s ease-in-out;
   }
@@ -237,91 +266,18 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .pdd-perched,
-    .pdd-perched.pdd-land-flare,
-    .pdd-perched.pdd-idle-tilt,
-    .pdd-perched.pdd-idle-flick,
-    .pdd-perched.pdd-idle-ruffle {
-      animation: none;
-      transition: none;
-    }
-  }
-  .hero-reveal:nth-child(3) {
-    animation-delay: 0.3s;
-  }
-  .hero-reveal:nth-child(4) {
-    animation-delay: 0.45s;
-  }
-
-  /* Primary call-to-action button */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-slate px-6 py-3
-      text-sm font-semibold text-white shadow-sm transition
-      hover:bg-brand-teal hover:shadow-md focus:outline-none focus-visible:ring-2
-      focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-white
-      dark:bg-brand-cyan dark:text-navy-950 dark:hover:bg-brand-pale
-      dark:focus-visible:ring-offset-canvas;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line/20
-      bg-surface px-6 py-3 text-sm font-semibold text-heading transition
-      hover:border-brand-teal hover:text-brand-teal dark:hover:border-brand-cyan
-      dark:hover:text-brand-cyan focus:outline-none focus-visible:ring-2
-      focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-white
-      dark:focus-visible:ring-offset-canvas;
-  }
-
-  .field-label {
-    @apply mb-1.5 block text-sm font-medium text-heading;
-  }
-
-  .field-input {
-    @apply w-full rounded-xl border border-line/15 bg-surface px-4 py-2.5 text-ink
-      placeholder:text-muted/60 transition
-      focus:border-brand-teal dark:focus:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan/30;
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-brand-pale/40 border border-brand-teal/20 px-3 py-1
-      text-xs font-semibold uppercase tracking-wider text-heading;
-  }
-
-  /* Markdown styling for newsletter posts */
-  .prose-pdd {
-    @apply text-base leading-relaxed text-ink;
-  }
-  .prose-pdd h2 {
-    @apply mt-10 mb-3 text-3xl font-bold leading-tight;
-  }
-  .prose-pdd h3 {
-    @apply mt-8 mb-2 text-2xl font-bold leading-tight;
-  }
-  .prose-pdd p {
-    @apply my-4 text-muted;
-  }
-  .prose-pdd a {
-    @apply font-medium text-heading underline underline-offset-2 hover:decoration-2 dark:hover:text-brand-pale;
-  }
-  .prose-pdd ul {
-    @apply my-4 list-disc space-y-1.5 pl-5 text-muted;
-  }
-  .prose-pdd ol {
-    @apply my-4 list-decimal space-y-1.5 pl-5 text-muted;
-  }
-  .prose-pdd strong {
-    @apply font-semibold text-ink;
-  }
-  .prose-pdd blockquote {
-    @apply my-6 border-l-4 border-teal/40 pl-4 italic text-muted;
-  }
-  .prose-pdd img {
-    @apply my-6 w-full rounded-2xl border border-line/10 shadow-sm;
+  /* Fixed paper grain: breaks digital flatness without touching content. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0.04;
+    filter: grayscale(1);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
-/* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -331,5 +287,13 @@
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+  .pdd-perched,
+  .pdd-perched.pdd-land-flare,
+  .pdd-perched.pdd-idle-tilt,
+  .pdd-perched.pdd-idle-flick,
+  .pdd-perched.pdd-idle-ruffle {
+    animation: none;
+    transition: none;
   }
 }

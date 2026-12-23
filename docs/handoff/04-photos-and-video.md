@@ -22,17 +22,19 @@ Decision on record: **use LinkedIn** for photos from the project's posts; it is 
 | `/photos/alvin-pickup-trunk.jpg` | A box of Dell Latitude 3130s in the trunk | LinkedIn li_10 | Donate page, "Chip in for parts" card |
 | `/photos/alvin-pickup-hand-truck.jpg` | Hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Welcome post body, Numbers "Where it came from" |
 | `/photos/laptop-stacks.jpg` | Stacks of Dell Latitude 3130s on the floor, one open and booting | LinkedIn li_12 | Numbers inventory card for the Dell Latitude 3130 + Welcome post body |
-| `/photos/michelle-holding-laptops.jpg` | Michelle holding two cleaned Dell Latitude 3130s | LinkedIn li_04 | About gallery strip (first, `.tilt-l`) + Welcome post body |
+| `/photos/michelle-holding-laptops.jpg` | Michelle holding two cleaned Dell Latitude 3130s | LinkedIn li_04 | About gallery strip (first, `.tilt-l`; opens in the `PhotoGallery` viewer) + Welcome post body |
 | `/photos/michelle-laughing.jpg` | Michelle laughing beside an open laptop during a build session | LinkedIn li_07 | Volunteer page (photo frame beside "Where you can help") |
 | `/photos/joshua-working-laptop.jpg` | Joshua working on a Dell laptop at a table | LinkedIn li_08 | Home "What we do" (WhatWeDo bench photo) |
-| `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | About gallery strip (second) |
-| `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | About gallery strip (third, `.tilt-r`) |
+| `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | About gallery strip (second; opens in the viewer) |
+| `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | About gallery strip (third, `.tilt-r`; opens in the viewer) |
 | `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Not on a page today (kept in `photos.js` and the album) |
 | `/bench-joshua.jpg` | Joshua at the bench with three laptops running different systems | Repo asset | Welcome post cover (Home "Latest" card + article lead) |
 
 Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch cards and About partner cards; both use the `.logo-mark` class, which adds a small white plate in dark mode so the dark-navy Klein ISD mark stays readable), `/team/*` headshots and baby photos, `/media/first-meeting-poster.jpg` (video poster).
 
 Curriculum art: `/curriculum` uses no photos. Its hero bench scene, week spot art, Week 7 mission art, and safety icons are inline SVG illustrations in `src/components/curriculum/CurriculumArt.jsx` (`HeroBenchArt`, `WeekArt`, `MissionArt`, `SafetyIcon`), styled by `src/components/curriculum/curriculum-art.css` at the neutral palette: token fills and strokes (`surface`, `wash`, `line`, `heading`, `muted`), navy-in-light / accent-in-dark detail classes (`.ca-fill-accent`, `.ca-stroke-accent`), white gloss highlights, and small fixed LED/resistor colors, plus LED, beam, wave, and glow motion that stops under reduced motion. The art sits in `.photo-frame` figures on `bg-wash`. The dot texture and signal wire are CSS in `curriculum.css`; the old tape strip was removed.
+
+Numbers bench drawing: the chargers card on `/numbers` uses `src/components/ChargerArt.jsx` when `photo` is `null`, in place of a photo. It is an inline SVG line drawing (viewBox `0 0 400 300`, 4:3) of two USB-C charger bricks with prongs labeled `65W` and `45W`, a coiled cable, a USB-C plug, and a bench line. Root classes `block w-full rounded-[6px] border border-line bg-wash text-brand-navy dark:text-brand-accent`: the stroke and labels use `currentColor` (navy light / accent dark), brick faces use `fill-surface`, and there are no hex values and no animation. It has `role="img"` and `aria-label="Line drawing of a coiled Dell 65W USB-C charger and Lenovo 45W USB-C charger"`; the card caption reads "Bench drawing: coiled Dell 65W and Lenovo 45W USB-C chargers. Photo coming soon." Setting `photo` on the `chargers` card renders the photo and removes the drawing.
 
 Album: `public/photos/README.md` shows every photo in `public/` (the 13 LinkedIn photos, bench photo, video poster, team photos, and logos) with captions, file paths, and direct link patterns. GitHub renders it when you open `public/photos/`. Vite copies it into `dist/photos/README.md` with the rest of `public/`.
 
@@ -49,6 +51,7 @@ Data in `src/data/photos.js`:
 - Treatment: the **`.photo-frame`** system for every page photo: `rounded-[10px] border border-line bg-surface p-2 sm:p-2.5` (1px hairline: `#E4E4E7` light, `#263940` dark) with a soft neutral shadow (`0 1px 2px rgb(17 24 28 / 0.05), 0 10px 24px -16px rgb(17 24 28 / 0.28)`; dark black-based `0 1px 2px rgb(0 0 0 / 0.35), 0 12px 26px -16px rgb(0 0 0 / 0.65)`), image `rounded-[6px]`, caption inside the frame (`figcaption` at 13px `text-muted`). No colored frame border or offset shadow. Markdown figures get the same frame through `.prose-pdd figure`. Crops: hero and newsletter cards `aspect-[3/2]`; WhatWeDo and Donate/Volunteer `aspect-[4/3]`; About gallery, team cards, and dialog photo `aspect-[4/5]`; contributor photos square (`aspect-square`); Numbers cards `aspect-[4/3]`.
 - Below-the-fold images use `loading="lazy"`. The Home hero image keeps `width="800" height="533"`. Keep dimensions in sync if the aspect ratio changes.
 - About gallery tilts: first and third photos use `.tilt-l` / `.tilt-r` (1 degree), straighten on hover, none under 640px or reduced motion.
+- About gallery viewer: each gallery figure wraps its photo in a `PhotoGallery` button that opens the shared glass `<dialog>`: the photo shows `object-contain` inside the dialog with `max-h-[58dvh]` (portrait crops stay whole), caption below, `Previous` / `1 / 3` / `Next`, and close. The `.photo-frame` grid and tilts are unchanged.
 - Distinct shots: Hero = `klein-pickup-2.jpg`; Klein newsletter card = `klein-pickup-1.jpg`; Welcome card = `bench-joshua.jpg`; About = `aboutGallery` + video poster. Keep those distinct when swapping photos.
 - 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 13 LinkedIn files total about 1 MB together).
 - Do not add stock photos, AI-generated images, or composites of the team.
@@ -57,7 +60,7 @@ Data in `src/data/photos.js`:
 
 1. an open Dell Latitude 3130 - replace `/photos/laptop-stacks.jpg` on the `dell-3130` card (or add a new path);
 2. a stack of Lenovo 500e Gen 3 Chromebooks - replace `/news/klein-pickup-3.jpg` on the `lenovo-500e` card;
-3. a clean flat-lay of coiled Dell 65W + Lenovo 45W USB-C chargers - add it as the `photo` on the `chargers` card and remove the `PhotoPlaceholder` for that card.
+3. a clean flat-lay of coiled Dell 65W + Lenovo 45W USB-C chargers - set it as the `photo` on the `chargers` card; the `ChargerArt` bench drawing then goes away automatically, because `Numbers.jsx` renders the `<img>` when `card.photo` is set.
 
 Keep the new files under `public/photos/` (for example `/photos/numbers-dell-3130.jpg`, `/photos/numbers-lenovo-500e.jpg`, `/photos/numbers-chargers.jpg`) and update `photo`, `photoAlt`, and `photoCaption` in `inventoryCards`.
 

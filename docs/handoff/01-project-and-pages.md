@@ -36,6 +36,7 @@ Use only real facts on the site. Never invent numbers, quotes, specs, or events.
 - Newsletter posts (Markdown in `src/content/posts/`):
   - `klein-isd-pickup.md` - "Our Second Batch: Klein ISD", 2026-12-20, status "Collected", cover `/news/klein-pickup-1.jpg`.
   - `welcome.md` - "Welcome to Project Digital Divide", 2026-06-13, status "First batch", cover `/bench-joshua.jpg`, includes the hand truck photo.
+- Curriculum page (`/curriculum`, `src/data/curriculum.js`): eight weekly Arduino workshops, 60 minutes each, built for pairs sharing one Arduino Uno kit (facts shown: 8 weekly workshops, 60 min each session, 2 students per kit, 1 Arduino Uno kit per pair). Four safety rules: USB power only; unplug before you wire (never connect 5V straight to GND); every LED needs a 220Ω resistor; one micro servo per Arduino and quiet buzzers. Weeks, all 60 minutes: 1 Blink & Secret Signals; 2 Two-Player Trivia Lockout Buzzer; 3 Spy Laser Tripwire Alarm; 4 Secret Knock Vault Gate; 5 Alien Light Theremin & Retro Sound FX; 6 Arcade Reflex: Stop the Light; 7 Guided Remix Hackathon Sprint; 8 Demo Day Planning & Prep. The Week 12 capstone is "Demo Day & Arcade Showcase", 90 minutes. The page also shows a 60-second pitch frame (four fill-in lines) and instructor notes per week. Keep these facts as written unless the team supplies a new curriculum.
 - Fiscal sponsor: HCB (https://hackclub.com/hcb). The Donate page and footer say "fiscally sponsored by HCB." The project is **not** itself a 501(c)(3), so the JSON-LD in `index.html` does not declare `nonprofitStatus` (removed in `a9c7065`).
 - Social: Instagram https://www.instagram.com/projectdigitaldivide/ ; GitHub https://github.com/projectdigitaldivide/website ; Amazon wishlist link in `src/config.js` (`donate.wishlistUrl`) and on `/donate`. The contact section (`id="contact"`) is on `/donate`.
 
@@ -61,7 +62,7 @@ npm run build     # runs scripts/generate-sitemap.mjs, then vite build to dist/
 npm run preview
 ```
 
-- The build refreshes `public/sitemap.xml` first: 6 static routes (`/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`) plus every post that has a `date` (currently 2 posts, 8 URLs total). `/hardware` is not listed; it redirects to `/numbers` in the app.
+- The build refreshes `public/sitemap.xml` first: 7 static routes (`/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`) plus every post that has a `date` (currently 2 posts, 9 URLs total). `/hardware` is not listed; it redirects to `/numbers` in the app.
 - `README.md` is older than this redesign (its file tree and data notes are partly out of date). This handoff is the current reference.
 
 ## 4. Routes and pages
@@ -70,6 +71,7 @@ npm run preview
 | --- | --- | --- | --- |
 | `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | Hero, impact stats, what we do + three routes, latest 2 posts, action footer |
 | `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Header, framed photo strip, first-meeting video feature, glass leader cards, wider circle, school staff quote |
+| `/curriculum` | `src/pages/Curriculum.jsx` | Curriculum \| Project Digital Divide | Eight-week Arduino workshop: hero + facts + quick links, safety rules, week overview, week-by-week explorer, Demo Day capstone, closing contact |
 | `/newsletter` | `src/pages/Newsletter.jsx` | Newsletter \| Project Digital Divide | Featured post plus earlier posts |
 | `/newsletter/:slug` | `src/pages/NewsletterPost.jsx` | `<Post title>` \| Project Digital Divide | Article page (Markdown); unknown slug shows "Post not found" with noindex |
 | `/numbers` | `src/pages/Numbers.jsx` | Numbers \| Project Digital Divide | 4-stat summary, photo inventory cards, OS notes from the bench, where it came from, value-method accordion |
@@ -80,9 +82,9 @@ npm run preview
 
 Global chrome (`src/components/Layout.jsx`): skip link ("Skip to content"), sticky `Navbar`, `<main id="main">`, `Footer`, and the fixed `.grain` overlay. `ScrollToTop` scrolls to the top on route change, or to the element named by a hash (for example `/donate#contact` from the volunteer page). There is **no global contact section**: the contact form lives only on `/donate`, in the section with `id="contact"`; links elsewhere point to `/donate#contact`. The footer is navigation, blurb, socials, and copyright only.
 
-`Navbar`: text links Home, About, Newsletter, Numbers, Donate; then the theme toggle and the Volunteer button (`.btn-primary`). The full horizontal nav shows from `lg` (1024 px) up; below `lg` it is a hamburger menu with the same links and a full-width Volunteer button. The active link is plain semibold heading text with a 2px accent underline (`decoration-brand-accent decoration-2`, offset 7px on desktop and 4px in the mobile menu), with no pill background; inactive links are `text-ink` and hover to `text-heading`. The mobile menu button is `rounded-lg`; the theme toggle hovers to `bg-wash`. The header is sticky with `border-b border-line bg-canvas/85 backdrop-blur-md`.
+`Navbar`: text links Home, About, Curriculum, Newsletter, Numbers, Donate; then the theme toggle and the Volunteer button (`.btn-primary`). The full horizontal nav shows from `lg` (1024 px) up; below `lg` it is a hamburger menu with the same links and a full-width Volunteer button. The active link is plain semibold heading text with a 2px accent underline (`decoration-brand-accent decoration-2`, offset 7px on desktop and 4px in the mobile menu), with no pill background; inactive links are `text-ink` and hover to `text-heading`. The mobile menu button is `rounded-lg`; the theme toggle hovers to `bg-wash`. The header is sticky with `border-b border-line bg-canvas/85 backdrop-blur-md`.
 
-`Footer`: light `bg-brand-navyDeep` (`#1F3F52`) with white text and no top border (it sits directly under the navy Home action block and is a slightly deeper navy) / dark `bg-[#0B171B]` with `#E7ECEE` and `border-t border-line`; social icon buttons are `rounded-lg border-white/25`; links Home, About, Newsletter, Numbers, Volunteer, Donate; email/Instagram/GitHub icons; "Fiscally sponsored by HCB."; copyright and "Pearland, Texas · Houston area". No form.
+`Footer`: light `bg-brand-navyDeep` (`#1F3F52`) with white text and no top border (it sits directly under the navy Home action block and is a slightly deeper navy) / dark `bg-[#0B171B]` with `#E7ECEE` and `border-t border-line`; social icon buttons are `rounded-lg border-white/25`; links Home, About, Curriculum, Newsletter, Numbers, Volunteer, Donate; email/Instagram/GitHub icons; "Fiscally sponsored by HCB."; copyright and "Pearland, Texas · Houston area". No form.
 
 **Home (`/`) - five sections**
 
@@ -102,6 +104,17 @@ Removed from Home in the clean workshop pass: the "The ledger" section (`GlassIm
 4. `TeamGrid` ("Three leads, one bench.", no accent bar): 3-column portrait grid of active leads (`rounded-[10px]` cards, `hover:shadow-md`, photo `aspect-[4/5]` in a `rounded-[6px]` frame, neutral `.role-pill` focus, name, one-sentence `hook`, "Read more +"). Clicking a card (whole card is a button with `aria-haspopup="dialog"`) opens one native `<dialog class="leader-dialog">` with the full bio and the "Show baby photo" toggle (`aria-pressed`, swaps the photo and alt text, label changes to "Show current photo"). Close button "Close bio", backdrop click, and Esc close it; focus returns to the card button. Inactive leads are filtered out.
 5. `WiderCircle`: "Outreach & volunteers" (two contributor cards with 1:1 framed photos and identical borders, neutral role label (`.role-pill`), name, contribution) and "Districts & sponsors" (two partner cards with logo, name, note, "Collected" tag; then sponsors or the "Be our first sponsor" card).
 6. `Testimonials` ("What school staff say"): one quote from Heather Brown, Executive Director of Technology Services, Alvin ISD (`aboutTestimonials` in `src/data/testimonials.js`); the component stacks more items if a second district sends one.
+
+**Curriculum (`/curriculum`) section order** (added after the neutral revision, commit `eb43dda`)
+
+1. Hero: h1 "Eight weeks, one Arduino, built in pairs.", lead paragraph, framed inline SVG bench art (`HeroBenchArt`, caption "One Arduino Uno per pair. USB power only."), four fact cells (8 weekly workshops, 60 min each session, 2 students per kit, 1 Arduino Uno kit per pair), and quick links `#safety`, `#overview`, `#weeks`, `#capstone` (the hero section has `hero-wash` and the heading area has an `accent-bar` span, but both classes were removed in the neutral revision and do nothing).
+2. Safety rules (`#safety`, wash band): h2 "Four rules before you plug in" and four cards (`safetyRules`) with `SafetyIcon`: USB power only; Unplug before you wire; Every LED needs a resistor; One servo, quiet buzzers.
+3. Eight weeks at a glance (`#overview`): signal-path list of the 8 week buttons plus the Week 12 capstone row; the selected week is highlighted (`aria-pressed`). Clicking a week selects it, sets `#week-N` with `replaceState`, and scrolls to `#weeks`.
+4. Inside each workshop (`#weeks`): h2 "Inside each workshop" and `WeekExplorer` with 8 tabs (`role="tablist"`; sticky vertical list from `lg`, horizontal scrolling row on phones; arrow keys and Home/End wrap) and one visible panel per selected week: week dot, "Week N", minutes tag, title, "Big idea", `WeekArt`, materials chips and optional note, agenda bar and list (`Agenda`), "Step by step" steps with `CodeBlock` editors (Copy button; "Copied" status), optional "Pick a track" cards, mission cards (Week 7: four with `MissionArt`), the 60-second pitch frame when present, "Instructor notes", and Previous/Next week buttons.
+5. Demo Day capstone (`#capstone`, wash band): "Capstone · Week 12" pill, h2 "Demo Day & Arcade Showcase", big idea, materials chips, 90-minute agenda, `WeekArt art="capstone"` figure, and the pitch frame.
+6. Closing: "Bring this workshop to your school." with Volunteer (`/volunteer`, primary) and "Talk to us" (`/donate#contact`, secondary).
+
+Page styles live in `src/components/curriculum/curriculum.css` (dot texture, signal wire, tape, week tabs, week panel enter) and `curriculum-art.css` (SVG fills and LED/beam/wave/glow motion, stopped under reduced motion). The page still uses the older brand keys and the removed `hero-wash`, `accent-bar`, and `--c-frame-shadow` hooks, which do nothing today; see chapter 2, section 6.7.
 
 **Newsletter (`/newsletter`)**: header (plain canvas with `border-b border-line`; no accent bar or kicker), featured post (newest: framed cover with caption inside, date, status tag, title, excerpt, "Read the article"), then "Earlier posts" rows with thumbnail, date, tag, title, excerpt, "Read".
 

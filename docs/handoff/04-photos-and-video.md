@@ -32,6 +32,8 @@ Decision on record: **use LinkedIn** for photos from the project's posts; it is 
 
 Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles in Navbar and Footer), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch cards and About partner cards; both use the `.logo-mark` class, which adds a small white plate in dark mode so the dark-navy Klein ISD mark stays readable), `/team/*` headshots and baby photos, `/media/first-meeting-poster.jpg` (video poster).
 
+Curriculum art: `/curriculum` uses no photos. Its hero bench scene, week spot art, Week 7 mission art, and safety icons are inline SVG illustrations in `src/components/curriculum/CurriculumArt.jsx` (`HeroBenchArt`, `WeekArt`, `MissionArt`, `SafetyIcon`), styled by `src/components/curriculum/curriculum-art.css` (token fills plus LED, beam, wave, and glow motion that stops under reduced motion). The dot texture, signal wire, and tape strip are CSS in `curriculum.css`.
+
 Album: `public/photos/README.md` shows every photo in `public/` (the 13 LinkedIn photos, bench photo, video poster, team photos, and logos) with captions, file paths, and direct link patterns. GitHub renders it when you open `public/photos/`. Vite copies it into `dist/photos/README.md` with the rest of `public/`.
 
 Data in `src/data/photos.js`:

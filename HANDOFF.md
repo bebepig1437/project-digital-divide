@@ -1,6 +1,6 @@
 # Project Digital Divide - Website Handoff
 
-Last updated: December 23, 2026 (after the "Clean Workshop" pass, its neutral palette revision, and the 390 px light and dark visual reviews)
+Last updated: December 23, 2026 (after the "Clean Workshop" pass, its neutral palette revision, the 390 px light and dark visual reviews, and the curriculum page)
 
 - Repo: https://github.com/projectdigitaldivide/website (owner: `projectdigitaldivide` organization, public)
 - Live site: https://www.projectdigitaldivide.org (canonical host). https://projectdigitaldivide.org redirects (HTTP 308) to `www`.
@@ -23,7 +23,7 @@ This is the handoff for the website. Read it before changing anything. It is the
 | Item | Value |
 | --- | --- |
 | Default branch on GitHub | `main` - holds the December design passes, the SEO fixes, the first-meeting video, the hand truck photo, the Search Console token, these docs, the clean workshop pass, and its neutral palette revision |
-| Latest state | The clean workshop pass, its neutral palette revision, and the dark-mode and 390 px review fixes are on `main` (latest code commit subject: `fix(mobile-dark): align Numbers stat labels and size partner logos before load`, on `322a0c4`). The 390 px light-mode and Home dark-mode review found no defects and added docs only (`docs: record 390 px light-mode and Home dark-mode reviews`). No branch was invented for it. See the changelog. |
+| Latest state | The clean workshop pass, its neutral palette revision, the dark-mode and 390 px review fixes, and the curriculum page are on `main` (latest code commit subject: `feat(curriculum): add the eight-week Arduino workshop tab`, on `eb43dda`). Docs are updated separately (`docs: record curriculum page in the handoff`). No branch was invented for it. See the changelog. |
 | Branches on GitHub | `main` only. Session working branches, including `freebuff/5d956d327c560313e63e9e05` and `freebuff/1ee9c8d570a6b5ee50db09bd`, were merged and deleted on December 23, 2026 |
 | Pull requests | PR #1 through PR #4 merged. No open PRs. |
 | Production deployment | Vercel production deploy for `16c56cf` created 2026-12-23 15:08:49 UTC; later commits on `main` deploy on push. The clean workshop pass and its neutral revision have not been checked on the live domain (see Checks). |
@@ -42,7 +42,7 @@ The first-meeting video is on the About page as a two-column feature with a cent
 
 ## The one-paragraph summary
 
-Project Digital Divide is a student-run laptop program in Pearland, Texas. The site is a React 18 + Vite 5 + Tailwind 3.4 single-page app deployed on Vercel. It has a Markdown newsletter, a **Numbers** page (`/numbers`) that documents 400 collected items, the operating systems tested on the bench, and low-end value estimates ($9,500 used / $27,000 retail replacement), a **Donate** page (`/donate`) with three ways to help plus the contact form, a Volunteer form, and About/team pages. In December 2026 the site moved to the **Clean Workshop** direction: five-section Home, Numbers, Donate, framed photos with plain captions, and liquid-glass expandable leader cards on About. The first build's mint-teal palette was replaced by the neutral "90% neutral, 10% color" revision: warm off-white (`#FAF9F6`) and deep slate (`#0E1B1F`) in light and dark, charcoal headings (`#11181C` / `#F3F4F6`), hairline borders (`#E4E4E7` / `#263940`), soft-shadow photo frames, one navy block (Home action footer `#2D556E` over a deeper `#1F3F52` footer), navy primary buttons in light (`#2D556E`, dark `#4DB7A9`), and teal `#4DB7A9` only as small accents. The three typefaces stay Bricolage Grotesque (display), Instrument Sans (body), and IBM Plex Mono (data, dates). The About page also carries the 32-second first-meeting video. Every title follows `<Page> | Project Digital Divide`, every page has its own description, and `src/lib/seo.js` + `src/components/Seo.jsx` are the single source for page metadata.
+Project Digital Divide is a student-run laptop program in Pearland, Texas. The site is a React 18 + Vite 5 + Tailwind 3.4 single-page app deployed on Vercel. It has a Markdown newsletter, a **Numbers** page (`/numbers`) that documents 400 collected items, the operating systems tested on the bench, and low-end value estimates ($9,500 used / $27,000 retail replacement), a **Donate** page (`/donate`) with three ways to help plus the contact form, a **Curriculum** page (`/curriculum`) for the eight-week Arduino workshop, a Volunteer form, and About/team pages. In December 2026 the site moved to the **Clean Workshop** direction: five-section Home, Numbers, Donate, framed photos with plain captions, and liquid-glass expandable leader cards on About. The first build's mint-teal palette was replaced by the neutral "90% neutral, 10% color" revision: warm off-white (`#FAF9F6`) and deep slate (`#0E1B1F`) in light and dark, charcoal headings (`#11181C` / `#F3F4F6`), hairline borders (`#E4E4E7` / `#263940`), soft-shadow photo frames, one navy block (Home action footer `#2D556E` over a deeper `#1F3F52` footer), navy primary buttons in light (`#2D556E`, dark `#4DB7A9`), and teal `#4DB7A9` only as small accents. The three typefaces stay Bricolage Grotesque (display), Instrument Sans (body), and IBM Plex Mono (data, dates). The About page also carries the 32-second first-meeting video. Every title follows `<Page> | Project Digital Divide`, every page has its own description, and `src/lib/seo.js` + `src/components/Seo.jsx` are the single source for page metadata.
 
 ## Project facts (use only real facts)
 
@@ -62,6 +62,7 @@ Project Digital Divide is a student-run laptop program in Pearland, Texas. The s
 | --- | --- | --- | --- |
 | `/` | `src/pages/Home.jsx` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | 5 sections: hero, impact stats, what we do + three routes, latest 2 posts, action footer |
 | `/about` | `src/pages/About.jsx` | About \| Project Digital Divide | Header, framed photo strip, first-meeting video feature, glass leader cards, wider circle, school staff quote |
+| `/curriculum` | `src/pages/Curriculum.jsx` | Curriculum \| Project Digital Divide | Eight-week Arduino workshop: hero + facts, safety rules, week overview, week-by-week explorer, Demo Day capstone, closing contact |
 | `/newsletter` | `src/pages/Newsletter.jsx` | Newsletter \| Project Digital Divide | Featured post plus earlier posts |
 | `/newsletter/:slug` | `src/pages/NewsletterPost.jsx` | `<Post title>` \| Project Digital Divide | Markdown article; unknown slug shows "Post not found" with noindex |
 | `/numbers` | `src/pages/Numbers.jsx` | Numbers \| Project Digital Divide | 4-stat summary, photo inventory cards, OS bench notes, where it came from, value-method accordion |
@@ -70,7 +71,7 @@ Project Digital Divide is a student-run laptop program in Pearland, Texas. The s
 | `/donate` | `src/pages/Donate.jsx` | Donate \| Project Digital Divide | Three ways to help plus the "Send us a note" contact section (`#contact`) |
 | `*` | `src/pages/NotFound.jsx` | Page not found \| Project Digital Divide | 404 page with noindex and links to Home, Numbers, Donate |
 
-Global chrome (`src/components/Layout.jsx`): skip link, sticky `Navbar` (links: Home, About, Newsletter, Numbers, Donate; theme toggle; Volunteer button), `<main id="main">`, `Footer` (links: Home, About, Newsletter, Numbers, Volunteer, Donate; no contact form), a fixed `.grain` overlay, and scroll-to-top/hash handling. The contact form lives only on `/donate` in the section with `id="contact"`; links elsewhere point to `/donate#contact`. There is no `/contact` route. Full section-by-section page descriptions are in chapter 1, section 4.
+Global chrome (`src/components/Layout.jsx`): skip link, sticky `Navbar` (links: Home, About, Curriculum, Newsletter, Numbers, Donate; theme toggle; Volunteer button), `<main id="main">`, `Footer` (links: Home, About, Curriculum, Newsletter, Numbers, Volunteer, Donate; no contact form), a fixed `.grain` overlay, and scroll-to-top/hash handling. The contact form lives only on `/donate` in the section with `id="contact"`; links elsewhere point to `/donate#contact`. There is no `/contact` route. Full section-by-section page descriptions are in chapter 1, section 4.
 
 ## Tech stack and project layout
 
@@ -86,11 +87,12 @@ Top-level layout:
 index.html            Head defaults, theme pre-paint script, fonts, JSON-LD, Search Console token
 src/main.jsx          HelmetProvider + BrowserRouter + App
 src/App.jsx           Routes (/numbers, /hardware redirect, /donate)
-src/pages/            Home, About, Newsletter, NewsletterPost, Numbers, Volunteer, Donate, NotFound
+src/pages/            Home, About, Curriculum, Newsletter, NewsletterPost, Numbers, Volunteer, Donate, NotFound
 src/components/       Navbar, Footer, Layout, ContactForm, Seo, StatGrid, WhatWeDo, TeamGrid,
                       WiderCircle, Testimonials, ThemeToggle, Reveal, ErrorBoundary, PhotoPlaceholder,
-                      BirdPets/ (decorative perched birds with own README)
-src/data/             inventory.js, photos.js, team.js, contributors.js, testimonials.js, metrics.js (unused)
+                      BirdPets/ (decorative perched birds with own README), curriculum/ (Agenda,
+                      CodeBlock, CurriculumArt, PitchFrame, WeekDot, WeekExplorer, WeekPanel, 2 CSS files)
+src/data/             curriculum.js, inventory.js, photos.js, team.js, contributors.js, testimonials.js, metrics.js (unused)
 src/content/posts/    Klein ISD pickup + welcome Markdown posts
 src/lib/              seo.js (titles/descriptions), posts.js (Markdown loader)
 src/hooks/            useTheme.js, useInView.js, useCountUp.js (unused)
@@ -120,6 +122,7 @@ Recent history (newest first):
 
 | Commit | Date (UTC) | What it does |
 | --- | --- | --- |
+| `eb43dda` | 2026-12-23 | `feat(curriculum): add the eight-week Arduino workshop tab` - `/curriculum` page, `src/data/curriculum.js`, `src/components/curriculum/*`, SEO entry, sitemap URL (9 URLs), Navbar and Footer links |
 | `772c69b` | 2026-12-23 | `docs: record 390 px light-mode and Home dark-mode reviews` - docs-only; the review found no defects |
 | `322a0c4` | 2026-12-23 | `fix(mobile-dark): align Numbers stat labels and size partner logos before load` - `StatGrid` value min-heights, `logoWidth`/`logoHeight` on partner and batch logos |
 | `be7f61a` | 2026-12-23 | `fix(dark): keep partner logos readable on dark cards` - `.logo-mark` white plate in dark mode |
@@ -185,7 +188,7 @@ npm run build     # runs scripts/generate-sitemap.mjs, then vite build to dist/
 npm run preview   # serves the production build locally
 ```
 
-- The build rewrites `public/sitemap.xml`: currently 8 URLs (6 static routes + 2 dated posts: `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts). It is committed; commit the refreshed file when routes or posts change.
+- The build rewrites `public/sitemap.xml`: currently 9 URLs (7 static routes + 2 dated posts: `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts). It is committed; commit the refreshed file when routes or posts change.
 - Node 18+ is expected for Vite 5; no `engines` field is set in `package.json`.
 - To run the dev server on the network: `npm run dev -- --host 0.0.0.0 --port 3000`. In the cloud preview, Vite's host check needs the preview hostname in `server.allowedHosts`; a gitignored `.freebuff/vite.preview.config.mjs` that merges `vite.config.js` with `allowedHosts` works without touching tracked files.
 - `README.md` is older than the December redesigns and partly out of date (file tree, pages, data notes). This handoff and its chapters are the current reference.
@@ -195,13 +198,14 @@ npm run preview   # serves the production build locally
 | To change... | Edit | Details |
 | --- | --- | --- |
 | Newsletter post | `src/content/posts/<slug>.md` | Filename is the URL slug. Frontmatter: `title`, `date` (YYYY-MM-DD), `status`, `excerpt`, `image`, `imageAlt`. Body is GitHub Markdown. Run `npm run build` to refresh the sitemap. Chapter 3, section 7.1 |
+| Curriculum weeks, safety rules, capstone, pitch frame | `src/data/curriculum.js` | `curriculumMeta`, `safetyRules` (4), `weeks` (8), `pitchFrame`, `pitchNote`, `capstone` (Week 12, 90 min). Week keys: `title`, `art`, `minutes`, `coreConcept`, `takeaway`, `bigIdea`, `materials`, `agenda`, `steps`, `tracks`, `missionCards`, `watchOuts`. Chapter 3, section 7.4 |
 | Inventory totals, card values, card photos, bench notes, value notes, batches, pilot status | `src/data/inventory.js` | `inventoryCards` used and retail values must sum to `inventoryTotals`, `each` = `value / count`. Chapter 3, section 7.2 |
 | Team leads, hooks, bios | `src/data/team.js` | `active: false` hides a member. `hook` is the card line; `bio` is shown in the glass dialog. Photo + baby photo paths under `/team/`. Chapter 3, section 7.3 |
 | Contributors, partner districts, sponsors | `src/data/contributors.js` | Keep `partners` in sync with `batches` in `inventory.js`. Chapter 3, section 7.3 |
 | About quote | `src/data/testimonials.js` | `aboutTestimonials` holds one quote today; add another object for a second district. |
 | Gallery photos and captions | `src/data/photos.js` | Photo files live in `public/news/` and `public/photos/`; record `src`, `alt`, `caption`. `aboutGallery` has 3. Chapter 4 |
 | Page copy / sections | `src/pages/*.jsx` | Follow the design rules in chapter 2. |
-| Page titles and descriptions | `src/lib/seo.js` | One source for all page metadata; entries are home, about, newsletter, numbers, volunteer, donate, notFound. Keep the `<Page> \| Project Digital Divide` pattern. Chapter 3, section 8 |
+| Page titles and descriptions | `src/lib/seo.js` | One source for all page metadata; entries are home, about, curriculum, newsletter, numbers, volunteer, donate, notFound. Keep the `<Page> \| Project Digital Divide` pattern. Chapter 3, section 8 |
 | Sitemap routes | `scripts/generate-sitemap.mjs` | Static routes list; posts with a `date` are added automatically. Chapter 3, section 8.4 |
 | Static head tags, JSON-LD, fonts | `index.html` | Managed tags keep `data-rh="true"`; Home defaults for crawlers. Chapter 3, section 8.3 |
 | Form endpoint / email / socials / donate links | `src/config.js`, `api/submit.js` | `site.email`, Instagram URL, `SUBMIT_ENDPOINT`, `donate.hcbUrl` (null today), `donate.wishlistUrl`. |
@@ -229,6 +233,7 @@ The look is **"Clean Workshop"**: an intentional student workshop ("iFixit meets
 - **Motion:** 150ms hovers, `active:scale-[0.97]`, dialog 220ms `cubic-bezier(0.2,0,0,1)` enter, 200ms card lift and tilt straighten, 1-degree gallery tilt. Reduced motion stops animations, transitions, tilts, and bird loops.
 - **Still banned:** stock or AI-generated photos, invented facts/numbers/quotes/specs, emoji, exclamation marks, "Oops", uppercase-tracked micro-labels, quote icons, decorative 01/02 numbering, dead links.
 - **Accessibility:** skip link, focus-visible outlines, aria labels/expanded/pressed/haspopup, native dialog focus trap and Esc close, real alt text, one h1 per page, status as text, reduced-motion/reduced-transparency/reduced-contrast handling.
+- **Curriculum page (added after the neutral revision, commit `eb43dda`):** uses the older brand keys (`brand-slate`, `brand-teal`, `brand-cyan`, `brand-pale`), 1.5px borders, pill chips, and inline SVG bench art. It also applies `hero-wash`, `accent-bar`, and `var(--c-frame-shadow)`, which the neutral revision removed; those three do nothing on the page (hero on plain canvas, invisible accent bars, offset card shadows render as none). Chapter 2, section 6.7.
 - Full details (type scale, token table, classes, responsive behavior): chapter 2.
 
 ## Photos and video in brief
@@ -238,15 +243,16 @@ The look is **"Clean Workshop"**: an intentional student workshop ("iFixit meets
 - Where shots appear now: Home hero = `/news/klein-pickup-2.jpg`; What We Do bench = `/photos/joshua-working-laptop.jpg`; newsletter cards = Klein cover `/news/klein-pickup-1.jpg` and Welcome cover `/bench-joshua.jpg`; About = `aboutGallery` + video poster; Volunteer = `/photos/michelle-laughing.jpg`; Donate card 1 = `/photos/alvin-pickup-trunk.jpg`; Numbers cards = `/photos/laptop-stacks.jpg` (Dell), `/news/klein-pickup-3.jpg` (Lenovo), placeholder for chargers; Numbers "Where it came from" = `/photos/alvin-pickup-hand-truck.jpg`; Welcome post body includes `/photos/alvin-pickup-hand-truck.jpg`.
 - Video: `public/media/first-meeting.mp4` - 9,174,510 bytes, 32.2 s, 1280x720, 30 fps, H.264 High/yuv420p, AAC 128k stereo, faststart. Poster: `public/media/first-meeting-poster.jpg` (46,496 bytes, frame at 3.6 s). Raw `.mov` is not in the repo. Embedded on About as a two-column feature (copy left, framed video right) with `controls`, `playsInline`, `preload="metadata"`, poster, centered play button overlay, and caption "First meeting, 2026."; no autoplay/loop/muted autoplay.
 - Photos still needed for Numbers (team to shoot on a clean desk in bright light): open Dell Latitude 3130, stack of Lenovo 500e Gen 3s, coiled Dell 65W + Lenovo 45W USB-C chargers (replace the placeholder on the chargers card, set `photo` in `inventoryCards`).
+- Curriculum art: `/curriculum` uses no photos. Its hero bench, week, mission, and safety illustrations are inline SVG in `src/components/curriculum/CurriculumArt.jsx` (chapter 4).
 - Full file list, sources, captions, treatment, compression commands: chapter 4.
 
 ## SEO and metadata in brief
 
-- Every page renders `<Seo />` first; `Seo.jsx` is the only Helmet user. `src/lib/seo.js` holds `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage`, and title/description/path for home, about, newsletter, numbers, volunteer, donate, notFound.
-- Titles: Home `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`; other pages `<Page> | Project Digital Divide` (About, Newsletter, Numbers, Volunteer, Donate); posts `<Post title> | Project Digital Divide`; 404 `Page not found | Project Digital Divide`. No `&` in titles or descriptions.
+- Every page renders `<Seo />` first; `Seo.jsx` is the only Helmet user. `src/lib/seo.js` holds `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage`, and title/description/path for home, about, curriculum, newsletter, numbers, volunteer, donate, notFound.
+- Titles: Home `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`; other pages `<Page> | Project Digital Divide` (About, Curriculum, Newsletter, Numbers, Volunteer, Donate); posts `<Post title> | Project Digital Divide`; 404 `Page not found | Project Digital Divide`. No `&` in titles or descriptions.
 - Managed static tags in `index.html` carry `data-rh="true"` so Helmet replaces them instead of adding duplicates. Do not remove the attribute.
 - Each page emits one title, description, robots value (`index, follow` or `noindex`), canonical (except 404), Open Graph, and Twitter tags. Posts use `type="article"`, `summary_large_image`, and the post's cover image.
-- `public/robots.txt` allows all crawlers and points to the www sitemap. `public/sitemap.xml` is generated at build time (8 URLs: `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, two posts). `/hardware` is not in the sitemap; it redirects client-side to `/numbers`.
+- `public/robots.txt` allows all crawlers and points to the www sitemap. `public/sitemap.xml` is generated at build time (9 URLs: `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, two posts). `/hardware` is not in the sitemap; it redirects client-side to `/numbers`.
 - JSON-LD in `index.html`: NGO schema with name, URL, logo, email, Pearland TX address, areaServed, and `sameAs` pointing to the org GitHub repo. No `nonprofitStatus`.
 - `google-site-verification` in `index.html` uses the real token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same token as the apex DNS TXT record. Keep the meta tag and DNS record in sync when the token changes. Verification and indexing are managed in Search Console.
 - Full title/description table and rules: chapter 3, section 8.
@@ -297,6 +303,16 @@ Run for the 390 px light-mode page review and the Home 390 px dark-mode review (
 - About leader dialog at 390 px light: 343x728 inside the 390x844 viewport, glass `rgba(255, 255, 255, 0.68)` with `backdrop-filter: blur(18px) saturate(1.6)`, inner content scrolls (834 vs 726 px), the close button is visible, "Show baby photo" sets `aria-pressed="true"` and swaps the alt to "Michelle Truong as a young child", and Esc closes the dialog with focus back on "Read more about Michelle Truong". The open light mobile menu shows the active About link underlined in accent and the navy Volunteer button with white text.
 - Numbers light: the stat labels under `In progress` and `school districts` sit on the same line; the value `<details>` opens to 1156 px with no clipped content or overflow.
 
+Run for the curriculum page (December 23, 2026, local dev server, headless Chromium at 1440, 1024, and 390 px, after pulling `eb43dda`):
+
+- `npm run build`: exit 0. 1882 modules; JS 528.88 kB (157.85 kB gzip, over Vite's 500 kB chunk-size warning), CSS 58.92 kB (10.74 kB gzip). `public/sitemap.xml` has 9 URLs including `/curriculum`.
+- `/curriculum` renders title `Curriculum | Project Digital Divide`, h1 "Eight weeks, one Arduino, built in pairs.", and the five h2 sections; facts 8 / 60 min / 2 / 1; quick links `#safety`, `#overview`, `#weeks`, `#capstone`; canonical `https://www.projectdigitaldivide.org/curriculum`, `robots` `index, follow`, one meta description.
+- Week explorer: 8 tabs, one visible panel; clicking tab 3 sets `#week-3`, selects week 3, and shows "Spy Laser Tripwire Alarm"; ArrowRight moves to `#week-4` and focuses `week-tab-4`; the Copy button changes to "Copied" and the status region reads "Code copied to clipboard." On phones the tab row scrolls sideways (2252 px of tabs in a 343 px viewport at 390 px).
+- Dark mode: body `rgb(14, 27, 31)`, h1 `rgb(243, 244, 246)`, theme-color `#0E1B1F`, active nav link "Curriculum" with accent underline `rgb(77, 183, 169)`; the `#week-3` deep link opens week 3.
+- No horizontal overflow at 1440, 1024, or 390 px (scrollWidth - innerWidth = -15); no console or page errors. The desktop header fits at 1440 (last item right edge 1289 px) and 1024 (max right edge 977 px).
+- Legacy classes confirmed as no-ops on this page: hero section background `rgba(0, 0, 0, 0)`, `.accent-bar` background `rgba(0, 0, 0, 0)`, hero figure `box-shadow: none`.
+- Screenshots viewed: `/curriculum` at 1440 light (top), 1440 dark (week 3 explorer), and 390 light (top and week explorer).
+
 Not checked in this pass:
 
 - Sending the contact and volunteer forms end to end (needs `RESEND_API_KEY` and a verified sender). Only UI state and validation were exercised.
@@ -306,21 +322,24 @@ Not checked in this pass:
 - First-meeting video playback with sound. Nobody listened to the audio in the workspace.
 - Real HTTP 404 status codes on Vercel (the SPA rewrite returns 200 with the noindex page).
 - Real phones or tablets; views were emulated at 390x844 in headless Chromium only.
+- The curriculum page on the live domain (checked on the local dev server only).
+- Touch swipe on the phone week tabs on a real device (the 390 px tab row was measured, not swiped).
 
 ## Open items and follow-ups
 
 1. **HCB giving URL.** `src/config.js` has `donate.hcbUrl: null`. Until the team pastes the project's HCB giving-page URL there, the "Chip in for parts" button on `/donate` opens a mailto to `projectdigitaldivide.org@gmail.com` with subject "Chip in for parts". Set the URL and the button becomes "Chip in through HCB" (opens in a new tab).
 2. **Valuation sheet decision.** The site keeps the currently published figures: `$9,500` used value, `$27,000` retail replacement value, `$12` unit cost per laptop. The design review notes a separate valuation chat put very-used around `$10,300-$17,200` (cash liquidation about `$8k-$13k`) and brand-new around `$59,700-$95,000`, and that a flyer revision flagged `$12` as an early rough figure. The team must confirm which sheet to stand behind before the next content review. Change values only in `src/data/inventory.js` and keep card totals equal to `inventoryTotals` and `each` equal to `value / count`.
 3. **Three photos for the Numbers page.** Shoot on a clean desk in bright light: (1) an open Dell Latitude 3130, (2) a stack of Lenovo 500e Gen 3 Chromebooks, (3) a flat-lay of coiled Dell 65W and Lenovo 45W USB-C chargers. Add them under `public/photos/` (for example `/photos/numbers-dell-3130.jpg`, `/photos/numbers-lenovo-500e.jpg`, `/photos/numbers-chargers.jpg`), update `photo`, `photoAlt`, and `photoCaption` in `inventoryCards`, and remove the `PhotoPlaceholder` for the chargers card. Until then the Dell card uses `/photos/laptop-stacks.jpg`, the Lenovo card uses `/news/klein-pickup-3.jpg`, and the chargers card shows an honest placeholder.
-4. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` carries the real token. Confirm the property in Search Console, then request indexing for `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` (and `/hardware` once so the redirect is picked up). This needs a signed-in Search Console account.
+4. **Search Console indexing.** The `google-site-verification` meta tag in `index.html` carries the real token. Confirm the property in Search Console, then request indexing for `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` (and `/hardware` once so the redirect is picked up). This needs a signed-in Search Console account.
 5. **Forms.** Set `RESEND_API_KEY` in Vercel (and local `.env`). Confirm the recipient in `TO_EMAIL` (code default is `josephbhu2010@gmail.com`). Verify `projectdigitaldivide.org` on Resend so mail can come from `team@projectdigitaldivide.org` instead of `onboarding@resend.dev`. Then send one test of each form.
-6. **Visual pass on the live site.** Click through `/`, `/about`, `/newsletter`, both posts, `/numbers`, `/volunteer`, `/donate`, `/hardware`, and an unknown URL at phone and desktop widths in both themes after the deploy.
+6. **Visual pass on the live site.** Click through `/`, `/about`, `/curriculum`, `/newsletter`, both posts, `/numbers`, `/volunteer`, `/donate`, `/hardware`, and an unknown URL at phone and desktop widths in both themes after the deploy.
 7. **Higher-resolution photos.** The 13 LinkedIn photos are 800 px wide. Replace them with camera originals (about 1600 px wide, JPEG around 80) when available.
 8. **Instagram photos** must be exported by hand (login wall).
 9. **Dead code and clutter.** `src/data/metrics.js`, `src/hooks/useCountUp.js`, and old screenshots at the repo root (`about-quotes-*.png`, `forms-*.png`, `screenshot-*.png`, `screenshots/`, `images/design colors/`) are unused. `README.md` is older than the redesigns. Clean these in a later pass; nothing depends on them.
 10. **404 status code.** `vercel.json` rewrites every non-`/api` path to `index.html`, so unknown URLs return HTTP 200 with the noindex 404 page. Add a real 404 response only if tracking or SEO needs it.
 11. **Keep district data in sync.** `batches` in `src/data/inventory.js` and `partners` in `src/data/contributors.js` both list Alvin ISD and Klein ISD.
 12. **Old clone remotes.** A local clone created before the repo transfer may still have `origin` at `bebepig1437/project-digital-divide`. GitHub redirects it, but update it to `https://github.com/projectdigitaldivide/website.git` when convenient.
+13. **Curriculum page styling.** `/curriculum` still uses the pre-neutral brand keys (`brand-slate`, `brand-teal`, `brand-cyan`, `brand-pale`), 1.5px borders, pill chips, and the removed `hero-wash`, `accent-bar`, and `--c-frame-shadow` hooks, so the hero has no wash band, the accent bars are invisible, and the offset card shadows render as none. Move it to the neutral tokens and shared classes when the team wants it to match the rest of the site.
 
 ## Conventions and "do not break" list
 
@@ -340,7 +359,7 @@ Code conventions:
 Do not break:
 
 - `data-rh="true"` on managed static SEO tags in `index.html`.
-- Title pattern `<Page> | Project Digital Divide`, no `&` in titles or descriptions; page entries in `seo.js` are home, about, newsletter, numbers, volunteer, donate, notFound.
+- Title pattern `<Page> | Project Digital Divide`, no `&` in titles or descriptions; page entries in `seo.js` are home, about, curriculum, newsletter, numbers, volunteer, donate, notFound.
 - `inventoryCards` used and retail values sum to `inventoryTotals.usedValue` and `inventoryTotals.retailValue` (now 4000 + 4500 + 1000 = 9,500 and 14000 + 10000 + 3000 = 27,000), and each `each` equals `value / count`.
 - `/hardware` redirects to `/numbers` and `/donate#contact` is the only contact section; the footer has no contact form.
 - Default theme is light; `useTheme.js` and the inline script in `index.html` stay in sync (`#FAF9F6` light, `#0E1B1F` dark), including the `theme-color` meta; storage key `pdd:theme`.
@@ -351,6 +370,7 @@ Do not break:
 - The first-meeting video keeps `controls`, `playsInline`, `preload="metadata"`, its poster, the play overlay, and the figcaption "First meeting, 2026." No autoplay, loop, or muted autoplay.
 - The leader dialog stays a native `<dialog>` with the glass tokens, `aria-haspopup="dialog"`, `aria-pressed` on the baby toggle, Esc/backdrop close, and focus returning to the card.
 - Partner and batch logos keep `.logo-mark`; the dark-mode white plate keeps the Klein ISD mark readable on dark cards.
+- The `/curriculum` week explorer keeps its tab semantics (`role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`), `#week-1`..`#week-8` deep links, keyboard arrows plus Home/End, and copyable code blocks; `/curriculum` stays in `seo.js` and the sitemap.
 - Focus rings, skip link, labels, `aria-expanded`/`aria-pressed`, and status text stay in place.
 - The Vercel project stays connected to `projectdigitaldivide/website` branch `main` with the custom domains attached; pushes to `main` must produce Production deployments.
 
@@ -381,7 +401,8 @@ Do not break:
 - **December 23, 2026 (dark-mode page review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, and both posts in dark mode at 1440 px (full-page screenshots). Added `.logo-mark` for partner/batch logos (About, Numbers) so dark-navy logos sit on a small white plate in dark mode; light mode unchanged. Commit subject `fix(dark): keep partner logos readable on dark cards`.
 - **December 23, 2026 (390 px dark-mode page review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, and both posts at 390x844 in dark mode. Fixed stat label alignment on Numbers (`StatGrid` value min-heights) and logo sizing before lazy load (`logoWidth`/`logoHeight` in `partners` and `batches`, passed to `width`/`height` on the logo images). Commit subject `fix(mobile-dark): align Numbers stat labels and size partner logos before load`.
 - **December 23, 2026 (390 px light-mode page review and Home dark-mode review):** Reviewed `/about`, `/numbers`, `/donate`, `/newsletter`, `/newsletter/klein-isd-pickup`, and `/newsletter/welcome` in light mode at 390x844, and Home in dark mode at 390x844. No defects found; docs-only commit `docs: record 390 px light-mode and Home dark-mode reviews`.
-- **Open after this pass:** HCB giving URL, valuation sheet confirmation, three Numbers photos, live-domain check, form end-to-end test (see Open items).
+- **December 23, 2026 (curriculum page):** `eb43dda feat(curriculum): add the eight-week Arduino workshop tab` adds `/curriculum` (`Curriculum.jsx`, `src/data/curriculum.js`, `src/components/curriculum/*`), the `curriculum` SEO entry, the `/curriculum` sitemap URL (9 URLs), and Curriculum links in the Navbar and Footer. Docs updated separately (`docs: record curriculum page in the handoff`).
+- **Open after this pass:** HCB giving URL, valuation sheet confirmation, three Numbers photos, curriculum styling alignment, live-domain check, form end-to-end test (see Open items).
 
 ## For an AI agent or a new maintainer
 

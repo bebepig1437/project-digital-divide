@@ -67,11 +67,22 @@ Rules:
   - `SUBMIT_ENDPOINT = '/api/submit'`
   - `donate = { hcbUrl: null, wishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/2BSB1I7207W2K?ref_=wl_share' }`. `hcbUrl` has a TODO comment; set it to the project's HCB giving-page URL. While it is `null`, the "Chip in for parts" button on `/donate` is a mailto to `site.email` with subject "Chip in for parts"; once set, it becomes "Chip in through HCB" and opens the URL in a new tab (`target="_blank" rel="noopener noreferrer"`).
 
+### 7.4 Curriculum data (`src/data/curriculum.js`)
+
+All facts and copy for `/curriculum` live here. Inline SVG art lives in `src/components/curriculum/CurriculumArt.jsx`; page and week UI live in `src/components/curriculum/`.
+
+- `curriculumMeta`: `weeksCount: 8`, `minutes: 60`, `format`, and `facts` (four cells: 8 weekly workshops, 60 min each session, 2 students per kit, 1 Arduino Uno kit per pair).
+- `safetyRules` (4): each has `id`, `title`, `detail` and maps to a `SafetyIcon` by `id` (`usb`, `unplug`, `resistor`, `servo`): USB power only; Unplug before you wire; Every LED needs a resistor; One servo, quiet buzzers.
+- `weeks` (8): each has `number`, `slug`, `title`, `art`, `minutes` (60), `coreConcept`, `takeaway`, `bigIdea`, `materials` (chip strings), optional `materialsNote`, `agenda` (items with `minutes`, `title`, `detail`; the visible agenda totals 60 per week), `steps` (`text`, optional `code: { label, source }`), optional `tracks`, optional `missionCards` (Week 7: four with `id`, `name`, `art`, `concept`, `objective`), optional `extras`, `pitchFrame` flag, and `watchOuts` (instructor notes). Titles: 1 Blink & Secret Signals; 2 Two-Player Trivia Lockout Buzzer; 3 Spy Laser Tripwire Alarm; 4 Secret Knock Vault Gate; 5 Alien Light Theremin & Retro Sound FX; 6 Arcade Reflex: Stop the Light; 7 Guided Remix Hackathon Sprint; 8 Demo Day Planning & Prep.
+- `pitchFrame` (four fill-in-the-blank lines; bracketed parts render as inline highlights) and `pitchNote` (the live-demo or backup-video note).
+- `capstone`: `label` `'Capstone · Week 12'`, `title` `'Demo Day & Arcade Showcase'`, `minutes: 90`, `coreConcept`, `takeaway`, `bigIdea`, `materials`, `agenda` (four items totaling 90 minutes), and `pitchFrame: true`.
+- Rules: keep only real curriculum facts; do not invent weeks, materials, timings, or awards. `Agenda` computes and displays the total minutes from `agenda`; `CodeBlock` copies the `source` string verbatim and renders it as plain monospace text (keep Arduino code in plain template literals). Week `art` values must match a key in `CurriculumArt.jsx` (`blink`, `buzzer`, `tripwire`, `vault`, `theremin`, `arcade`, `remix`, `demo`, plus `capstone` for the capstone figure); mission `art` values are `desk-guardian`, `secret-vault`, `reflex-duel`, and `study-timer`.
+
 ## 8. SEO and metadata
 
 ### 8.1 One source for page metadata
 
-- `src/lib/seo.js` exports `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage` (`${siteUrl}/logo.webp`) and `seo` with `home`, `about`, `newsletter`, `numbers`, `volunteer`, `donate`, `notFound` entries (`title`, `description`, `path`). The old `hardware` entry was removed.
+- `src/lib/seo.js` exports `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage` (`${siteUrl}/logo.webp`) and `seo` with `home`, `about`, `curriculum`, `newsletter`, `numbers`, `volunteer`, `donate`, `notFound` entries (`title`, `description`, `path`). The old `hardware` entry was removed.
 - `src/components/Seo.jsx` is the shared `<Helmet>` block every page renders first. Props: `title`, `description`, `path` (null on 404), `type` (`website` default, `article` for posts), `image`, `imageAlt`, `publishedTime`, `card` (`summary` default, `summary_large_image` for posts), `noindex`.
 - Output order: `<title>`, `meta description`, `meta robots` (always emitted: `index, follow` or `noindex`), `link canonical` (when `path`), `og:site_name`, `og:type`, `og:title`, `og:description`, `og:url` (when `path`), `og:image`, `og:image:alt`, optional `article:published_time`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`.
 - Posts (`NewsletterPost.jsx`) pass `title={`${post.title} | Project Digital Divide`}`, `description={post.excerpt}`, `path={`/newsletter/${slug}`}`, `type="article"`, `image={`${siteUrl}${post.image}`}`, `imageAlt`, `publishedTime={post.date}`, `card="summary_large_image"`.
@@ -81,7 +92,7 @@ Rules:
 
 - One separator style everywhere: a pipe with spaces. Never use `&` in titles or descriptions.
 - Home: `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`.
-- Other pages: `<Page> | Project Digital Divide`, where `<Page>` matches the nav label (About, Newsletter, Numbers, Volunteer, Donate). 404: `Page not found | Project Digital Divide`.
+- Other pages: `<Page> | Project Digital Divide`, where `<Page>` matches the nav label (About, Curriculum, Newsletter, Numbers, Volunteer, Donate). 404: `Page not found | Project Digital Divide`.
 - Posts: `<Post title> | Project Digital Divide`.
 - Descriptions are two plain sentences, page-specific, and name "Project Digital Divide in Pearland, Texas". Posts use their frontmatter `excerpt`.
 
@@ -89,6 +100,7 @@ Rules:
 | --- | --- | --- |
 | `/` | Project Digital Divide \| Student-Run Laptop Program in Pearland, TX | Project Digital Divide is a student-run laptop program in Pearland, Texas. We fix retired laptops and get them to Houston students at no cost to families. |
 | `/about` | About \| Project Digital Divide | Meet the three high schoolers behind Project Digital Divide in Pearland, Texas. We pick up retired laptops, fix them at our bench, and place them with students. |
+| `/curriculum` | Curriculum \| Project Digital Divide | The eight-week Arduino workshop curriculum from Project Digital Divide in Pearland, Texas. Pairs of students share one Arduino Uno kit and build a blinking signal, lockout buzzer, tripwire alarm, servo vault, light theremin, and reflex game in 60-minute sessions. |
 | `/newsletter` | Newsletter \| Project Digital Divide | Newsletter from Project Digital Divide in Pearland, Texas. Notes from the bench on pickups, repairs, and placing devices with Houston-area students. |
 | `/newsletter/klein-isd-pickup` | Our Second Batch: Klein ISD \| Project Digital Divide | We collected our second batch of retired school devices: 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers from Klein ISD. With the 100 Dell Latitude 3130s from Alvin ISD, we now work with two districts. |
 | `/newsletter/welcome` | Welcome to Project Digital Divide \| Project Digital Divide | How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started building a logistics bridge for local students. |
@@ -109,8 +121,8 @@ Rules:
 
 ### 8.4 sitemap.xml, robots.txt, JSON-LD, Search Console
 
-- `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: **8 URLs** - `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, `/newsletter/welcome`. Add new static routes there (and keep `/hardware` out; it redirects).
+- `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: **9 URLs** - `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, `/newsletter/welcome`. Add new static routes there (and keep `/hardware` out; it redirects).
 - `public/robots.txt` allows all crawlers and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
 - JSON-LD in `index.html`: NGO schema with name, URL, logo, email, address (Pearland, TX), areaServed, and `sameAs`; its description matches the Home description. `sameAs` lists only `https://github.com/projectdigitaldivide/website` (`7c00f88`). `nonprofitStatus` is not present (`a9c7065`): the project is fiscally sponsored by HCB, not a 501(c)(3) itself.
 - `google-site-verification` in `index.html` carries the real Search Console token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same value as the apex DNS TXT record (`google-site-verification=ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`). If the token changes in Search Console, update the meta tag and the DNS record together. Requesting indexing happens in Search Console (URL Inspection -> Request indexing) and needs a signed-in account.
-- After deploying, use Search Console "Request indexing" for `/`, `/about`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.
+- After deploying, use Search Console "Request indexing" for `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.

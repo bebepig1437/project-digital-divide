@@ -247,6 +247,6 @@ git commit -m "docs(handoff): record the workshop polish follow-up"
 
 ## Execution notes
 
-- Executed natively on December 23, 2026 (one session): Tasks 1-4 completed. Code commits `008a538`, `a3cd152`, `b474b29` (rebased onto `e94b1b7` before pushing), then `docs(handoff): record the workshop polish follow-up`. Pushed to `main`; Vercel Production deployment `8805299152` for `b474b29` succeeded at 22:26:51 UTC and the live assets match a local build. The history entry for this work is item 33 in chapter 5 (item 32 was taken by the curriculum dark-mode code block fix in the meantime).
+- Executed natively on December 23, 2026 (one session): Tasks 1-4 completed. Code commits `008a538`, `a3cd152`, `b474b29` (rebased onto `e94b1b7` before pushing), then docs commit `f14063b` `docs(handoff): record the workshop polish follow-up`. Pushed to `main`; Vercel Production deployment `8805299152` for `b474b29` succeeded at 22:26:51 UTC and the live assets match a local build; the docs-only `f14063b` deployed as `8805433745` at 22:33:30 UTC with the same assets. The history entry for this work is item 33 in chapter 5 (item 32 was taken by the curriculum dark-mode code block fix in the meantime).
 - Native execution means the implementer does Tasks 1-4 in order in one session; Subagent-driven means one fresh worker per task with a review gate.
 - Deploy is not part of this plan (a push to `main` triggers Vercel). The team reviews first.

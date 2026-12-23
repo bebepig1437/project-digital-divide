@@ -24,11 +24,11 @@ export const seo = {
       'Newsletter from Project Digital Divide in Pearland, Texas. Notes from the bench on pickups, repairs, and placing devices with Houston-area students.',
     path: '/newsletter',
   },
-  hardware: {
-    title: 'Hardware | Project Digital Divide',
+  numbers: {
+    title: 'Numbers | Project Digital Divide',
     description:
-      'Hardware collected by Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, with used resale and retail replacement value estimates.',
-    path: '/hardware',
+      'Numbers behind Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, what each model is worth, and the operating systems we test on the bench.',
+    path: '/numbers',
   },
   volunteer: {
     title: 'Volunteer | Project Digital Divide',
@@ -36,10 +36,16 @@ export const seo = {
       'Volunteer with Project Digital Divide in Pearland, Texas. Help test and set up retired laptops, mentor at workshops, or reach out to school districts.',
     path: '/volunteer',
   },
+  donate: {
+    title: 'Donate | Project Digital Divide',
+    description:
+      'Chip in for parts, send supplies from our Amazon wishlist, or donate retired laptops to Project Digital Divide in Pearland, Texas. We fix devices up and place them with students at no cost.',
+    path: '/donate',
+  },
   notFound: {
     title: 'Page not found | Project Digital Divide',
     description:
-      'The page you are looking for is not here. Visit Project Digital Divide for our newsletter, collected hardware, and ways to volunteer.',
+      'The page you are looking for is not here. Visit Project Digital Divide for our numbers, newsletter, and ways to help.',
     path: null,
   },
 }

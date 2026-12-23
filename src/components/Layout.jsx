@@ -4,7 +4,7 @@ import Navbar from './Navbar'
 import Footer from './Footer'
 
 // Scrolls to the top on route changes, or to the target section when the URL
-// carries a hash (e.g. /#contact from the volunteer form).
+// carries a hash (e.g. /donate#contact from the volunteer page).
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
@@ -20,16 +20,12 @@ function ScrollToTop() {
 }
 
 export default function Layout() {
-  const { pathname } = useLocation()
-  // The Volunteer page already has its own big form, so skip the contact section there.
-  const showContact = pathname !== '/volunteer'
-
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-heading focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand-teal focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
@@ -37,7 +33,7 @@ export default function Layout() {
       <main id="main" className="flex-1">
         <Outlet />
       </main>
-      <Footer showContact={showContact} />
+      <Footer />
       <div aria-hidden="true" className="grain" />
     </div>
   )

@@ -16,12 +16,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.projectdigitaldivide.org/hardware</loc>
+    <loc>https://www.projectdigitaldivide.org/numbers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.projectdigitaldivide.org/volunteer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.projectdigitaldivide.org/donate</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

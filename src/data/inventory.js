@@ -1,6 +1,10 @@
 // Collected hardware and valuation figures, last checked December 23, 2026.
 // Totals use the low end of each estimate from resale and retail checks, not appraisals.
 // Source picks: Alvin ISD (Dell Latitude 3130) and Klein ISD (Lenovo 500e Gen 3).
+//
+// Keep inventoryCards sums equal to inventoryTotals:
+//   used:   4000 + 4500 + 1000 = 9500
+//   retail: 14000 + 10000 + 3000 = 27000
 
 export const inventoryUpdated = 'December 23, 2026'
 
@@ -28,38 +32,59 @@ export const valueTotals = [
   },
 ]
 
-export const inventoryItems = [
+// Photo inventory cards for the Numbers page. `photo: null` means the team
+// still needs to shoot that photo; the page shows an honest placeholder.
+export const inventoryCards = [
   {
-    name: 'Alvin ISD Dell Latitude 3130 (4 GB RAM)',
-    short: 'Dell Latitude 3130',
+    id: 'dell-3130',
+    name: 'Dell Latitude 3130',
     district: 'Alvin ISD',
     count: 100,
+    status: 'Collected',
+    specs: ['Intel Pentium Silver', '4 GB RAM', '128 GB SSD'],
     used: { value: 4000, each: '$40 each' },
     retail: { value: 14000, each: '$140 each' },
+    photo: '/photos/laptop-stacks.jpg',
+    photoAlt: 'Stacks of Dell Latitude 3130 laptops on the floor with one open and booting',
+    photoCaption: 'Stacks of Dell Latitude 3130s during a build session.',
   },
   {
+    id: 'lenovo-500e',
     name: 'Lenovo 500e Gen 3 Chromebook',
-    short: 'Lenovo 500e Gen 3',
     district: 'Klein ISD',
     count: 100,
+    status: 'Collected',
+    specs: ['ChromeOS', 'USB-C charging'],
     used: { value: 4500, each: '$45 each' },
     retail: { value: 10000, each: '$100 each' },
+    photo: '/news/klein-pickup-3.jpg',
+    photoAlt: 'Stacks of Lenovo 500e Gen 3 Chromebooks and chargers in the car trunk',
+    photoCaption: 'Lenovo 500e Gen 3 Chromebooks from the Klein ISD pickup, December 2026.',
   },
   {
-    name: 'Lenovo 45W USB-C charger',
-    short: 'Lenovo 45W charger',
-    count: 100,
-    used: { value: 500, each: '$5 each' },
-    retail: { value: 1500, each: '$15 each' },
-  },
-  {
-    name: 'Dell 65W USB-C charger',
-    short: 'Dell 65W charger',
-    count: 100,
-    used: { value: 500, each: '$5 each' },
-    retail: { value: 1500, each: '$15 each' },
+    id: 'chargers',
+    name: 'USB-C chargers',
+    district: 'Alvin ISD and Klein ISD',
+    count: 200,
+    status: 'Collected',
+    specs: ['100 Dell 65W USB-C', '100 Lenovo 45W USB-C'],
+    used: { value: 1000, each: '$5 each' },
+    retail: { value: 3000, each: '$15 each' },
+    photo: null,
+    photoAlt: 'Coiled Dell 65W and Lenovo 45W USB-C chargers',
+    photoCaption: 'Photo needed: coiled Dell 65W and Lenovo 45W USB-C chargers.',
   },
 ]
+
+// Bench facts from the build sessions. Only list OSes and checks the team
+// has actually written about (welcome post and bench photos).
+export const bench = {
+  machine: 'Dell Latitude 3130',
+  specs: ['Intel Pentium Silver', '4 GB single-channel RAM', '128 GB SSD'],
+  checks: ['Cold boot time', 'Memory with eight open browser tabs', 'Wi-Fi', 'Trackpad', 'Audio'],
+  operatingSystems: ['Lubuntu', 'Linux Mint Xfce', 'ChromeOS', 'Raspberry Pi', 'mini Windows 11'],
+  note: 'About one in five machines needs a minor part swapped. The rest need software.',
+}
 
 export const basisNote =
   'Both totals are the low end of each estimate. The used figure is what the gear would realistically bring in cash. The retail figure is what it would cost to replace every item new and sealed. These are estimates, not appraisals.'
@@ -78,11 +103,6 @@ export const valueNotes = [
     body: 'For grant or sponsor in-kind reporting, use the conservative used numbers. Overstating retail value on retired 4 GB education hardware usually gets flagged.',
   },
 ]
-
-export const chargerCodeNote = {
-  code: '24SOL9b',
-  body: 'This code does not match a standard Lenovo retail part number. It is likely a batch, date, or warehouse code on a Lenovo 45W USB-C adapter. Lenovo retail part numbers for this adapter look like 4X20M26252 or GX20N20876.',
-}
 
 export const batches = [
   {

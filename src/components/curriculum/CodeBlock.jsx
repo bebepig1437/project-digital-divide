@@ -41,14 +41,14 @@ export default function CodeBlock({ label, source }) {
   return (
     <figure className="code-block mt-3 min-w-0 max-w-full overflow-hidden rounded-xl border border-line bg-heading text-canvas dark:bg-canvas dark:text-heading">
       <figcaption className="flex min-w-0 items-center justify-between gap-3 border-b border-canvas/15 px-4 dark:border-heading/15">
-        <span className="min-w-0 truncate py-2 text-[11px] font-medium text-canvas/70 dark:text-heading/65">
+        <span className="min-w-0 truncate py-2 text-sm font-medium text-canvas/70 dark:text-heading/65">
           {label}
         </span>
         <button
           type="button"
           onClick={handleCopy}
           aria-label={copied ? `${label} copied to clipboard` : `Copy ${label} code`}
-          className="inline-flex min-h-[44px] flex-none items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-canvas/85 transition duration-150 hover:bg-canvas/10 hover:text-canvas active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-canvas motion-reduce:transform-none dark:text-heading/85 dark:hover:bg-heading/10 dark:hover:text-heading dark:focus-visible:ring-heading print:hidden"
+          className="inline-flex min-h-[44px] flex-none items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-canvas/85 transition duration-150 hover:bg-canvas/10 hover:text-canvas active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-canvas motion-reduce:transform-none dark:text-heading/85 dark:hover:bg-heading/10 dark:hover:text-heading dark:focus-visible:ring-heading print:hidden"
         >
           {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
           {copied ? 'Copied' : status === 'failed' ? 'Try again' : 'Copy'}

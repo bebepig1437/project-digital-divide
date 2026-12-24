@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
-import { capstone, curriculumMeta, safetyRules, weeks } from '../data/curriculum'
-import { HeroBenchArt, SafetyIcon, WeekArt } from '../components/curriculum/CurriculumArt.jsx'
+import { capstone, safetyRules, weeks } from '../data/curriculum'
+import { photos } from '../data/photos'
+import { SafetyIcon } from '../components/curriculum/CurriculumArt.jsx'
 import Agenda from '../components/curriculum/Agenda'
 import PitchFrame from '../components/curriculum/PitchFrame'
 import WeekExplorer from '../components/curriculum/WeekExplorer'
@@ -16,26 +17,12 @@ function weekFromHash(hash) {
   return match ? Number(match[1]) : null
 }
 
-const quickLinks = [
-  { href: '#safety', label: 'Safety rules' },
-  { href: '#overview', label: 'Week overview' },
-  { href: '#weeks', label: 'Week by week' },
-  { href: '#capstone', label: 'Demo Day' },
-]
-
-const factCellBorders = [
-  '',
-  'border-l border-line',
-  'border-t border-line sm:border-l sm:border-t-0',
-  'border-l border-t border-line sm:border-t-0',
-]
-
 const overviewGrid =
   'grid-cols-[3.25rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1.05fr)_minmax(0,1fr)]'
 const overviewWire =
   'curriculum-wire absolute bottom-0 left-[41px] top-0 z-10 w-0.5 lg:left-[25px] print:hidden'
 const overviewLabel =
-  'mb-0.5 block text-[11px] font-semibold leading-none text-ink lg:hidden print:hidden'
+  'mb-0.5 block text-sm font-medium leading-none text-ink lg:hidden print:hidden'
 
 function SignalNode({ lit = false, onWash = false }) {
   return (
@@ -93,68 +80,33 @@ export default function Curriculum() {
 
       {/* Hero */}
       <section>
-        <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
+        <div className="container-content pb-12 pt-12 sm:pb-16 sm:pt-16">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div className="min-w-0">
               <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
                 Eight weeks, one Arduino, built in pairs.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
-                Every workshop runs 60 minutes and is built for two students sharing one Arduino Uno
-                kit. Pairs wire a circuit, write the code, and leave with something that blinks,
-                buzzes, or moves.
+                Our Arduino workshop is a separate program from our laptop work. Eight weekly sessions
+                run 60 minutes each for pairs sharing one Arduino Uno kit. Pairs wire a circuit, write
+                the code, and leave with something that blinks, buzzes, or moves. The program ends
+                with Demo Day, a 90-minute showcase.
               </p>
             </div>
 
-            <div className="min-w-0 print:hidden">
-              <figure className="photo-frame">
-                <div className="relative overflow-hidden rounded-[6px] bg-wash px-4 py-5 sm:px-6 sm:py-7">
-                  <span
-                    aria-hidden="true"
-                    className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
-                  />
-                  <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-slate dark:text-brand-teal" />
-                </div>
-                <figcaption>One Arduino Uno per pair.</figcaption>
-              </figure>
-            </div>
+            <figure className="min-w-0 print:hidden">
+              <img
+                src={photos.laptopStacks.src}
+                alt={photos.laptopStacks.alt}
+                width="800"
+                height="533"
+                className="aspect-[4/3] w-full rounded-xl object-cover"
+              />
+              <figcaption className="mt-2 text-sm text-ink">
+                Stacks of Dell Latitude 3130s during a build session.
+              </figcaption>
+            </figure>
           </div>
-
-          <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface sm:grid-cols-4">
-            {curriculumMeta.facts.map((fact, i) => (
-              <div
-                key={fact.label}
-                className={[
-                  'flex min-w-0 flex-col-reverse gap-1 px-4 py-4 sm:px-5',
-                  factCellBorders[i % factCellBorders.length],
-                ].join(' ')}
-              >
-                <dt className="text-[13px] leading-snug text-muted">{fact.label}</dt>
-                <dd className="font-display text-2xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-3xl sm:leading-[1.08]">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <nav
-            aria-label="On this page"
-            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden"
-          >
-            {quickLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="link-accent group inline-flex items-center gap-2 text-sm"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-brand-teal transition-transform duration-150 group-hover:scale-125 motion-reduce:transform-none"
-                />
-                {link.label}
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
 
@@ -168,26 +120,23 @@ export default function Curriculum() {
             Read these out loud before the first wire goes in. The same four rules apply every week.
           </p>
 
-          <ul className="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 sm:gap-5">
+          <ul className="mt-8 grid list-none gap-x-10 p-0 sm:grid-cols-2">
             {safetyRules.map((rule) => (
-              <li
-                key={rule.id}
-                className="flex gap-4 rounded-xl border border-line bg-surface p-5 sm:p-6"
-              >
+              <li key={rule.id} className="flex gap-4 border-t border-line py-5">
                 <span
                   aria-hidden="true"
-                  className="flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-line bg-wash"
+                  className="flex h-11 w-11 flex-none items-center justify-center"
                 >
                   <SafetyIcon
                     name={rule.id}
-                    className="h-8 w-8 text-brand-slate dark:text-brand-teal"
+                    className="h-9 w-9 text-brand-slate dark:text-brand-teal"
                   />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-display text-xl font-extrabold leading-snug tracking-tight text-heading">
+                  <h3 className="font-display text-lg font-extrabold leading-snug tracking-tight text-heading">
                     {rule.title}
                   </h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{rule.detail}</p>
+                  <p className="mt-1.5 text-base leading-relaxed text-ink">{rule.detail}</p>
                 </div>
               </li>
             ))}
@@ -195,109 +144,75 @@ export default function Curriculum() {
         </div>
       </section>
 
-      {/* Eight-week overview: signal path */}
+      {/* Eight-week overview */}
       <section id="overview" className="scroll-mt-24 py-16 sm:py-20">
         <div className="container-content">
           <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Eight weeks at a glance
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-            Each week adds one new idea and one new part. Every session is 60 minutes, built for
-            pairs.
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
+            Each week adds one new idea and one new part. Every weekly session is 60 minutes, built for
+            pairs. The program ends with a 90-minute Demo Day.
           </p>
 
-          <div className="mt-8 rounded-xl border border-line bg-surface p-1.5 sm:p-2">
-            <ol className="relative list-none p-0">
-              {weeks.map((week) => {
-                const isActive = activeWeek === week.number
-                return (
-                  <li key={week.number}>
-                    <button
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => selectWeek(week.number, { scrollToExplorer: true })}
-                      className={[
-                        'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-lg px-4 py-4 text-left transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
-                        overviewGrid,
-                        isActive ? 'bg-wash' : 'hover:bg-wash',
-                      ].join(' ')}
-                    >
-                      <span aria-hidden="true" className={overviewWire} />
+          <ol className="relative mt-8 list-none border-t border-line p-0">
+            {weeks.map((week) => {
+              const isActive = activeWeek === week.number
+              return (
+                <li key={week.number}>
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => selectWeek(week.number, { scrollToExplorer: true })}
+                    className={[
+                      'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-lg px-4 py-4 text-left transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
+                      overviewGrid,
+                      isActive ? 'bg-wash' : 'hover:bg-wash',
+                    ].join(' ')}
+                  >
+                    <span aria-hidden="true" className={overviewWire} />
 
-                      <span className="relative z-20 flex flex-col items-center gap-1.5 lg:flex-row lg:gap-3">
-                        <SignalNode lit={isActive} onWash={isActive} />
-                        <span
-                          className={[
-                            'font-display text-2xl font-extrabold leading-[1.08] tabular-nums transition-colors duration-150 sm:text-3xl sm:leading-[1.08]',
-                            isActive
-                              ? 'text-heading'
-                              : 'text-muted group-hover:text-heading',
-                          ].join(' ')}
-                        >
-                          {String(week.number).padStart(2, '0')}
-                        </span>
+                    <span className="relative z-20 flex flex-col items-center gap-1.5 lg:flex-row lg:gap-3">
+                      <SignalNode lit={isActive} onWash={isActive} />
+                      <span
+                        className={[
+                          'font-display text-2xl font-extrabold leading-[1.08] tabular-nums transition-colors duration-150 sm:text-3xl sm:leading-[1.08]',
+                          isActive ? 'text-heading' : 'text-ink group-hover:text-heading',
+                        ].join(' ')}
+                      >
+                        {String(week.number).padStart(2, '0')}
                       </span>
+                    </span>
 
-                      <span className="min-w-0">
-                        <span className="block font-display text-lg font-extrabold leading-snug tracking-tight text-heading sm:text-xl">
-                          {week.title}
-                        </span>
-                        <span className={`${overviewLabel} mt-2`}>Core concept</span>
-                        <span className="mt-1 block text-sm leading-relaxed text-ink">
-                          {week.coreConcept}
-                        </span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-lg font-extrabold leading-snug tracking-tight text-heading sm:text-xl">
+                        {week.title}
                       </span>
-
-                      <span className="col-start-2 min-w-0 text-sm leading-relaxed text-ink sm:text-[15px] lg:col-start-auto">
-                        <span className={overviewLabel}>Takeaway</span>
-                        {week.takeaway}
+                      <span className={`${overviewLabel} mt-2`}>Core concept</span>
+                      <span className="mt-1 block text-base leading-relaxed text-ink">
+                        {week.coreConcept}
                       </span>
-                    </button>
-                  </li>
-                )
-              })}
-
-              <li>
-                <a
-                  href="#capstone"
-                  className={[
-                    'group relative grid w-full items-start gap-x-3 gap-y-2 rounded-lg bg-wash px-4 py-4 transition-colors duration-150 active:scale-[0.995] motion-reduce:transform-none lg:items-center lg:gap-x-5 lg:gap-y-0',
-                    overviewGrid,
-                  ].join(' ')}
-                >
-                  <span aria-hidden="true" className={overviewWire} />
-
-                  <span className="relative z-20 flex flex-col items-center gap-1.5 lg:flex-row lg:gap-3">
-                    <SignalNode lit onWash />
-                    <span className="font-display text-2xl font-extrabold leading-[1.08] tabular-nums text-heading sm:text-3xl sm:leading-[1.08]">
-                      12
                     </span>
-                  </span>
 
-                  <span className="min-w-0">
-                    <span className="role-pill">Capstone</span>
-                    <span className="mt-1.5 block font-display text-lg font-extrabold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate sm:text-xl dark:group-hover:text-brand-teal">
-                      {capstone.title}
+                    <span className="col-start-2 min-w-0 text-base leading-relaxed text-ink lg:col-start-auto">
+                      <span className={overviewLabel}>Takeaway</span>
+                      {week.takeaway}
                     </span>
-                    <span className={`${overviewLabel} mt-2`}>Core concept</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-ink">
-                      {capstone.coreConcept}
-                    </span>
-                  </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
 
-                  <span className="col-start-2 min-w-0 text-sm leading-relaxed text-ink sm:text-[15px] lg:col-start-auto">
-                    <span className={overviewLabel}>Takeaway</span>
-                    {capstone.takeaway}
-                  </span>
-                </a>
-              </li>
-            </ol>
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="max-w-2xl text-base leading-relaxed text-ink">
+              After week 8 comes {capstone.title}: a 90-minute showcase with live demos, open play, and
+              awards.
+            </p>
+            <a href="#capstone" className="link-more mt-3">
+              See Demo Day
+            </a>
           </div>
-
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted">
-            Week 8 is the prep session. The Week 12 capstone is the live showcase, and it runs 90
-            minutes.
-          </p>
         </div>
       </section>
 
@@ -307,7 +222,7 @@ export default function Curriculum() {
           <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Inside each workshop
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px] print:hidden">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px] print:hidden">
             Pick a week to see the big idea, materials, minute-by-minute agenda, build steps, code,
             and instructor notes.
           </p>
@@ -326,8 +241,7 @@ export default function Curriculum() {
         <div className="container-content">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-14">
             <div className="min-w-0">
-              <span className="role-pill">{capstone.label}</span>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+              <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
                 {capstone.title}
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
@@ -338,38 +252,30 @@ export default function Curriculum() {
                 <h3 className="font-display text-lg font-extrabold tracking-tight text-heading">
                   Materials
                 </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {capstone.materials.map((item) => (
-                    <li
-                      key={item}
-                      className="inline-flex max-w-full items-center rounded-md border border-line bg-surface px-2.5 py-0.5 text-xs font-medium leading-5 text-ink"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink">
+                  {capstone.materials.join(' · ')}
+                </p>
               </div>
 
               <div className="mt-7">
-                <Agenda items={capstone.agenda} tone="wash" />
+                <Agenda items={capstone.agenda} />
               </div>
             </div>
 
             <div className="min-w-0">
-              <figure className="photo-frame print:hidden">
-                <div className="relative overflow-hidden rounded-[6px] bg-wash px-4 py-5 sm:px-6">
-                  <span
-                    aria-hidden="true"
-                    className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
-                  />
-                  <WeekArt
-                    art="capstone"
-                    className="relative mx-auto h-auto w-full max-w-[340px] text-brand-slate dark:text-brand-teal"
-                  />
-                </div>
+              <figure className="print:hidden">
+                <img
+                  src={photos.michelleLaughing.src}
+                  alt={photos.michelleLaughing.alt}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-xl object-cover"
+                />
+                <figcaption className="mt-2 text-sm text-ink">
+                  Michelle during a build session.
+                </figcaption>
               </figure>
 
-              <PitchFrame tone="surface" level={3} />
+              <PitchFrame level={3} />
             </div>
           </div>
         </div>
@@ -382,7 +288,7 @@ export default function Curriculum() {
             <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
               Bring this workshop to your school.
             </h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
               We are looking for mentors and school partners to run these sessions.
             </p>
           </div>

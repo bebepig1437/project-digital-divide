@@ -6,8 +6,7 @@ import Seo from '../components/Seo'
 import { seo, siteUrl } from '../lib/seo'
 import { posts, getPost, formatDate } from '../lib/posts'
 
-const backLink =
-  'link-accent inline-flex items-center gap-1.5 text-sm'
+const backLink = 'link-more'
 
 function MarkdownImage({ src, alt, title }) {
   return (
@@ -46,7 +45,7 @@ export default function NewsletterPost() {
           <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
             Post not found
           </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">
             This post may have moved, or the link may be old.
           </p>
           <Link to="/newsletter" className="btn-secondary mt-8">
@@ -87,14 +86,10 @@ export default function NewsletterPost() {
 
         <header className="mt-8 border-b border-line pb-8">
           <div className="flex flex-wrap items-center gap-3">
-            <time dateTime={post.date} className="text-xs text-muted sm:text-[13px]">
+            <time dateTime={post.date} className="text-sm text-muted">
               {formatDate(post.date)}
             </time>
-            {post.status && (
-              <span className={`status-tag ${post.status === 'Collected' ? 'status-done' : 'status-open'}`}>
-                {post.status}
-              </span>
-            )}
+            {post.status ? <span className="text-sm font-medium text-ink">{post.status}</span> : null}
           </div>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
             {post.title}
@@ -103,8 +98,12 @@ export default function NewsletterPost() {
         </header>
 
         {post.image && !coverInBody && (
-          <figure className="photo-frame mt-9">
-            <img src={post.image} alt={post.imageAlt || post.title} className="aspect-[3/2]" />
+          <figure className="mt-9">
+            <img
+              src={post.image}
+              alt={post.imageAlt || post.title}
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
           </figure>
         )}
 
@@ -120,7 +119,7 @@ export default function NewsletterPost() {
           </Link>
           {nextPost && (
             <Link to={`/newsletter/${nextPost.slug}`} className="group max-w-xs text-left sm:text-right">
-              <span className="block text-xs text-muted">Read next</span>
+              <span className="block text-sm text-muted">Read next</span>
               <span className="mt-1 block font-display text-base font-extrabold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal">
                 {nextPost.title}
               </span>

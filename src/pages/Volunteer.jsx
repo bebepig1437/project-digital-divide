@@ -15,7 +15,7 @@ const roles = [
 const linkClass =
   'link-accent [overflow-wrap:anywhere]'
 
-const pillBase =
+const optionBase =
   'inline-flex items-center rounded-lg border px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.97] motion-reduce:transform-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand-slate peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface dark:peer-focus-visible:ring-brand-teal'
 
 export default function Volunteer() {
@@ -63,27 +63,23 @@ export default function Volunteer() {
 
       <section className="container-content grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div>
-          <figure className="photo-frame">
+          <figure>
             <img
               src="/photos/michelle-laughing.jpg"
               alt="Michelle laughing beside an open laptop during a build session"
               loading="lazy"
-              className="aspect-[4/3]"
+              className="aspect-[4/3] w-full rounded-xl object-cover"
             />
           </figure>
 
           <h2 className="mt-10 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl sm:leading-[1.1]">
             Where you can help
           </h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {roles.map((r) => (
-              <li key={r.label}>
-                <span className="role-pill px-3.5 py-1.5 text-sm">{r.label}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 text-base font-medium leading-relaxed text-ink">
+            {roles.map((r) => r.label).join(' · ')}
+          </p>
 
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-ink">
             Most help happens on the bench or at a workshop: testing laptops, setting them up, and
             showing students how to do the same. Outreach and website help keep each batch moving from
             pickup to a student's desk.
@@ -91,32 +87,28 @@ export default function Volunteer() {
 
           <div className="mt-8 border-t border-line pt-6">
             <h3 className="text-base font-extrabold tracking-tight text-heading">Other ways to help</h3>
-            <p className="mt-2 max-w-md text-base leading-relaxed text-muted">
-              Just want to donate a device or request one for a student?{' '}
+            <p className="mt-2 max-w-md text-base leading-relaxed text-ink">
+              Just want to donate a device or request one for a student? Use the{' '}
               <Link to="/donate#contact" className={linkClass}>
-                Use the contact form
-              </Link>
-              . Or email{' '}
+                contact form
+              </Link>{' '}
+              or email{' '}
               <a href={`mailto:${site.email}`} className={linkClass}>
                 {site.email}
               </a>
               .
             </p>
-            <Link
-              to="/donate#contact"
-              className="link-accent mt-4 inline-flex items-center gap-1.5 text-sm font-semibold"
-            >
-              Donate or request a laptop
-            </Link>
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           {status === 'success' ? (
-            <div className="rounded-xl border border-line bg-surface p-8 sm:p-10">
+            <div>
               <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
-              <h2 className="mt-4 text-2xl font-extrabold leading-[1.1] sm:text-3xl sm:leading-[1.1]">Thanks — we got it.</h2>
-              <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
+              <h2 className="mt-4 text-2xl font-extrabold leading-[1.1] sm:text-3xl sm:leading-[1.1]">
+                Thanks — we got it.
+              </h2>
+              <p className="mt-3 max-w-sm text-base leading-relaxed text-ink">
                 One of us will email you back soon.
               </p>
               <button type="button" onClick={() => setStatus('idle')} className="btn-secondary mt-6">
@@ -125,10 +117,7 @@ export default function Volunteer() {
               </button>
             </div>
           ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="grid gap-5 rounded-xl border border-line bg-surface p-6 sm:p-8"
-            >
+            <form onSubmit={handleSubmit} className="grid gap-5">
               {/* Honeypot: hidden from people, catches bots */}
               <input
                 type="text"
@@ -238,7 +227,7 @@ export default function Volunteer() {
                         />
                         <span
                           className={[
-                            pillBase,
+                            optionBase,
                             active
                               ? 'border-brand-slate bg-brand-slate text-white dark:border-brand-teal dark:bg-brand-teal dark:text-[#0E1A1F]'
                               : 'border-line bg-canvas text-ink hover:border-heading/30 hover:text-heading dark:hover:border-heading/40',
@@ -250,7 +239,7 @@ export default function Volunteer() {
                     )
                   })}
                 </div>
-                <p className="mt-2.5 text-sm text-muted" aria-live="polite">
+                <p className="mt-2.5 text-sm leading-relaxed text-ink" aria-live="polite">
                   {selectedRole
                     ? selectedRole.hint
                     : 'Pick the one that fits best. You can change your mind later.'}
@@ -272,11 +261,11 @@ export default function Volunteer() {
 
               {status === 'error' && (
                 <p aria-live="polite" className="text-sm text-red-700 dark:text-red-400">
-                  Something went wrong. Please try again, or email us at {site.email}.
+                  Something went wrong. Please try again.
                 </p>
               )}
 
-              <p className="text-xs leading-relaxed text-muted">
+              <p className="text-sm leading-relaxed text-ink">
                 Under 18? We'll email your parent or guardian a waiver before your first shift.
               </p>
 

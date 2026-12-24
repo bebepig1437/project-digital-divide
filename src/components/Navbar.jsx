@@ -8,7 +8,9 @@ import ThemeToggle from './ThemeToggle'
 const links = [
   { to: '/about', label: 'About' },
   { to: '/numbers', label: 'Numbers' },
+  { to: '/curriculum', label: 'Curriculum' },
   { to: '/newsletter', label: 'Newsletter' },
+  { to: '/volunteer', label: 'Volunteer' },
   { to: '/donate', label: 'Donate' },
 ]
 
@@ -52,7 +54,7 @@ export default function Navbar() {
               to={l.to}
               className={({ isActive }) =>
                 [
-                  'px-3 py-2 text-sm transition-colors duration-150',
+                  'px-2.5 py-2 text-sm transition-colors duration-150 xl:px-3',
                   isActive ? navActive : 'font-medium text-ink hover:text-heading',
                 ].join(' ')
               }
@@ -62,8 +64,8 @@ export default function Navbar() {
           ))}
           <span className="ml-2 flex items-center gap-1.5">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <Link to="/volunteer" className="btn-primary px-4 py-2">
-              Volunteer
+            <Link to="/donate#contact" className="btn-primary px-4 py-2">
+              Request a laptop
             </Link>
           </span>
         </div>
@@ -102,8 +104,8 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <Link to="/volunteer" className="btn-primary mt-3 w-full">
-              Volunteer
+            <Link to="/donate#contact" className="btn-primary mt-3 w-full">
+              Request a laptop
             </Link>
           </div>
         </div>

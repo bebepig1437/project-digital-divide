@@ -54,11 +54,6 @@ export const photos = {
     alt: 'Joshua working on a Dell laptop at a table during a build session',
     caption: 'Joshua testing a Dell Latitude during a build session.',
   },
-  joshuaCoffee: {
-    src: '/photos/joshua-coffee-break.jpg',
-    alt: 'Joshua holding a mug during a break at the build table',
-    caption: 'A coffee break at the build table.',
-  },
   josephStacks: {
     src: '/photos/joseph-with-stacks.jpg',
     alt: 'Joseph kneeling beside stacks of Dell Latitude 3130 laptops',
@@ -70,6 +65,3 @@ export const photos = {
     caption: 'Resting on a stack of laptops at the end of a build session.',
   },
 }
-
-// About page strip: one candid shot of each lead, framed as bench photos.
-export const aboutGallery = [photos.michelleLaptops, photos.joshuaCoffee, photos.josephStacks]

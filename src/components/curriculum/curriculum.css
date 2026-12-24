@@ -1,10 +1,3 @@
-/* Breadboard-hole dot texture for the hero and spot-art cards. */
-.curriculum-dots {
-  background-image: radial-gradient(var(--border) 1.25px, transparent 1.35px);
-  background-size: 14px 14px;
-  background-position: 0 0;
-}
-
 /* Dashed wire that links the LED nodes down the overview signal path. */
 .curriculum-wire {
   background-image: repeating-linear-gradient(
@@ -74,8 +67,6 @@
     --focus: #2d556e;
     --btn-bg: #2d556e;
     --btn-text: #ffffff;
-    --pill-bg: #ffffff;
-    --pill-text: #14191c;
     color-scheme: light;
     color: var(--text-muted);
     background: #ffffff;
@@ -108,8 +99,7 @@
     margin-top: 18pt;
   }
 
-  .curriculum-page .curriculum-dots,
-  .curriculum-page .photo-frame {
+  .curriculum-page figure.print\:hidden {
     display: none !important;
   }
 
@@ -149,18 +139,13 @@
     widows: 3;
   }
 
-  /* Hero facts */
-  .curriculum-page dl > div {
-    padding: 7pt 9pt !important;
+  /* Safety rules: text only */
+  .curriculum-page #safety ul {
+    gap: 0 18pt !important;
   }
 
-  .curriculum-page dl dd {
-    font-size: 16pt !important;
-  }
-
-  /* Safety cards: text only, one card per row on narrow paper */
   .curriculum-page #safety ul > li {
-    padding: 8pt 10pt !important;
+    padding: 6pt 0 !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -212,7 +197,7 @@
     grid-column: 3 !important;
   }
 
-  .curriculum-page #overview > div > p:last-child {
+  .curriculum-page #overview > div > div p {
     margin-top: 7pt !important;
   }
 
@@ -308,20 +293,9 @@
   .curriculum-page .week-panel ol > li,
   .curriculum-page .week-panel article,
   .curriculum-page .week-panel .pitch-frame,
-  .curriculum-page .week-panel [class*="rounded-xl"],
-  .curriculum-page #capstone [class*="rounded-xl"] {
+  .curriculum-page #capstone .pitch-frame {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .curriculum-page .week-panel [class*="rounded-xl"][class*="bg-wash"],
-  .curriculum-page #capstone [class*="rounded-xl"][class*="bg-wash"] {
-    background: #ffffff !important;
-    padding: 8pt 10pt !important;
-  }
-
-  .curriculum-page .week-panel article {
-    padding: 8pt 10pt !important;
   }
 
   .curriculum-page .agenda-bar {

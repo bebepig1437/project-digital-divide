@@ -2,7 +2,7 @@
 title: Welcome to Project Digital Divide
 date: 2026-06-13
 status: First batch
-excerpt: How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started cleaning them up and getting them to local students.
+excerpt: How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started cleaning them up and getting them ready for local students.
 image: /bench-joshua.jpg
 imageAlt: Joshua testing laptops at the bench
 ---
@@ -15,7 +15,7 @@ The gap between those two facts is a logistics problem, not a technology problem
 
 After four months of emails, follow-ups, and discussions, Alvin ISD's technology department donated 100 retired laptops. The machines are Dell Latitude 3130s, an education model from the early 2020s. They arrived with chargers, in solid physical condition, and already decommissioned from the district asset system.
 
-District technology departments receive countless vague requests for free equipment. What moved this from ignored to approved was specificity: a clear plan for what happens to the hardware, an accounting of where each device goes, and a clear answer to what the district gets out of it. The machines get used by local students instead of sitting in storage, and the district can point to concrete community impact.
+District technology departments receive countless vague requests for free equipment. What moved this from ignored to approved was specificity: a clear plan for what happens to the hardware, an accounting of where each device goes, and a clear answer to what the district gets out of it. The machines will get used by local students instead of sitting in storage, and the district can point to concrete community impact.
 
 ![Three team members loading a box of Dell Latitude 3130 laptops into the back of a car](/photos/alvin-pickup-loading.jpg "Loading the first batch of Dell Latitude 3130s.")
 
@@ -33,11 +33,11 @@ The Dell Latitude 3130 runs an Intel Pentium Silver processor with 4GB of single
 
 ## Three ways we reach students
 
-We are testing three placement models in parallel:
+We plan to place laptops through three routes in parallel:
 
 - **Build It, Keep It:** Three-hour weekend workshops where students open the case, inspect the components, boot from a USB drive, and configure the software themselves under our supervision.
-- **Direct donation through school partners:** Handing batches of finished laptops to school counselors and social workers who route them directly to students who cannot attend weekend sessions.
-- **Community lending libraries:** Placing devices on two-week rotating loans at community centers and libraries to serve multiple families over the school year.
+- **Counselor referrals:** Handing batches of finished laptops to school counselors and social workers who route them directly to students who cannot attend weekend sessions.
+- **Community lending:** Placing devices on two-week rotating loans at community centers and libraries to serve multiple families over the school year.
 
 ## Building a repeatable dataset
 

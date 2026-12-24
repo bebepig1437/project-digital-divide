@@ -3,10 +3,9 @@ import WeekDot from './WeekDot'
 import WeekPanel from './WeekPanel'
 
 const tabBase =
-  'group flex w-auto shrink-0 snap-start items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition duration-150 active:scale-[0.98] motion-reduce:transform-none lg:w-full lg:gap-3.5 lg:px-4 lg:py-3'
-const tabActive = 'border-brand-slate bg-surface dark:border-brand-teal'
-const tabIdle =
-  'border-line bg-wash hover:border-heading/25 hover:bg-surface dark:hover:border-heading/30'
+  'group flex w-auto shrink-0 snap-start items-center gap-3 border-b-2 px-2 py-2.5 text-left transition-colors duration-150 active:scale-[0.98] motion-reduce:transform-none lg:w-full lg:gap-3.5 lg:border-b-0 lg:border-l-2 lg:px-3 lg:py-3'
+const tabActive = 'border-brand-slate text-heading dark:border-brand-teal'
+const tabIdle = 'border-line text-ink hover:border-heading/40 hover:text-heading'
 
 const pad = (number) => String(number).padStart(2, '0')
 
@@ -62,13 +61,13 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
   }
 
   return (
-    <div className="week-explorer lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-8">
+    <div className="week-explorer lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-10">
       <div
         ref={listRef}
         role="tablist"
         aria-label="Choose a workshop week"
         aria-orientation={isDesktop ? 'vertical' : 'horizontal'}
-        className="week-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 print:hidden lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-2.5 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
+        className="week-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 print:hidden lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
       >
         {weeks.map((week) => {
           const isActive = week.number === activeWeek
@@ -103,15 +102,8 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
               </span>
               <span className="min-w-0">
                 <span
-                  className={`hidden text-[10.5px] font-semibold leading-none lg:block ${
-                    isActive ? 'text-heading' : 'text-ink'
-                  }`}
-                >
-                  Week {week.number}
-                </span>
-                <span
-                  className={`block whitespace-nowrap font-display text-sm font-extrabold leading-tight tracking-tight lg:mt-1 lg:whitespace-normal ${
-                    isActive ? 'text-heading' : 'text-ink'
+                  className={`block whitespace-nowrap text-base font-extrabold leading-tight tracking-tight lg:whitespace-normal ${
+                    isActive ? 'text-heading' : 'text-ink group-hover:text-heading'
                   }`}
                 >
                   {week.title}
@@ -133,7 +125,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
               aria-labelledby={`week-tab-${week.number}`}
               hidden={!isActive}
               tabIndex={0}
-              className="week-panel min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-line bg-surface focus-visible:outline-offset-4"
+              className="week-panel min-w-0 scroll-mt-24 focus-visible:outline-offset-4"
             >
               <WeekPanel
                 week={week}

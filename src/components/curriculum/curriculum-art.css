@@ -1,22 +1,10 @@
-/* Curriculum illustrations: token fills + calm motion, scoped under .ca- classes. */
+/* Curriculum icons and mission art: token fills + calm motion, scoped under .ca- classes. */
 
 .ca-fill-surface {
   fill: var(--surface);
 }
 .ca-fill-wash {
   fill: var(--bg-alt);
-}
-.ca-fill-canvas {
-  fill: var(--bg);
-}
-.ca-fill-line {
-  fill: var(--border);
-}
-.ca-fill-heading {
-  fill: var(--text);
-}
-.ca-fill-muted {
-  fill: var(--text-subtle);
 }
 /* Brand accents follow the slate-in-light / teal-in-dark pairing used by buttons. */
 .ca-fill-accent {
@@ -59,41 +47,11 @@
 .ca-stroke-brown {
   stroke: #8a5a3c;
 }
-.ca-hole {
-  fill: var(--text-subtle);
-  opacity: 0.45;
-}
 
-.ca-hero-art,
-.ca-week-art,
 .ca-safety-icon,
 .ca-mission-art {
   display: block;
   overflow: visible;
-}
-
-/* Hero traffic light: one LED lit at a time, slow. */
-.ca-hero-led {
-  animation: ca-led-traffic 4.8s ease-in-out infinite;
-}
-.ca-hero-led--yellow {
-  animation-delay: -1.6s;
-}
-.ca-hero-led--green {
-  animation-delay: -3.2s;
-}
-@keyframes ca-led-traffic {
-  0%,
-  28% {
-    opacity: 1;
-  }
-  36%,
-  94% {
-    opacity: 0.26;
-  }
-  100% {
-    opacity: 1;
-  }
 }
 
 /* Single target LEDs */
@@ -110,17 +68,6 @@
   }
   50% {
     opacity: 0.55;
-  }
-}
-
-/* Tripwire beam */
-.ca-beam {
-  stroke-dasharray: 7 6;
-  animation: ca-beam 4s linear infinite;
-}
-@keyframes ca-beam {
-  to {
-    stroke-dashoffset: -26;
   }
 }
 
@@ -156,9 +103,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ca-hero-led,
   .ca-target,
-  .ca-beam,
   .ca-wave,
   .ca-glow {
     animation: none;

@@ -14,15 +14,15 @@ export const contributors = [
     role: 'Klein ISD Outreach Lead',
     contribution:
       'Helped arrange the donation of 100 Lenovo 500e Gen 3 Chromebooks from Klein ISD and helped coordinate the pickup.',
-    photo: '/team/evelyn.jpg',
+    photo: '/team/evelyn-headshot.jpg',
     link: null,
   },
   {
     name: 'Rico de Leon',
     role: 'Parent volunteer',
     contribution:
-      'Manager of Point of Care at Texas Children’s Hospital with over 25 years of clinical laboratory experience. He hosts our meetings and is the parent of Joshua de Leon.',
-    photo: '/team/rico.webp',
+      "Joshua's dad. He hosts our meetings and manages Point of Care at Texas Children's Hospital.",
+    photo: '/team/rico-straight.jpg',
     link: null,
   },
 ]

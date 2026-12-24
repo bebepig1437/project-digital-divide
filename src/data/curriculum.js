@@ -1,15 +1,3 @@
-export const curriculumMeta = {
-  weeksCount: 8,
-  minutes: 60,
-  format: '8 weekly workshops, 60 minutes each, designed for pairs (1 Arduino Uno kit per 2 students).',
-  facts: [
-    { value: '8', label: 'weekly workshops' },
-    { value: '60 min', label: 'each session' },
-    { value: '2', label: 'students per kit' },
-    { value: '1', label: 'Arduino Uno kit per pair' },
-  ],
-}
-
 export const safetyRules = [
   {
     id: 'usb',
@@ -1013,7 +1001,7 @@ export const pitchFrame = [
 export const pitchNote = 'Run live demo, or present backup video if a wiring issue occurs.'
 
 export const capstone = {
-  label: 'Capstone · Week 12',
+  label: 'Demo Day · Finale',
   title: 'Demo Day & Arcade Showcase',
   minutes: 90,
   coreConcept: 'Live demos, open play, awards',

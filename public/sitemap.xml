@@ -41,17 +41,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.projectdigitaldivide.org/newsletter/second-build-session</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.projectdigitaldivide.org/newsletter/introducing-project-digital-divide</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.projectdigitaldivide.org/newsletter/welcome</loc>
+    <loc>https://www.projectdigitaldivide.org/newsletter/alvin-isd-100-laptops</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

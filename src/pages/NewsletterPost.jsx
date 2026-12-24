@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ArrowLeft } from 'lucide-react'
 import Seo from '../components/Seo'
+import NewsletterStory from '../components/NewsletterStory'
 import { seo, siteUrl } from '../lib/seo'
 import { posts, getPost, formatDate } from '../lib/posts'
 
@@ -56,6 +57,7 @@ export default function NewsletterPost() {
     )
   }
 
+  const isStory = post.layout === 'story'
   const imageUrl = post.image ? `${siteUrl}${post.image}` : `${siteUrl}/logo.webp`
   // If the article body already leads with the cover photo, skip the duplicate.
   const coverInBody = Boolean(post.image && post.content.includes(post.image))
@@ -79,7 +81,9 @@ export default function NewsletterPost() {
         card="summary_large_image"
       />
 
-      <article className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+      <article
+        className={`mx-auto w-full px-5 py-12 sm:px-8 sm:py-16 ${isStory ? 'max-w-4xl' : 'max-w-3xl'}`}
+      >
         <Link to="/newsletter" className={backLink}>
           <ArrowLeft size={14} aria-hidden="true" /> All posts
         </Link>
@@ -101,17 +105,23 @@ export default function NewsletterPost() {
           <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{post.excerpt}</p>
         </header>
 
-        {post.image && !coverInBody && (
-          <figure className="photo-frame mt-9">
-            <img src={post.image} alt={post.imageAlt || post.title} className="aspect-[3/2]" />
-          </figure>
-        )}
+        {isStory ? (
+          <NewsletterStory post={post} />
+        ) : (
+          <>
+            {post.image && !coverInBody && (
+              <figure className="photo-frame mt-9">
+                <img src={post.image} alt={post.imageAlt || post.title} className="aspect-[3/2]" />
+              </figure>
+            )}
 
-        <div className="prose-pdd mt-10">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-            {post.content}
-          </ReactMarkdown>
-        </div>
+            <div className="prose-pdd mt-10">
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+                {post.content}
+              </ReactMarkdown>
+            </div>
+          </>
+        )}
 
         <footer className="mt-14 flex flex-wrap items-start justify-between gap-6 border-t border-line pt-6">
           <Link to="/newsletter" className={backLink}>

@@ -310,7 +310,8 @@
     @apply my-5 text-ink;
   }
 
-  .prose-pdd a {
+  .prose-pdd a,
+  .story-copy a {
     @apply font-medium text-heading underline decoration-brand-teal decoration-2 underline-offset-4
       transition-colors hover:decoration-brand-slate dark:hover:decoration-brand-cyan;
   }
@@ -370,6 +371,11 @@
   .prose-pdd figure img,
   .prose-pdd img {
     @apply w-full rounded-[6px] object-cover;
+  }
+
+  /* Story layout for newsletter posts: bigger, darker copy. */
+  .story-copy {
+    @apply text-lg leading-[1.65] text-heading sm:text-xl;
   }
 
   /* Perched hero birds: sit on the headline perch points. */

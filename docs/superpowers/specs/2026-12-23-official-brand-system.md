@@ -195,11 +195,13 @@ unchanged class names `canvas` (`--bg`), `wash` (`--bg-alt`), `surface`, `headin
 | "Partner school staff route finished laptops to the students who need them most." | "School counselors match finished laptops with students who need one." | `src/components/WhatWeDo.jsx`; `src/content/posts/klein-isd-pickup.md` bullet |
 | "Good laptops, back in students' hands." / "From pickup to a student's desk" | "Old school laptops, back in use." / "How a laptop gets to a student" | `src/pages/Home.jsx`; `src/components/WhatWeDo.jsx` |
 
-The Klein markdown caption "Outside the Klein ISD warehouse after the pickup, December 2026." is
-unchanged. The Newsletter page intro and `src/lib/seo.js` newsletter description still say "What we
-picked up, what we fixed, and what we learned." / "Notes from the bench on pickups..." because they
-were not in the copy swaps; they are left for a future copy pass. No facts, numbers, statuses, or
-dates changed.
+The Klein markdown caption "Outside the Klein ISD warehouse after the pickup, December 2026." was left
+unchanged in this pass; on December 24, 2026 (`ac21077`) it became "Klein ISD warehouse, December
+2026." along with other caption trims. The Newsletter page intro and `src/lib/seo.js` newsletter
+description then still said "What we picked up, what we fixed, and what we learned." / "Notes from the
+bench on pickups..."; `ac21077` aligned them with the Home wording ("Updates from our pickups, fixes,
+and build sessions. Written by the three of us in Pearland." / "Updates on laptop pickups, repairs,
+and placing devices with Houston-area students."). No facts, numbers, statuses, or dates changed.
 
 ## 7. Out of scope: flyers and social graphics
 
@@ -233,8 +235,11 @@ website itself never uses the print-only `#1A5C75 -> #46C0A9` gradient.
 
 ## 9. Caveats and open items
 
-- `#66727A` captions on `--bg-alt` (`#F2F2EE`) measure 4.40:1, just under 4.5:1 AA; captions and
-  small labels sit on surface or canvas, not on wash bands.
+- `#66727A` on `--bg-alt` (`#F2F2EE`) measured 4.40:1 in this pass (just under 4.5:1 AA). Resolved
+  December 24, 2026 in `ac21077` without changing the tokens: text on `bg-wash` uses `text-ink` or
+  `text-heading` (light `#F2F2EE`: 6.82:1 body `#4A555C`, 15.78:1 heading `#14191C`; dark `#122026`:
+  7.79:1 body `#A3B4BC`, 15.22:1 heading `#F2F5F7`), and `--text-subtle` stays on surface, canvas, and
+  photo-frame mats.
 - Code blocks, dates, and counters render Inter per "Inter everywhere".
 - The wordmark drops to 14px below 360px to avoid wrapping; header and footer wordmark stay 700 per
   the brief's "bold".

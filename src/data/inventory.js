@@ -45,7 +45,6 @@ export const inventoryCards = [
     retail: { value: 14000 },
     photo: '/photos/laptop-stacks.jpg',
     photoAlt: 'Stacks of Dell Latitude 3130 laptops on the floor with one open and booting',
-    photoCaption: 'Stacks of Dell Latitude 3130s during a build session.',
   },
   {
     id: 'lenovo-500e',
@@ -58,7 +57,6 @@ export const inventoryCards = [
     retail: { value: 10000 },
     photo: '/news/klein-pickup-3.jpg',
     photoAlt: 'Stacks of Lenovo 500e Gen 3 Chromebooks and chargers in the car trunk',
-    photoCaption: 'Picked up from Klein ISD in December 2026.',
   },
   {
     id: 'chargers',
@@ -71,7 +69,6 @@ export const inventoryCards = [
     retail: { value: 3000 },
     photo: '/photos/chargers.jpg',
     photoAlt: 'A box of Lenovo 45W USB-C chargers and cables in the trunk after the Klein ISD pickup',
-    photoCaption: 'Lenovo 45W USB-C chargers and cables in the trunk after the Klein ISD pickup.',
   },
 ]
 

@@ -71,9 +71,6 @@ export default function Numbers() {
                       loading="lazy"
                       className="aspect-[4/3] w-full rounded-xl object-cover"
                     />
-                    <figcaption className="mt-2 text-sm leading-snug text-ink lg:min-h-[2.5rem]">
-                      {card.photoCaption}
-                    </figcaption>
                   </figure>
                 ) : null}
 
@@ -200,9 +197,6 @@ export default function Numbers() {
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
               />
-              <figcaption className="mt-2 text-sm leading-snug text-ink">
-                {photos.alvinHandTruck.caption}
-              </figcaption>
             </figure>
           </div>
 

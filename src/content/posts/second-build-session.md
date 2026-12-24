@@ -11,9 +11,7 @@ At our second build session for Project Digital Divide, we spent five hours from
 
 All 100 Dell Latitude 3130s are now cleaned, de-stickered, and checked. We also finished our operating system benchmarking, wrapping up the boot-time and idle memory tests we started in October so we can lock in our operating system of choice.
 
-Now we are shifting toward getting these machines to students. Currently, we are building a management system to track serial numbers, hardware status, and assignments before our first distribution. The attached photos from the session show the stacks of ten laptops we lined up, plus how awake we were by 8:00 PM.
-
-Next we are getting these machines ready for students. Currently, we are building a management system to track serial numbers, hardware status, and assignments before our first distribution. The attached photos show our completed laptops as well as a status check on the team by 8:00 PM.
+Next we are getting these machines ready for students. Currently, we are building a management system to track serial numbers, hardware status, and assignments before our first distribution. The attached photos from the session show the stacks of ten laptops we lined up, our completed laptops, and how awake we were by 8:00 PM.
 
 ![Michelle holding two cleaned Dell Latitude 3130 laptops, with more stacked on a table behind her](/photos/michelle-holding-laptops.jpg)
 

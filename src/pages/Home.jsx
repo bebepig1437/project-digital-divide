@@ -48,9 +48,6 @@ export default function Home() {
               height="531"
               className="aspect-[3/2] w-full rounded-xl object-cover"
             />
-            <figcaption className="mt-2 text-sm text-ink">
-              Chromebooks and chargers in the trunk after the Klein ISD pickup.
-            </figcaption>
           </figure>
         </div>
       </section>

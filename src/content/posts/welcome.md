@@ -2,7 +2,7 @@
 title: Welcome to our newsletter
 date: 2026-06-13
 status: First batch
-excerpt: News from Project Digital Divide: laptop pickups, build sessions, and getting devices to students. More posts to come.
+excerpt: News from Project Digital Divide: laptop pickups, build sessions, and getting devices ready for students. More posts to come.
 image: /bench-joshua.jpg
 imageAlt: Joshua testing laptops at the bench
 ---

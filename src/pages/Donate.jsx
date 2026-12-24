@@ -122,9 +122,6 @@ export default function Donate() {
             loading="lazy"
             className="aspect-[2/1] w-full rounded-xl object-cover"
           />
-          <figcaption className="mt-2 text-sm text-ink">
-            Dell Latitude 3130s from the first Alvin ISD pickup.
-          </figcaption>
         </figure>
       </section>
 

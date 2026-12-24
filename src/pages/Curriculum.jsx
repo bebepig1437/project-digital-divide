@@ -102,9 +102,6 @@ export default function Curriculum() {
                 height="533"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
               />
-              <figcaption className="mt-2 text-sm text-ink">
-                Stacks of Dell Latitude 3130s during a build session.
-              </figcaption>
             </figure>
           </div>
         </div>
@@ -270,9 +267,6 @@ export default function Curriculum() {
                   loading="lazy"
                   className="aspect-[4/3] w-full rounded-xl object-cover"
                 />
-                <figcaption className="mt-2 text-sm text-ink">
-                  Michelle during a build session.
-                </figcaption>
               </figure>
 
               <PitchFrame level={3} />

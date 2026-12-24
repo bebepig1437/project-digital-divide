@@ -45,9 +45,6 @@ export default function WhatWeDo() {
               loading="lazy"
               className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_40%]"
             />
-            <figcaption className="mt-2 text-sm text-ink">
-              Joshua testing a Dell Latitude during a build session.
-            </figcaption>
           </figure>
         </div>
 

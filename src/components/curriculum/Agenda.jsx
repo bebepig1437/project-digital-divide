@@ -1,6 +1,6 @@
 const SEGMENT_TONES = [
-  'bg-brand-navy dark:bg-brand-accent',
-  'bg-brand-accent dark:bg-brand-accentSoft',
+  'bg-brand-slate dark:bg-brand-teal',
+  'bg-brand-mid dark:bg-brand-cyan',
   'bg-heading/50',
   'bg-heading/25',
 ]
@@ -12,8 +12,8 @@ export default function Agenda({ items }) {
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h4 className="font-display text-lg font-bold tracking-tight text-heading">Agenda</h4>
-        <span className="font-mono text-xs text-muted">{total} minutes</span>
+        <h4 className="font-display text-lg font-extrabold tracking-tight text-heading">Agenda</h4>
+        <span className="text-xs font-medium text-muted">{total} minutes</span>
       </div>
 
       <div
@@ -41,7 +41,7 @@ export default function Agenda({ items }) {
                 aria-hidden="true"
                 className={`mt-[5px] h-2 w-2 flex-none rounded-full ${SEGMENT_TONES[i % SEGMENT_TONES.length]}`}
               />
-              <span className="font-mono text-xs font-semibold leading-5 text-heading">
+              <span className="text-xs font-semibold leading-5 text-heading">
                 {item.minutes} min
               </span>
             </span>

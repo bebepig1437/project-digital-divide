@@ -43,7 +43,7 @@ export default function NewsletterPost() {
       <>
         <Seo {...seo.notFound} noindex />
         <section className="mx-auto w-full max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
-          <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
             Post not found
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
@@ -87,7 +87,7 @@ export default function NewsletterPost() {
 
         <header className="mt-8 border-b border-line pb-8">
           <div className="flex flex-wrap items-center gap-3">
-            <time dateTime={post.date} className="font-mono text-xs text-muted sm:text-[13px]">
+            <time dateTime={post.date} className="text-xs text-muted sm:text-[13px]">
               {formatDate(post.date)}
             </time>
             {post.status && (
@@ -96,7 +96,7 @@ export default function NewsletterPost() {
               </span>
             )}
           </div>
-          <h1 className="mt-4 text-4xl font-extrabold leading-[1.0] tracking-[-0.03em] text-heading sm:text-6xl">
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{post.excerpt}</p>
@@ -121,8 +121,8 @@ export default function NewsletterPost() {
           </Link>
           {nextPost && (
             <Link to={`/newsletter/${nextPost.slug}`} className="group max-w-xs text-left sm:text-right">
-              <span className="block font-mono text-xs text-muted">Read next</span>
-              <span className="mt-1 block font-display text-base font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-navy dark:group-hover:text-brand-accent">
+              <span className="block text-xs text-muted">Read next</span>
+              <span className="mt-1 block font-display text-base font-extrabold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal">
                 {nextPost.title}
               </span>
             </Link>

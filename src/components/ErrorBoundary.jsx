@@ -23,9 +23,9 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-canvas p-6 text-heading">
-          <div className="w-full max-w-md rounded-[10px] border border-line bg-surface p-8">
-            <AlertTriangle size={24} className="text-brand-navy dark:text-brand-accent" />
-            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-heading">
+          <div className="w-full max-w-md rounded-xl border border-line bg-surface p-8">
+            <AlertTriangle size={24} className="text-brand-slate dark:text-brand-teal" />
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-tight text-heading">
               Something went wrong
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -34,7 +34,7 @@ export default class ErrorBoundary extends React.Component {
             </p>
 
             {import.meta.env.DEV && this.state.error && (
-              <div className="mt-4 max-h-32 overflow-auto rounded-lg border border-line bg-wash p-3 text-left font-mono text-xs text-ink">
+              <div className="mt-4 max-h-32 overflow-auto rounded-lg border border-line bg-wash p-3 text-left text-xs text-ink">
                 {this.state.error.toString()}
               </div>
             )}

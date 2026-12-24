@@ -2,19 +2,18 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import useTheme from '../hooks/useTheme'
+import BrandMark from './BrandMark'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
-  { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
-  { to: '/curriculum', label: 'Curriculum' },
-  { to: '/newsletter', label: 'Newsletter' },
   { to: '/numbers', label: 'Numbers' },
+  { to: '/newsletter', label: 'Newsletter' },
   { to: '/donate', label: 'Donate' },
 ]
 
 const navActive =
-  'font-semibold text-heading underline decoration-brand-accent decoration-2 underline-offset-[7px]'
+  'font-semibold text-heading underline decoration-brand-teal decoration-2 underline-offset-[7px]'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -39,10 +38,9 @@ export default function Navbar() {
       ].join(' ')}
     >
       <nav className="container-content flex h-16 items-center justify-between md:h-[72px]" aria-label="Main">
-        <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
-          <img src="/PDD2048light.jpg" alt="" className="h-8 w-8 rounded-[8px] object-cover md:h-9 md:w-9 dark:hidden" />
-          <img src="/PDD2048dark.jpeg" alt="" className="hidden h-8 w-8 rounded-[8px] object-cover md:h-9 md:w-9 dark:block" />
-          <span className="font-display text-[15px] font-bold leading-none tracking-tight text-heading sm:text-lg">
+        <Link to="/" className="flex min-w-0 items-center gap-1.5 transition-opacity hover:opacity-80 sm:gap-2.5">
+          <BrandMark className="h-8 w-9 sm:h-9 sm:w-10" />
+          <span className="whitespace-nowrap font-display text-base font-bold leading-none tracking-tight text-brand-slate max-[359px]:text-sm dark:text-heading sm:text-[17px]">
             Project Digital Divide
           </span>
         </Link>
@@ -52,7 +50,6 @@ export default function Navbar() {
             <NavLink
               key={l.to}
               to={l.to}
-              end={l.to === '/'}
               className={({ isActive }) =>
                 [
                   'px-3 py-2 text-sm transition-colors duration-150',
@@ -93,12 +90,11 @@ export default function Navbar() {
               <NavLink
                 key={l.to}
                 to={l.to}
-                end={l.to === '/'}
                 className={({ isActive }) =>
                   [
                     'px-1 py-2.5 font-display text-lg font-semibold tracking-tight transition-colors duration-150',
                     isActive
-                      ? 'text-heading underline decoration-brand-accent decoration-2 underline-offset-4'
+                      ? 'text-heading underline decoration-brand-teal decoration-2 underline-offset-4'
                       : 'text-ink hover:text-heading',
                   ].join(' ')
                 }

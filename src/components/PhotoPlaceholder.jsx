@@ -12,7 +12,7 @@ export default function PhotoPlaceholder({ label = 'Photo', className = '', roun
       ].join(' ')}
     >
       <ImageIcon size={24} strokeWidth={1.5} />
-      <span className="px-3 text-center font-mono text-xs">{label}</span>
+      <span className="px-3 text-center text-xs font-medium">{label}</span>
     </div>
   )
 }

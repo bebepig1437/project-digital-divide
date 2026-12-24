@@ -1,35 +1,35 @@
 /* Curriculum illustrations: token fills + calm motion, scoped under .ca- classes. */
 
 .ca-fill-surface {
-  fill: rgb(var(--c-surface));
+  fill: var(--surface);
 }
 .ca-fill-wash {
-  fill: rgb(var(--c-wash));
+  fill: var(--bg-alt);
 }
 .ca-fill-canvas {
-  fill: rgb(var(--c-canvas));
+  fill: var(--bg);
 }
 .ca-fill-line {
-  fill: rgb(var(--c-line));
+  fill: var(--border);
 }
 .ca-fill-heading {
-  fill: rgb(var(--c-heading));
+  fill: var(--text);
 }
 .ca-fill-muted {
-  fill: rgb(var(--c-muted));
+  fill: var(--text-subtle);
 }
-/* Brand accents follow the navy-in-light / accent-in-dark pairing used by buttons. */
+/* Brand accents follow the slate-in-light / teal-in-dark pairing used by buttons. */
 .ca-fill-accent {
-  fill: rgb(var(--c-focus));
+  fill: var(--focus);
 }
 .ca-stroke-accent {
-  stroke: rgb(var(--c-focus));
+  stroke: var(--focus);
 }
 .ca-fill-soft {
-  fill: rgb(var(--c-line));
+  fill: var(--border);
 }
 .ca-stroke-soft {
-  stroke: rgb(var(--c-line));
+  stroke: var(--border);
 }
 .ca-fill-white {
   fill: #ffffff;
@@ -60,7 +60,7 @@
   stroke: #8a5a3c;
 }
 .ca-hole {
-  fill: rgb(var(--c-muted));
+  fill: var(--text-subtle);
   opacity: 0.45;
 }
 

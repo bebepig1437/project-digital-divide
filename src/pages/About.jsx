@@ -19,7 +19,7 @@ export default function About() {
       <Seo {...seo.about} />
 
       <section className="container-content pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <h1 className="max-w-4xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+        <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
           Three students, one bench, two districts.
         </h1>
         <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
@@ -44,7 +44,7 @@ export default function About() {
       <section className="border-y border-line bg-wash py-16 sm:py-20" aria-label="First-meeting video">
         <div className="container-content grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
           <div>
-            <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
               First meeting, 2026.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
@@ -75,12 +75,12 @@ export default function About() {
                 <source src="/media/first-meeting.mp4" type="video/mp4" />
               </video>
               {!playing && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-[#0E1B1F]/25">
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-[#0E1A1F]/25">
                   <button
                     type="button"
                     onClick={() => videoRef.current?.play()}
                     aria-label="Play the first meeting video"
-                    className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-navy text-white shadow-lg transition duration-150 hover:bg-brand-navyDeep active:scale-95 motion-reduce:transform-none dark:bg-brand-accent dark:text-[#0E1B1F] dark:hover:bg-brand-accentSoft"
+                    className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-slate text-white shadow-lg transition duration-150 hover:bg-brand-slate-hover active:scale-95 motion-reduce:transform-none dark:bg-brand-teal dark:text-[#0E1A1F] dark:hover:bg-brand-cyan"
                   >
                     <Play size={26} className="ml-1" aria-hidden="true" />
                   </button>

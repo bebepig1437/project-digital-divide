@@ -48,7 +48,7 @@ function SignalNode({ lit = false, onWash = false }) {
       <span
         className={[
           'h-2.5 w-2.5 rounded-full transition-colors duration-150',
-          lit ? 'bg-brand-accent' : 'bg-line group-hover:bg-brand-accent/75',
+          lit ? 'bg-brand-teal' : 'bg-line group-hover:bg-brand-teal/75',
         ].join(' ')}
       />
     </span>
@@ -95,7 +95,7 @@ export default function Curriculum() {
         <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
             <div className="min-w-0">
-              <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+              <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
                 Eight weeks, one Arduino, built in pairs.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
@@ -112,14 +112,14 @@ export default function Curriculum() {
                     aria-hidden="true"
                     className="curriculum-dots pointer-events-none absolute inset-0 opacity-60"
                   />
-                  <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-navy dark:text-brand-accent" />
+                  <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-slate dark:text-brand-teal" />
                 </div>
                 <figcaption>One Arduino Uno per pair. USB power only.</figcaption>
               </figure>
             </div>
           </div>
 
-          <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-[10px] border border-line bg-surface sm:grid-cols-4">
+          <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface sm:grid-cols-4">
             {curriculumMeta.facts.map((fact, i) => (
               <div
                 key={fact.label}
@@ -129,7 +129,7 @@ export default function Curriculum() {
                 ].join(' ')}
               >
                 <dt className="text-[13px] leading-snug text-muted">{fact.label}</dt>
-                <dd className="font-display text-2xl font-extrabold leading-none tracking-tight text-heading sm:text-3xl">
+                <dd className="font-display text-2xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-3xl sm:leading-[1.08]">
                   {fact.value}
                 </dd>
               </div>
@@ -145,7 +145,7 @@ export default function Curriculum() {
               >
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-brand-accent transition-transform duration-150 group-hover:scale-125 motion-reduce:transform-none"
+                  className="h-1.5 w-1.5 rounded-full bg-brand-teal transition-transform duration-150 group-hover:scale-125 motion-reduce:transform-none"
                 />
                 {link.label}
               </a>
@@ -157,7 +157,7 @@ export default function Curriculum() {
       {/* Safety rules */}
       <section id="safety" className="scroll-mt-24 border-y border-line bg-wash py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Four rules before you plug in
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
@@ -168,7 +168,7 @@ export default function Curriculum() {
             {safetyRules.map((rule) => (
               <li
                 key={rule.id}
-                className="flex gap-4 rounded-[10px] border border-line bg-surface p-5 sm:p-6"
+                className="flex gap-4 rounded-xl border border-line bg-surface p-5 sm:p-6"
               >
                 <span
                   aria-hidden="true"
@@ -176,11 +176,11 @@ export default function Curriculum() {
                 >
                   <SafetyIcon
                     name={rule.id}
-                    className="h-8 w-8 text-brand-navy dark:text-brand-accent"
+                    className="h-8 w-8 text-brand-slate dark:text-brand-teal"
                   />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-heading">
+                  <h3 className="font-display text-xl font-extrabold leading-snug tracking-tight text-heading">
                     {rule.title}
                   </h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{rule.detail}</p>
@@ -194,7 +194,7 @@ export default function Curriculum() {
       {/* Eight-week overview: signal path */}
       <section id="overview" className="scroll-mt-24 py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Eight weeks at a glance
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
@@ -202,7 +202,7 @@ export default function Curriculum() {
             pairs.
           </p>
 
-          <div className="mt-8 rounded-[10px] border border-line bg-surface p-1.5 sm:p-2">
+          <div className="mt-8 rounded-xl border border-line bg-surface p-1.5 sm:p-2">
             <ol className="relative list-none p-0">
               {weeks.map((week) => {
                 const isActive = activeWeek === week.number
@@ -224,7 +224,7 @@ export default function Curriculum() {
                         <SignalNode lit={isActive} onWash={isActive} />
                         <span
                           className={[
-                            'font-display text-2xl font-extrabold leading-none tabular-nums transition-colors duration-150 sm:text-3xl',
+                            'font-display text-2xl font-extrabold leading-[1.08] tabular-nums transition-colors duration-150 sm:text-3xl sm:leading-[1.08]',
                             isActive
                               ? 'text-heading'
                               : 'text-muted/70 group-hover:text-heading',
@@ -235,7 +235,7 @@ export default function Curriculum() {
                       </span>
 
                       <span className="min-w-0">
-                        <span className="block font-display text-lg font-bold leading-snug tracking-tight text-heading sm:text-xl">
+                        <span className="block font-display text-lg font-extrabold leading-snug tracking-tight text-heading sm:text-xl">
                           {week.title}
                         </span>
                         <span className={`${overviewLabel} mt-2`}>Core concept</span>
@@ -265,14 +265,14 @@ export default function Curriculum() {
 
                   <span className="relative z-20 flex flex-col items-center gap-1.5 lg:flex-row lg:gap-3">
                     <SignalNode lit onWash />
-                    <span className="font-display text-2xl font-extrabold leading-none tabular-nums text-heading sm:text-3xl">
+                    <span className="font-display text-2xl font-extrabold leading-[1.08] tabular-nums text-heading sm:text-3xl sm:leading-[1.08]">
                       12
                     </span>
                   </span>
 
                   <span className="min-w-0">
                     <span className="role-pill">Capstone</span>
-                    <span className="mt-1.5 block font-display text-lg font-bold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-navy sm:text-xl dark:group-hover:text-brand-accent">
+                    <span className="mt-1.5 block font-display text-lg font-extrabold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate sm:text-xl dark:group-hover:text-brand-teal">
                       {capstone.title}
                     </span>
                     <span className={`${overviewLabel} mt-2`}>Core concept</span>
@@ -300,7 +300,7 @@ export default function Curriculum() {
       {/* Week explorer */}
       <section id="weeks" className="scroll-mt-24 border-t border-line py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Inside each workshop
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
@@ -323,7 +323,7 @@ export default function Curriculum() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-14">
             <div className="min-w-0">
               <span className="role-pill">{capstone.label}</span>
-              <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
                 {capstone.title}
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
@@ -331,7 +331,7 @@ export default function Curriculum() {
               </p>
 
               <div className="mt-7">
-                <h3 className="font-display text-lg font-bold tracking-tight text-heading">
+                <h3 className="font-display text-lg font-extrabold tracking-tight text-heading">
                   Materials
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -364,7 +364,7 @@ export default function Curriculum() {
                   />
                   <WeekArt
                     art="capstone"
-                    className="relative mx-auto h-auto w-full max-w-[340px] text-brand-navy dark:text-brand-accent"
+                    className="relative mx-auto h-auto w-full max-w-[340px] text-brand-slate dark:text-brand-teal"
                   />
                 </div>
                 <figcaption>
@@ -383,7 +383,7 @@ export default function Curriculum() {
       <section className="border-t border-line py-14 sm:py-16">
         <div className="container-content flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
               Bring this workshop to your school.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">

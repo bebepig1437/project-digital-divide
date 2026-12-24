@@ -6,7 +6,7 @@
 export const photos = {
   kleinWarehouse: {
     src: '/news/klein-pickup-1.jpg',
-    alt: 'Four people holding laptops outside the Klein ISD warehouse',
+    alt: 'The team outside the Klein ISD warehouse with the new Chromebooks.',
     caption: 'Outside the Klein ISD warehouse after the pickup, December 2026.',
   },
   kleinCar: {

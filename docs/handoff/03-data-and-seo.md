@@ -23,15 +23,15 @@ To add a post: create the md file, put photos in `public/news/` or `public/photo
 
 Current posts:
 
-- `klein-isd-pickup.md` ("Our Second Batch: Klein ISD", 2026-12-20, Collected). Cover: `/news/klein-pickup-1.jpg` (the warehouse photo; the body embeds pickup-1, pickup-2, pickup-3).
-- `welcome.md` ("Welcome to Project Digital Divide", 2026-06-13, First batch). Cover: `/bench-joshua.jpg`; body includes `/photos/alvin-pickup-hand-truck.jpg` along with alvin-pickup-loading, michelle-holding-laptops, and laptop-stacks.
+- `klein-isd-pickup.md` ("Our Second Batch: Klein ISD", 2026-12-20, Collected). Cover: `/news/klein-pickup-1.jpg` (the warehouse photo; the body embeds pickup-1, pickup-2, pickup-3). `imageAlt` and the pickup-1 markdown alt are "The team outside the Klein ISD warehouse with the new Chromebooks." (the markdown title/caption stays "Outside the Klein ISD warehouse after the pickup, December 2026."); the body bullet reads "**Counselor referrals:** School counselors match finished laptops with students who need one."
+- `welcome.md` ("Welcome to Project Digital Divide", 2026-06-13, First batch). Cover: `/bench-joshua.jpg`; body includes `/photos/alvin-pickup-hand-truck.jpg` along with alvin-pickup-loading, michelle-holding-laptops, and laptop-stacks. The excerpt ends "...set up a hardware bench, and started cleaning them up and getting them to local students."
 
 ### 7.2 Inventory, bench, and value data (`src/data/inventory.js`)
 
 All facts about the 400 collected items and the bench live here. Values are estimates from resale and retail checks, not appraisals.
 
 - `inventoryUpdated = 'December 23, 2026'` (shown on the Numbers header).
-- `inventoryTotals = { items: 400, laptops: 200, chargers: 200, districts: 2, usedValue: 9500, retailValue: 27000 }`. Used on the Numbers summary, the totals line under the cards, the accordion, and the Home impact bar (items, laptops, districts).
+- `inventoryTotals = { items: 400, laptops: 200, chargers: 200, districts: 2, usedValue: 9500, retailValue: 27000 }`. Used on the Numbers summary, the totals line under the cards, the accordion, and the Home impact bar (items, laptops, districts — three items, no `$12`).
 - `valueTotals`: two entries (`used`, `retail`) with `id`, `name`, `basis`, `value`. Shown inside the "How we estimated these values" accordion on Numbers.
 - `inventoryCards`: three cards for the Numbers page. Each has `id`, `name`, `district`, `count`, `status`, `specs` (array of short strings), `used: { value, each }`, `retail: { value, each }`, `photo` (public path or `null`), `photoAlt`, `photoCaption`.
   - `dell-3130` - Dell Latitude 3130, Alvin ISD, 100, Collected, specs `['Intel Pentium Silver', '4 GB RAM', '128 GB SSD']`, used `{ value: 4000, each: '$40 each' }`, retail `{ value: 14000, each: '$140 each' }`, photo `/photos/laptop-stacks.jpg` ("Stacks of Dell Latitude 3130s during a build session.").
@@ -41,14 +41,14 @@ All facts about the 400 collected items and the bench live here. Values are esti
 - `basisNote`: "Both totals are the low end of each estimate. The used figure is what the gear would realistically bring in cash. The retail figure is what it would cost to replace every item new and sealed. These are estimates, not appraisals."
 - `valueNotes`: three explanation blocks (eBay fees and shipping, charger resale, grant and in-kind value). They still quote market price bands; those are explanation, not card totals. They live inside the accordion only.
 - `batches`: two entries (Alvin ISD, Klein ISD) with `logo`, `logoWidth`, `logoHeight`, `model`, `detail`, `status`, `date`. Used by Numbers "Where it came from". Logos render with `logoWidth`/`logoHeight` as `width`/`height` attributes so the dark-mode plate is sized before load (Alvin ISD 256x256, Klein ISD 240x178).
-- `pilotStatus = { laptopUnitCost: 12, devicesDeployed: 'In progress', workshopsRun: 'In progress' }`. The Home impact bar shows `$${pilotStatus.laptopUnitCost}`; the Numbers summary shows `devicesDeployed` with `compact: true`.
+- `pilotStatus = { laptopUnitCost: 12, devicesDeployed: 'In progress', workshopsRun: 'In progress' }`. The official brand pass removed the `$12` stat from the Home impact bar (Home no longer imports `pilotStatus`); `laptopUnitCost: 12` stays in the data, unchanged, until the team confirms the valuation sheet. The Numbers summary shows `devicesDeployed` with `compact: true`.
 
 Removed in the clean workshop pass: `chargerCodeNote` (the `24SOL9b` warehouse sticker note) and `inventoryItems` (the old four-row table). `inventoryCards` is now the single per-model source.
 
 Rules:
 
 - `inventoryCards` `used.value` must add up to `inventoryTotals.usedValue` (now 4,000 + 4,500 + 1,000 = 9,500) and `retail.value` must add up to `inventoryTotals.retailValue` (14,000 + 10,000 + 3,000 = 27,000). Each `each` equals `value / count` ($40/$45/$5 used; $140/$100/$15 retail). There is a comment at the top of `inventory.js` with these sums. When the team gives new numbers, change card rows and totals together and check the Numbers page and Home impact bar.
-- The published totals ($9,500 used, $27,000 retail) and the $12 unit cost are pending team confirmation against the separate valuation chat (see the open items in `HANDOFF.md` and chapter 5). Do not change them until the team says which sheet to stand behind.
+- The published totals ($9,500 used, $27,000 retail) and the $12 unit cost are pending team confirmation against the separate valuation chat (see the open items in `HANDOFF.md` and chapter 5). Home no longer renders `$12`; it was dropped as a bare stat because real unit costs fluctuate once batteries and SSDs are counted. Do not change the data until the team says which sheet to stand behind.
 - `batches` in `inventory.js` and `partners` in `src/data/contributors.js` both describe the districts (Numbers uses `batches`; About's WiderCircle uses `partners`). Keep both in sync.
 - Do not mark a batch "Collected" until the pickup actually happened.
 - Only list OSes and bench checks the team has actually written about. Do not add a new OS to `bench.operatingSystems` without a real bench note or photo to back it ("ChromeOS Flex", for example, was suggested in review but is not verified; the data says ChromeOS).
@@ -76,7 +76,7 @@ All facts and copy for `/curriculum` live here. Inline SVG art lives in `src/com
 - `weeks` (8): each has `number`, `slug`, `title`, `art`, `minutes` (60), `coreConcept`, `takeaway`, `bigIdea`, `materials` (chip strings), optional `materialsNote`, `agenda` (items with `minutes`, `title`, `detail`; the visible agenda totals 60 per week), `steps` (`text`, optional `code: { label, source }`), optional `tracks`, optional `missionCards` (Week 7: four with `id`, `name`, `art`, `concept`, `objective`), optional `extras`, `pitchFrame` flag, and `watchOuts` (instructor notes). Titles: 1 Blink & Secret Signals; 2 Two-Player Trivia Lockout Buzzer; 3 Spy Laser Tripwire Alarm; 4 Secret Knock Vault Gate; 5 Alien Light Theremin & Retro Sound FX; 6 Arcade Reflex: Stop the Light; 7 Guided Remix Hackathon Sprint; 8 Demo Day Planning & Prep.
 - `pitchFrame` (four fill-in-the-blank lines; bracketed parts render as inline highlights) and `pitchNote` (the live-demo or backup-video note).
 - `capstone`: `label` `'Capstone · Week 12'`, `title` `'Demo Day & Arcade Showcase'`, `minutes: 90`, `coreConcept`, `takeaway`, `bigIdea`, `materials`, `agenda` (four items totaling 90 minutes), and `pitchFrame: true`.
-- Rules: keep only real curriculum facts; do not invent weeks, materials, timings, or awards. `Agenda` computes and displays the total minutes from `agenda`; `CodeBlock` copies the `source` string verbatim and renders it as plain monospace text (keep Arduino code in plain template literals). Week `art` values must match a key in `CurriculumArt.jsx` (`blink`, `buzzer`, `tripwire`, `vault`, `theremin`, `arcade`, `remix`, `demo`, plus `capstone` for the capstone figure); mission `art` values are `desk-guardian`, `secret-vault`, `reflex-duel`, and `study-timer`.
+- Rules: keep only real curriculum facts; do not invent weeks, materials, timings, or awards. `Agenda` computes and displays the total minutes from `agenda`; `CodeBlock` copies the `source` string verbatim and renders it as plain code text in Inter (no monospace font is loaded; keep Arduino code in plain template literals). Week `art` values must match a key in `CurriculumArt.jsx` (`blink`, `buzzer`, `tripwire`, `vault`, `theremin`, `arcade`, `remix`, `demo`, plus `capstone` for the capstone figure); mission `art` values are `desk-guardian`, `secret-vault`, `reflex-duel`, and `study-timer`.
 
 ## 8. SEO and metadata
 
@@ -102,8 +102,8 @@ All facts and copy for `/curriculum` live here. Inline SVG art lives in `src/com
 | `/about` | About \| Project Digital Divide | Meet the three high schoolers behind Project Digital Divide in Pearland, Texas. We pick up retired laptops, fix them at our bench, and place them with students. |
 | `/curriculum` | Curriculum \| Project Digital Divide | The eight-week Arduino workshop curriculum from Project Digital Divide in Pearland, Texas. Pairs of students share one Arduino Uno kit and build a blinking signal, lockout buzzer, tripwire alarm, servo vault, light theremin, and reflex game in 60-minute sessions. |
 | `/newsletter` | Newsletter \| Project Digital Divide | Newsletter from Project Digital Divide in Pearland, Texas. Notes from the bench on pickups, repairs, and placing devices with Houston-area students. |
-| `/newsletter/klein-isd-pickup` | Our Second Batch: Klein ISD \| Project Digital Divide | We collected our second batch of retired school devices: 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers from Klein ISD. With the 100 Dell Latitude 3130s from Alvin ISD, we now work with two districts. |
-| `/newsletter/welcome` | Welcome to Project Digital Divide \| Project Digital Divide | How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started building a logistics bridge for local students. |
+| `/newsletter/klein-isd-pickup` | Our Second Batch: Klein ISD \| Project Digital Divide | We collected our second batch of retired school devices: 100 Lenovo 500e Gen 3 Chromebooks and 100 Lenovo 45W USB-C chargers from Klein ISD. With the 100 Dell Latitude 3130s from Alvin ISD, we now work with two districts. (Cover alt: "The team outside the Klein ISD warehouse with the new Chromebooks.") |
+| `/newsletter/welcome` | Welcome to Project Digital Divide \| Project Digital Divide | How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started cleaning them up and getting them to local students. |
 | `/numbers` | Numbers \| Project Digital Divide | Numbers behind Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, and what each model is worth. We also list the operating systems we test on the bench. |
 | `/volunteer` | Volunteer \| Project Digital Divide | Volunteer with Project Digital Divide in Pearland, Texas. Help test and set up retired laptops, mentor at workshops, or reach out to school districts. |
 | `/donate` | Donate \| Project Digital Divide | Chip in for parts, send supplies from our Amazon wishlist, or donate retired laptops to Project Digital Divide in Pearland, Texas. We fix devices up and place them with students at no cost. |
@@ -116,7 +116,7 @@ All facts and copy for `/curriculum` live here. Inline SVG art lives in `src/com
 - `index.html` carries the Home defaults for non-JavaScript crawlers and link previews (title, description, robots, canonical, Open Graph, Twitter).
 - Every managed static tag has `data-rh="true"`. `react-helmet-async` looks for that attribute when it updates head tags. Without it, Helmet adds a second set of tags next to the static ones. That was the real cause of mixed Google descriptions: every inner page had two descriptions and two canonicals, with the Home values first.
 - Do not remove `data-rh="true"` from those tags, and do not add new static SEO tags without it. Non-Helmet tags that should stay untouched (geo tags, keywords, favicon, fonts, JSON-LD, theme-color) do not carry the attribute.
-- `theme-color` is `#FAF9F6` (light) and `#0E1B1F` (dark); the inline pre-paint script swaps it with the theme.
+- `theme-color` is `#FAFAF8` (light) and `#0E1A1F` (dark); the inline pre-paint script swaps it with the theme. `index.html` loads only Inter (400-800) from Google Fonts.
 - When `Seo` renders, the static defaults are replaced by the page's own tags.
 
 ### 8.4 sitemap.xml, robots.txt, JSON-LD, Search Console

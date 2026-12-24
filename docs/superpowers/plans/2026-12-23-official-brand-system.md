@@ -117,12 +117,12 @@
 
 - [x] **Step 1:** Record the spec, plan, and handoff updates (this task).
 - [x] **Step 2:** Build and browser verification: `npm run build` exit 0 (1885 modules; CSS 59.22 kB, JS 534.79 kB; sitemap 9 URLs); 10 routes x 1440 / 390 x light / dark sweep passes (one h1, Inter, 800 weight, 1.08 / 1.1 leading, no overflow, no old copy, no console errors); Home light and dark computed tokens confirmed; About leader dialog and PhotoGallery viewer confirmed; header fit at 320 / 340 / 360 / 390 / 1024 px; screenshots viewed for Home (1440 light and dark, 390 light) and the About leader dialog (1440 light).
-- [x] **Step 3:** No commit or push (the user has not asked for one). The working tree stays on branch `freebuff/f75fe105224f98691afb4e93`; the integrator reruns `npm run build` after the final typography tweak and reviews the diff.
+- [x] **Step 3:** The integrator reruns `npm run build` after the final typography tweak and reviews the diff. On the user's follow-up request the pass was committed as `06e03b9` (`feat(design): apply the official brand system across the site`) and pushed to `origin/freebuff/f75fe105224f98691afb4e93`; not merged into `main` and not deployed.
 
 ---
 
 ## Execution notes
 
-- Executed on December 23, 2026 with six parallel swarm workers (Foundation, Chrome, Home, Inner pages, Components + content, Docs) on the working tree at base `9ca8696`. Each worker owned disjoint files; the integrator added the responsive `sm:leading-[1.08]` / `sm:leading-[1.1]` fixes after the browser check found that `sm:text-*` reset desktop line-height, then ran the build and browser checks.
-- Not checked: live domain in a browser, forms end to end, a screenshot pass of every inner page, and reduced-motion / reduced-transparency / high-contrast emulation for this pass (the CSS rules are unchanged from the prior pass and still present).
+- Executed on December 23, 2026 with six parallel swarm workers (Foundation, Chrome, Home, Inner pages, Components + content, Docs; the Docs slice ran after a runner restart) on the working tree at base `9ca8696`. Each worker owned disjoint files; the integrator added the responsive `sm:leading-[1.08]` / `sm:leading-[1.1]` fixes after the browser check found that `sm:text-*` reset desktop line-height, then ran the build and browser checks.
+- Not checked: live domain in a browser, forms end to end, a screenshot pass of every inner page (screenshots viewed cover Home, the About dialog, the Newsletter listing, Numbers, and the Curriculum weeks section), and reduced-motion / reduced-transparency / high-contrast emulation for this pass (the CSS rules are unchanged from the prior pass and still present).
 - Caveats recorded in the spec and handoff: `#66727A` on `--bg-alt` is 4.40:1 (keep captions on surface or canvas); code blocks render Inter; the wordmark drops to 14px below 360px; `$12` stays in `src/data/inventory.js` pending the valuation decision while Home no longer shows it.

@@ -5,9 +5,9 @@ copy concerns). This pass replaces the old "90% neutral, 10% color" neutral pale
 typefaces with one official system anchored to the bird logo, applies the 85 / 10 / 5 surface rule
 in both themes, trims the header, fixes the Home layout gaps, and swaps the six robotic copy lines.
 
-Status: implemented on the working branch `freebuff/f75fe105224f98691afb4e93` (base `9ca8696`) on
-December 23, 2026 and verified on the local dev server. Not committed and not deployed; the live
-site still serves the previous design. Plan: `docs/superpowers/plans/2026-12-23-official-brand-system.md`.
+Status: implemented on branch `freebuff/f75fe105224f98691afb4e93` (base `9ca8696`) on
+December 23, 2026, committed as `06e03b9`, pushed to `origin`, and verified on the local dev
+server. Not merged into `main` and not deployed; the live site still serves the previous design. Plan: `docs/superpowers/plans/2026-12-23-official-brand-system.md`.
 
 ## 1. Core brand colors
 
@@ -238,7 +238,7 @@ website itself never uses the print-only `#1A5C75 -> #46C0A9` gradient.
 - Code blocks, dates, and counters render Inter per "Inter everywhere".
 - The wordmark drops to 14px below 360px to avoid wrapping; header and footer wordmark stay 700 per
   the brief's "bold".
-- The pass is uncommitted on the working branch and not deployed. The valuation sheet ($12 $9,500 /
+- The pass is committed as `06e03b9` on branch `freebuff/f75fe105224f98691afb4e93` and pushed to `origin`, but not merged or deployed. The valuation sheet ($12 $9,500 /
   $27,000), HCB giving URL, three Numbers photos, Search Console indexing, and form env remain open
   in `HANDOFF.md`.
 

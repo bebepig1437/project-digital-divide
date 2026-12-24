@@ -51,7 +51,6 @@ export default function Donate() {
                 loading="lazy"
                 className="aspect-[4/3]"
               />
-              <figcaption>Dell Latitude 3130s from the first Alvin ISD pickup.</figcaption>
             </figure>
             <h2 className="mt-5 text-2xl font-extrabold leading-[1.1] tracking-tight">Chip in for parts</h2>
             <p className="mt-2 text-base leading-relaxed text-muted">

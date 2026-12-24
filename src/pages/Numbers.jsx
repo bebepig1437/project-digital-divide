@@ -85,7 +85,6 @@ export default function Numbers() {
                   ) : (
                     <ChargerArt className="aspect-[4/3] w-full" />
                   )}
-                  <figcaption>{card.photoCaption}</figcaption>
                 </figure>
 
                 <div className="flex flex-1 flex-col px-1.5 pb-2 pt-5">
@@ -253,7 +252,6 @@ export default function Numbers() {
                 loading="lazy"
                 className="aspect-[4/3]"
               />
-              <figcaption>{photos.alvinHandTruck.caption}</figcaption>
             </figure>
           </div>
 

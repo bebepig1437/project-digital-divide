@@ -41,7 +41,7 @@ export default function PhotoGallery({ photos }) {
               type="button"
               className="relative block w-full cursor-zoom-in rounded-[6px] text-left"
               aria-haspopup="dialog"
-              aria-label={`Enlarge photo: ${p.caption}`}
+              aria-label={`Enlarge photo: ${p.alt}`}
               onClick={(e) => openAt(i, e.currentTarget)}
             >
               <img
@@ -57,7 +57,6 @@ export default function PhotoGallery({ photos }) {
                 <Maximize2 size={14} />
               </span>
             </button>
-            <figcaption>{p.caption}</figcaption>
           </figure>
         ))}
       </div>
@@ -65,7 +64,7 @@ export default function PhotoGallery({ photos }) {
       <dialog
         ref={dialogRef}
         className="leader-dialog m-auto w-[calc(100%-2rem)] max-w-2xl p-0"
-        aria-labelledby="photo-dialog-caption"
+        aria-label={current ? current.alt : 'Photo viewer'}
         onClose={() => {
           setIndex(null)
           openerRef.current?.focus()
@@ -100,12 +99,6 @@ export default function PhotoGallery({ photos }) {
                 alt={current.alt}
                 className="mx-auto block max-h-[58dvh] w-auto max-w-full rounded-[6px] object-contain"
               />
-              <figcaption
-                id="photo-dialog-caption"
-                className="px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-muted"
-              >
-                {current.caption}
-              </figcaption>
             </figure>
 
             <div className="mt-3 flex items-center justify-between gap-3 px-1">

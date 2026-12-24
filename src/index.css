@@ -196,10 +196,6 @@
     @apply w-full rounded-[6px] object-cover;
   }
 
-  .photo-frame figcaption {
-    @apply px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-muted;
-  }
-
   /* About gallery: two candid photos lean 1 degree on wider screens and straighten on hover. */
   .tilt-l,
   .tilt-r {
@@ -374,10 +370,6 @@
   .prose-pdd figure img,
   .prose-pdd img {
     @apply w-full rounded-[6px] object-cover;
-  }
-
-  .prose-pdd figcaption {
-    @apply px-1.5 pb-1 pt-2.5 text-[13px] leading-snug text-muted;
   }
 
   /* Perched hero birds: sit on the headline perch points. */

@@ -114,7 +114,6 @@ export default function Curriculum() {
                   />
                   <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-slate dark:text-brand-teal" />
                 </div>
-                <figcaption>One Arduino Uno per pair.</figcaption>
               </figure>
             </div>
           </div>

@@ -33,7 +33,7 @@ export const valueTotals = [
 ]
 
 // Photo inventory cards for the Numbers page. `photo: null` means the team
-// still needs to shoot that photo; the page shows an honest placeholder.
+// still needs to shoot that photo; the page shows the `ChargerArt` bench drawing.
 export const inventoryCards = [
   {
     id: 'dell-3130',
@@ -46,7 +46,6 @@ export const inventoryCards = [
     retail: { value: 14000, each: '$140 each' },
     photo: '/photos/laptop-stacks.jpg',
     photoAlt: 'Stacks of Dell Latitude 3130 laptops on the floor with one open and booting',
-    photoCaption: 'Stacks of Dell Latitude 3130s during a build session.',
   },
   {
     id: 'lenovo-500e',
@@ -59,7 +58,6 @@ export const inventoryCards = [
     retail: { value: 10000, each: '$100 each' },
     photo: '/news/klein-pickup-3.jpg',
     photoAlt: 'Stacks of Lenovo 500e Gen 3 Chromebooks and chargers in the car trunk',
-    photoCaption: 'Picked up from Klein ISD in December 2026.',
   },
   {
     id: 'chargers',
@@ -72,12 +70,11 @@ export const inventoryCards = [
     retail: { value: 3000, each: '$15 each' },
     photo: null,
     photoAlt: 'Coiled Dell 65W and Lenovo 45W USB-C chargers',
-    photoCaption: 'Drawing of the coiled Dell 65W and Lenovo 45W USB-C chargers. Photo coming soon.',
   },
 ]
 
 // Bench facts from the build sessions. Only list OSes and checks the team
-// has actually written about (welcome post and bench photos).
+// has actually written about (intro post and bench photos).
 export const bench = {
   machine: 'Dell Latitude 3130',
   specs: ['Intel Pentium Silver', '4 GB single-channel RAM', '128 GB SSD'],

@@ -99,7 +99,6 @@ export default function Home() {
                   height="533"
                   className="aspect-[4/3] object-cover"
                 />
-                <figcaption>Klein ISD pickup, December 2026.</figcaption>
               </figure>
             </div>
           </div>

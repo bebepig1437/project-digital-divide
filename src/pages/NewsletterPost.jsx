@@ -9,11 +9,10 @@ import { posts, getPost, formatDate } from '../lib/posts'
 const backLink =
   'link-accent inline-flex items-center gap-1.5 text-sm'
 
-function MarkdownImage({ src, alt, title }) {
+function MarkdownImage({ src, alt }) {
   return (
     <figure>
-      <img src={src} alt={alt || ''} title={title || undefined} loading="lazy" />
-      {title && <figcaption>{title}</figcaption>}
+      <img src={src} alt={alt || ''} loading="lazy" />
     </figure>
   )
 }

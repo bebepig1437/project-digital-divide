@@ -41,5 +41,8 @@ export function formatDate(date) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date).trim())
   const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(date)
   if (isNaN(d)) return date
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  // ISO timestamps keep their UTC calendar date (the LinkedIn publish date) in every timezone.
+  const options = { year: 'numeric', month: 'long', day: 'numeric' }
+  if (!m) options.timeZone = 'UTC'
+  return d.toLocaleDateString('en-US', options)
 }

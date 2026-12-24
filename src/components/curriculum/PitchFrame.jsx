@@ -22,7 +22,7 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
   const lastIndex = pitchFrame.length - 1
 
   return (
-    <div className="mt-8 min-w-0">
+    <div className="pitch-frame mt-8 min-w-0">
       <Heading className="font-display text-lg font-extrabold tracking-tight text-heading">
         The 60-second pitch frame
       </Heading>

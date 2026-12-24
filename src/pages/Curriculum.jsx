@@ -33,15 +33,16 @@ const factCellBorders = [
 const overviewGrid =
   'grid-cols-[3.25rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1.05fr)_minmax(0,1fr)]'
 const overviewWire =
-  'curriculum-wire absolute bottom-0 left-[41px] top-0 z-10 w-0.5 lg:left-[25px]'
-const overviewLabel = 'mb-0.5 block text-[11px] font-semibold leading-none text-ink lg:hidden'
+  'curriculum-wire absolute bottom-0 left-[41px] top-0 z-10 w-0.5 lg:left-[25px] print:hidden'
+const overviewLabel =
+  'mb-0.5 block text-[11px] font-semibold leading-none text-ink lg:hidden print:hidden'
 
 function SignalNode({ lit = false, onWash = false }) {
   return (
     <span
       aria-hidden="true"
       className={[
-        'relative z-20 flex h-5 w-5 flex-none items-center justify-center rounded-full ring-4 transition-colors duration-150',
+        'relative z-20 flex h-5 w-5 flex-none items-center justify-center rounded-full ring-4 transition-colors duration-150 print:hidden',
         onWash ? 'ring-wash' : 'ring-surface group-hover:ring-wash',
       ].join(' ')}
     >
@@ -105,7 +106,7 @@ export default function Curriculum() {
               </p>
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0 print:hidden">
               <figure className="photo-frame">
                 <div className="relative overflow-hidden rounded-[6px] bg-wash px-4 py-5 sm:px-6 sm:py-7">
                   <span
@@ -136,7 +137,10 @@ export default function Curriculum() {
             ))}
           </dl>
 
-          <nav aria-label="On this page" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav
+            aria-label="On this page"
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden"
+          >
             {quickLinks.map((link) => (
               <a
                 key={link.href}
@@ -303,7 +307,7 @@ export default function Curriculum() {
           <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Inside each workshop
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px] print:hidden">
             Pick a week to see the big idea, materials, minute-by-minute agenda, build steps, code,
             and instructor notes.
           </p>
@@ -352,7 +356,7 @@ export default function Curriculum() {
             </div>
 
             <div className="min-w-0">
-              <figure className="photo-frame">
+              <figure className="photo-frame print:hidden">
                 <div className="relative overflow-hidden rounded-[6px] bg-wash px-4 py-5 sm:px-6">
                   <span
                     aria-hidden="true"
@@ -372,7 +376,7 @@ export default function Curriculum() {
       </section>
 
       {/* Closing */}
-      <section className="border-t border-line py-14 sm:py-16">
+      <section className="border-t border-line py-14 sm:py-16 print:hidden">
         <div className="container-content flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">

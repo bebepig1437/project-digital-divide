@@ -30,7 +30,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-2 text-xs font-semibold text-heading">
-                <WeekDot lit />
+                <WeekDot lit className="print:hidden" />
                 <span>Week {week.number}</span>
               </span>
               <span className="status-tag status-open">{week.minutes} minutes</span>
@@ -46,7 +46,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
             </p>
           </div>
 
-          <div className="photo-frame relative w-28 flex-none self-start sm:w-36 md:w-40">
+          <div className="photo-frame relative w-28 flex-none self-start print:hidden sm:w-36 md:w-40">
             <div className="relative overflow-hidden rounded-[6px] bg-wash px-2 py-3">
               <span
                 aria-hidden="true"
@@ -180,7 +180,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
                         {card.name}
                       </h5>
                     </div>
-                    <div className="w-16 flex-none sm:w-20">
+                    <div className="w-16 flex-none print:hidden sm:w-20">
                       <MissionArt
                         art={card.art}
                         className="h-auto w-full text-brand-slate dark:text-brand-teal"
@@ -228,7 +228,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
 
         <nav
           aria-label="Previous and next week"
-          className="mt-9 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-stretch sm:justify-between"
+          className="mt-9 flex flex-col gap-3 border-t border-line pt-6 print:hidden sm:flex-row sm:items-stretch sm:justify-between"
         >
           {prev ? (
             <button

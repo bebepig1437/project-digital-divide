@@ -62,13 +62,13 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
   }
 
   return (
-    <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-8">
+    <div className="week-explorer lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-8">
       <div
         ref={listRef}
         role="tablist"
         aria-label="Choose a workshop week"
         aria-orientation={isDesktop ? 'vertical' : 'horizontal'}
-        className="week-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-2.5 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
+        className="week-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 print:hidden lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-2.5 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
       >
         {weeks.map((week) => {
           const isActive = week.number === activeWeek

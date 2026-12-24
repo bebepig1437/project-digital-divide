@@ -46,7 +46,7 @@ export default function TeamGrid() {
   return (
     <section className="py-16 sm:py-24" aria-labelledby="team-heading">
       <div className="container-content">
-        <h2 id="team-heading" className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+        <h2 id="team-heading" className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
           Three leads, one bench.
         </h2>
 
@@ -54,7 +54,7 @@ export default function TeamGrid() {
           {roster.map((m) => (
             <article
               key={m.name}
-              className="group relative flex h-full flex-col rounded-[10px] border border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-md group-active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
+              className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:shadow-md group-active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
             >
               {m.photo ? (
                 <img
@@ -72,7 +72,7 @@ export default function TeamGrid() {
               )}
               <div className="flex flex-1 flex-col items-start px-1.5 pb-1 pt-4">
                 <span className="role-pill">{m.focus}</span>
-                <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight">{m.name}</h3>
+                <h3 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight">{m.name}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{m.hook}</p>
                 <span className="link-accent mt-auto pt-4 text-sm font-semibold">
                   Read more +
@@ -80,7 +80,7 @@ export default function TeamGrid() {
               </div>
               <button
                 type="button"
-                className="absolute inset-0 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 aria-haspopup="dialog"
                 aria-label={`Read more about ${m.name}`}
                 onClick={(e) => open(m, e.currentTarget)}
@@ -140,11 +140,10 @@ export default function TeamGrid() {
 
             <div className="p-5 sm:p-7">
               <span className="role-pill">{member.focus}</span>
-              <h2 id="leader-dialog-name" className="mt-3 text-3xl font-bold leading-tight tracking-tight">
+              <h2 id="leader-dialog-name" className="mt-3 text-3xl font-extrabold leading-[1.1] tracking-tight">
                 {member.name}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">{member.bio}</p>
-              <p className="mt-6 text-xs text-muted">Click outside or press Esc to close.</p>
             </div>
           </div>
         )}

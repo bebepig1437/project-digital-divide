@@ -39,9 +39,9 @@ export default function CodeBlock({ label, source }) {
   const copied = status === 'copied'
 
   return (
-    <figure className="mt-3 min-w-0 max-w-full overflow-hidden rounded-[10px] border border-line bg-heading text-canvas dark:bg-canvas dark:text-heading">
+    <figure className="mt-3 min-w-0 max-w-full overflow-hidden rounded-xl border border-line bg-heading text-canvas dark:bg-canvas dark:text-heading">
       <figcaption className="flex min-w-0 items-center justify-between gap-3 border-b border-canvas/15 px-4 dark:border-heading/15">
-        <span className="min-w-0 truncate py-2 font-mono text-[11px] font-medium text-canvas/70 dark:text-heading/65">
+        <span className="min-w-0 truncate py-2 text-[11px] font-medium text-canvas/70 dark:text-heading/65">
           {label}
         </span>
         <button
@@ -57,7 +57,7 @@ export default function CodeBlock({ label, source }) {
 
       <div className="max-w-full overflow-x-auto">
         <pre className="px-4 py-4 text-left">
-          <code className="block font-mono text-[12.5px] leading-relaxed sm:text-[13px]">
+          <code className="block text-[12.5px] leading-relaxed sm:text-[13px]">
             {source}
           </code>
         </pre>

@@ -5,10 +5,10 @@ import { seo } from '../lib/seo'
 import Reveal from '../components/Reveal'
 
 const hoverTitle =
-  'transition-colors duration-150 group-hover:text-brand-navy dark:group-hover:text-brand-accent'
+  'transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal'
 
 const readLink =
-  'link-accent inline-block text-sm font-semibold group-hover:decoration-brand-navy dark:group-hover:decoration-brand-accentSoft'
+  'link-accent inline-block text-sm font-semibold group-hover:decoration-brand-slate dark:group-hover:decoration-brand-cyan'
 
 function StatusTag({ status }) {
   if (!status) return null
@@ -24,11 +24,11 @@ export default function Newsletter() {
 
       <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
             Newsletter
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
-            What we picked up, what we fixed, and what we learned. Notes from the three of us in
+            Updates from our pickups, fixes, and build sessions. Written by the three of us in
             Pearland.
           </p>
         </div>
@@ -52,7 +52,6 @@ export default function Newsletter() {
                         alt={featured.imageAlt || featured.title}
                         className="aspect-[3/2]"
                       />
-                      <figcaption>{featured.imageAlt || featured.title}</figcaption>
                     </figure>
                   ) : null}
 
@@ -60,14 +59,14 @@ export default function Newsletter() {
                     <div className="flex flex-wrap items-center gap-3">
                       <time
                         dateTime={featured.date}
-                        className="font-mono text-xs text-muted sm:text-[13px]"
+                        className="text-xs text-muted sm:text-[13px]"
                       >
                         {formatDate(featured.date)}
                       </time>
                       <StatusTag status={featured.status} />
                     </div>
                     <h2
-                      className={`mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-heading sm:text-5xl ${hoverTitle}`}
+                      className={`mt-3 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-heading sm:text-5xl sm:leading-[1.1] ${hoverTitle}`}
                     >
                       {featured.title}
                     </h2>
@@ -82,7 +81,7 @@ export default function Newsletter() {
 
             {earlier.length > 0 && (
               <div className="mt-16 sm:mt-24">
-                <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl sm:leading-[1.1]">
                   Earlier posts
                 </h2>
                 <div className="mt-4">
@@ -105,14 +104,14 @@ export default function Newsletter() {
                             <div className="flex flex-wrap items-center gap-3">
                               <time
                                 dateTime={post.date}
-                                className="font-mono text-xs text-muted sm:text-[13px]"
+                                className="text-xs text-muted sm:text-[13px]"
                               >
                                 {formatDate(post.date)}
                               </time>
                               <StatusTag status={post.status} />
                             </div>
                             <h3
-                              className={`mt-2 font-display text-xl font-bold leading-tight tracking-tight text-heading sm:text-2xl ${hoverTitle}`}
+                              className={`mt-2 font-display text-xl font-extrabold leading-[1.1] tracking-tight text-heading sm:text-2xl sm:leading-[1.1] ${hoverTitle}`}
                             >
                               {post.title}
                             </h3>

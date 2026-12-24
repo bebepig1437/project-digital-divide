@@ -94,7 +94,7 @@ export default function PhotoGallery({ photos }) {
               <X size={18} aria-hidden="true" />
             </button>
 
-            <figure className="rounded-[10px] border border-line bg-surface p-2 sm:p-2.5">
+            <figure className="rounded-xl border border-line bg-surface p-2 sm:p-2.5">
               <img
                 src={current.src}
                 alt={current.alt}
@@ -118,7 +118,7 @@ export default function PhotoGallery({ photos }) {
                 <ChevronLeft size={16} aria-hidden="true" />
                 Previous
               </button>
-              <span aria-live="polite" className="font-mono text-xs text-muted">
+              <span aria-live="polite" className="text-xs font-medium text-muted">
                 {index + 1} / {photos.length}
               </span>
               <button

@@ -1,6 +1,6 @@
 // Neutral bench drawing for the USB-C chargers inventory card until the
 // team shoots the real flat-lay photo. Linework follows the focus token
-// (navy in light, accent in dark); no hex values and no animation.
+// (slate in light, teal in dark); no hex values and no animation.
 export default function ChargerArt({ className = '' }) {
   return (
     <svg
@@ -14,7 +14,7 @@ export default function ChargerArt({ className = '' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={[
-        'block w-full rounded-[6px] border border-line bg-wash text-brand-navy dark:text-brand-accent',
+        'block w-full rounded-[6px] border border-line bg-wash text-brand-slate dark:text-brand-teal',
         className,
       ].join(' ')}
     >
@@ -28,7 +28,7 @@ export default function ChargerArt({ className = '' }) {
         y="198"
         textAnchor="middle"
         stroke="none"
-        className="fill-current font-mono text-[13px] font-semibold"
+        className="fill-current text-[13px] font-semibold"
       >
         65W
       </text>
@@ -43,7 +43,7 @@ export default function ChargerArt({ className = '' }) {
         y="204"
         textAnchor="middle"
         stroke="none"
-        className="fill-current font-mono text-[13px] font-semibold"
+        className="fill-current text-[13px] font-semibold"
       >
         45W
       </text>

@@ -6,18 +6,18 @@
 export const photos = {
   kleinWarehouse: {
     src: '/news/klein-pickup-1.jpg',
-    alt: 'Four people holding laptops outside the Klein ISD warehouse',
-    caption: 'Outside the Klein ISD warehouse after the pickup, December 2026.',
+    alt: 'The team outside the Klein ISD warehouse with the new Chromebooks.',
+    caption: 'Klein ISD warehouse, December 2026.',
   },
   kleinCar: {
     src: '/news/klein-pickup-2.jpg',
     alt: 'The Project Digital Divide team with the loaded car after the Klein ISD pickup',
-    caption: 'The team with the loaded car after the Klein ISD pickup, December 2026.',
+    caption: 'Loaded car after the Klein ISD pickup, December 2026.',
   },
   kleinTrunk: {
     src: '/news/klein-pickup-3.jpg',
     alt: 'Stacks of Lenovo 500e Gen 3 Chromebooks and chargers in the car trunk',
-    caption: 'The trunk, packed with Chromebooks and chargers for the trip back.',
+    caption: 'Chromebooks and chargers in the trunk.',
   },
   alvinLoading: {
     src: '/photos/alvin-pickup-loading.jpg',
@@ -47,12 +47,12 @@ export const photos = {
   michelleLaughing: {
     src: '/photos/michelle-laughing.jpg',
     alt: 'Michelle laughing beside an open laptop during a build session',
-    caption: 'A lighter moment during a build session.',
+    caption: 'Michelle during a build session.',
   },
   joshuaWorking: {
     src: '/photos/joshua-working-laptop.jpg',
     alt: 'Joshua working on a Dell laptop at a table during a build session',
-    caption: 'Joshua working through one of the Dell Latitudes.',
+    caption: 'Joshua testing a Dell Latitude during a build session.',
   },
   joshuaCoffee: {
     src: '/photos/joshua-coffee-break.jpg',
@@ -67,7 +67,7 @@ export const photos = {
   asleepOnLaptops: {
     src: '/photos/asleep-on-laptops.jpg',
     alt: 'A team member resting their head on a stack of laptops at the table',
-    caption: 'The end of a long build session.',
+    caption: 'Resting on a stack of laptops at the end of a build session.',
   },
 }
 

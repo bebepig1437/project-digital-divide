@@ -2,7 +2,7 @@
 title: Welcome to Project Digital Divide
 date: 2026-06-13
 status: First batch
-excerpt: How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started building a logistics bridge for local students.
+excerpt: How three high schoolers in Pearland secured 100 retired laptops from Alvin ISD, set up a hardware bench, and started cleaning them up and getting them to local students.
 image: /bench-joshua.jpg
 imageAlt: Joshua testing laptops at the bench
 ---

@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <Seo {...seo.notFound} noindex />
       <section className="container-content py-24 sm:py-32">
-        <h1 className="max-w-2xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] text-heading sm:text-6xl">
+        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
           That page isn't here.
         </h1>
         <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">

@@ -7,7 +7,7 @@ import BirdPets from '../components/BirdPets/BirdPets.jsx'
 import StatGrid from '../components/StatGrid'
 import WhatWeDo from '../components/WhatWeDo'
 import { posts, formatDate } from '../lib/posts'
-import { inventoryTotals, pilotStatus } from '../data/inventory'
+import { inventoryTotals } from '../data/inventory'
 
 export default function Home() {
   const heroRef = useRef(null)
@@ -49,10 +49,6 @@ export default function Home() {
       value: inventoryTotals.districts.toLocaleString('en-US'),
       label: 'school districts',
     },
-    {
-      value: `$${pilotStatus.laptopUnitCost}`,
-      label: 'unit cost per laptop',
-    },
   ]
 
   const latestPosts = posts.slice(0, 2)
@@ -68,16 +64,16 @@ export default function Home() {
           landmarkRef={h1Ref}
           count={birdCount}
           seed={birdSeed}
-          className="pointer-events-none absolute inset-0 z-20 select-none text-brand-accent"
+          className="pointer-events-none absolute inset-0 z-20 select-none text-brand-teal"
         />
-        <div className="container-content relative z-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pt-20">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+        <div className="container-content relative z-10 pb-12 pt-12 sm:pb-14 sm:pt-16 lg:pt-20">
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10 xl:gap-12">
             <div>
               <h1
                 ref={h1Ref}
-                className="font-display text-[clamp(2.6rem,6.4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-heading"
+                className="font-display text-[clamp(2.5rem,5.2vw,4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-heading [text-wrap:wrap]"
               >
-                Good laptops, back in students&apos; hands.
+                Old school laptops, back in use.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
                 Three high schoolers in Pearland take laptops retired by school districts, set them up
@@ -101,11 +97,9 @@ export default function Home() {
                   alt="The Project Digital Divide team with the loaded car after the Klein ISD pickup"
                   width="800"
                   height="533"
-                  className="aspect-[3/2] object-cover"
+                  className="aspect-[4/3] object-cover"
                 />
-                <figcaption>
-                  The team with the loaded car after the Klein ISD pickup, December 2026.
-                </figcaption>
+                <figcaption>Klein ISD pickup, December 2026.</figcaption>
               </figure>
             </div>
           </div>
@@ -113,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* ---- 2. Impact bar (single stat block) ---- */}
-      <section className="pb-14 sm:pb-20" aria-label="Impact so far">
+      <section className="pb-12 sm:pb-16" aria-label="Impact so far">
         <div className="container-content">
           <StatGrid items={stats} />
         </div>
@@ -125,15 +119,10 @@ export default function Home() {
       {/* ---- 4. Latest 2 updates ---- */}
       <section className="py-16 sm:py-24">
         <div className="container-content">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
-                Latest from the newsletter
-              </h2>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-                Notes from the bench: what we picked up, what we fixed, and what we learned.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+              Latest from the newsletter
+            </h2>
             <Link
               to="/newsletter"
               className="link-accent inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
@@ -142,9 +131,12 @@ export default function Home() {
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">
+            Updates from our pickups, fixes, and build sessions.
+          </p>
 
           {latestPosts.length === 0 ? (
-            <p className="mt-8 rounded-[10px] border border-line bg-surface p-6 text-base text-muted">
+            <p className="mt-8 rounded-xl border border-line bg-surface p-6 text-base text-muted">
               No posts yet. Check back soon.
             </p>
           ) : (
@@ -163,12 +155,11 @@ export default function Home() {
                           loading="lazy"
                           className="aspect-[3/2]"
                         />
-                        <figcaption>{post.imageAlt || post.title}</figcaption>
                       </figure>
                     ) : null}
-                    <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-4">
+                    <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-6">
                       <div className="flex flex-wrap items-center gap-3">
-                        <time className="font-mono text-xs text-muted" dateTime={post.date}>
+                        <time className="text-xs text-muted" dateTime={post.date}>
                           {formatDate(post.date)}
                         </time>
                         {post.status ? (
@@ -179,13 +170,13 @@ export default function Home() {
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-navy dark:group-hover:text-brand-accent">
+                      <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-slate dark:group-hover:text-brand-teal">
                         {post.title}
                       </h3>
                       <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                         {post.excerpt}
                       </p>
-                      <span className="link-accent mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold group-hover:decoration-brand-navy dark:group-hover:decoration-brand-accentSoft">
+                      <span className="link-accent mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold group-hover:decoration-brand-slate dark:group-hover:decoration-brand-cyan">
                         Read the article
                         <ArrowRight
                           size={14}
@@ -203,31 +194,37 @@ export default function Home() {
       </section>
 
       {/* ---- 5. Compact action footer ---- */}
-      <section className="bg-brand-navy py-16 text-white sm:py-20">
+      <section className="bg-band py-16 text-band-text sm:py-20">
         <div className="container-content grid gap-5 md:grid-cols-2">
-          <div className="flex h-full flex-col items-start gap-4 rounded-[10px] border border-white/15 bg-white/[0.06] p-6 sm:p-8">
-            <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+          <div className="flex h-full flex-col items-start gap-4 rounded-xl border border-white/15 bg-white/[0.06] p-6 sm:p-8">
+            <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-band-text sm:text-3xl sm:leading-[1.1]">
               Join the bench.
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-white/80">
+            <p className="max-w-md text-base leading-relaxed text-band-muted">
               Test laptops, mentor at a workshop, or reach out to a school district. We will reply by
               email.
             </p>
-            <Link to="/volunteer" className="btn-primary mt-auto bg-white text-brand-navy hover:bg-[#F4F4F5] focus-visible:ring-brand-accent focus-visible:ring-offset-brand-navy dark:bg-white dark:text-brand-navy dark:hover:bg-[#F4F4F5]">
+            <Link
+              to="/volunteer"
+              className="btn-primary mt-auto bg-white text-brand-slate hover:bg-brand-cyan focus-visible:ring-brand-cyan focus-visible:ring-offset-[color:var(--band-dark-bg)] dark:bg-white dark:text-brand-slate dark:hover:bg-brand-cyan"
+            >
               Volunteer
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="flex h-full flex-col items-start gap-4 rounded-[10px] border border-white/15 bg-white/[0.06] p-6 sm:p-8">
-            <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+          <div className="flex h-full flex-col items-start gap-4 rounded-xl border border-white/15 bg-white/[0.06] p-6 sm:p-8">
+            <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-band-text sm:text-3xl sm:leading-[1.1]">
               Donate parts or request a laptop.
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-white/80">
+            <p className="max-w-md text-base leading-relaxed text-band-muted">
               Have spare chargers, parts, or retired laptops? Tell us what you have, or ask for a
               laptop for a student.
             </p>
-            <Link to="/donate" className="btn-secondary mt-auto border-white/35 bg-transparent text-white hover:border-white/70 hover:bg-white/10 focus-visible:ring-brand-accent focus-visible:ring-offset-brand-navy dark:bg-transparent dark:text-white dark:hover:border-white/70 dark:hover:bg-white/10">
+            <Link
+              to="/donate"
+              className="btn-secondary mt-auto border-white/40 bg-transparent text-band-text hover:border-white/70 hover:bg-white/10 focus-visible:ring-brand-cyan focus-visible:ring-offset-[color:var(--band-dark-bg)] dark:bg-transparent dark:text-band-text dark:hover:border-white/70 dark:hover:bg-white/10"
+            >
               Donate or contact us
               <ArrowRight size={15} aria-hidden="true" />
             </Link>

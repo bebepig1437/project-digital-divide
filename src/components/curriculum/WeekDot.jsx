@@ -4,7 +4,7 @@ export default function WeekDot({ lit = false, className = '' }) {
       aria-hidden="true"
       className={[
         'inline-block h-2.5 w-2.5 flex-none rounded-full transition-colors duration-150',
-        lit ? 'bg-brand-accent ring-4 ring-brand-accent/20' : 'bg-line',
+        lit ? 'bg-brand-teal ring-4 ring-brand-teal/20' : 'bg-line',
         className,
       ]
         .filter(Boolean)

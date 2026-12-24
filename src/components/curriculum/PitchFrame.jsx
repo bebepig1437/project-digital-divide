@@ -6,7 +6,7 @@ function PitchLine({ text }) {
     part.startsWith('[') && part.endsWith(']') ? (
       <span
         key={i}
-        className="rounded-md border border-line bg-canvas px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-heading"
+        className="rounded-md border border-line bg-canvas px-1.5 py-0.5 text-[0.82em] font-medium text-heading"
       >
         {part}
       </span>
@@ -23,11 +23,11 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
 
   return (
     <div className="mt-8 min-w-0">
-      <Heading className="font-display text-lg font-bold tracking-tight text-heading">
+      <Heading className="font-display text-lg font-extrabold tracking-tight text-heading">
         The 60-second pitch frame
       </Heading>
 
-      <div className={`mt-3 min-w-0 rounded-[10px] border border-line p-5 sm:p-6 ${toneClass}`}>
+      <div className={`mt-3 min-w-0 rounded-xl border border-line p-5 sm:p-6 ${toneClass}`}>
         <ol className="grid list-none grid-cols-1 gap-3.5 p-0">
           {pitchFrame.map((line, i) => (
             <li
@@ -36,7 +36,7 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
             >
               <PitchLine text={line} />
               {i === lastIndex && pitchNote ? (
-                <span className="block pt-1 text-sm font-normal leading-relaxed text-muted sm:inline sm:pl-2 sm:pt-0">
+                <span className="block pt-1 text-sm font-normal leading-relaxed text-ink sm:inline sm:pl-2 sm:pt-0">
                   ({pitchNote})
                 </span>
               ) : null}
@@ -45,7 +45,7 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
         </ol>
       </div>
 
-      <p className="mt-2.5 text-sm leading-relaxed text-muted">
+      <p className="mt-2.5 text-sm leading-relaxed text-ink">
         Write it on the board. Teams fill in the brackets.
       </p>
     </div>

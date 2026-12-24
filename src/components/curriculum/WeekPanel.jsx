@@ -8,8 +8,8 @@ import WeekDot from './WeekDot'
 const navButton =
   'group flex min-w-0 items-center gap-3 rounded-lg border border-line bg-canvas px-4 py-3 text-left transition duration-150 hover:border-heading/25 active:scale-[0.99] motion-reduce:transform-none dark:hover:border-heading/30 sm:max-w-[48%]'
 
-const subHeading = 'font-display text-lg font-bold tracking-tight text-heading'
-const numeral = 'font-display text-xl font-extrabold leading-none tracking-tight tabular-nums'
+const subHeading = 'font-display text-lg font-extrabold tracking-tight text-heading'
+const numeral = 'font-display text-xl font-extrabold leading-[1.08] tracking-tight tabular-nums'
 const pad = (number) => String(number).padStart(2, '0')
 
 function materialsHeading(week) {
@@ -29,14 +29,14 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
         <div className="relative flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-8">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-heading">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-heading">
                 <WeekDot lit />
                 <span>Week {week.number}</span>
               </span>
               <span className="status-tag status-open">{week.minutes} minutes</span>
             </div>
 
-            <h3 className="mt-3 font-display text-2xl font-bold leading-[1.05] tracking-tight sm:text-3xl">
+            <h3 className="mt-3 font-display text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl sm:leading-[1.1]">
               {week.title}
             </h3>
 
@@ -54,7 +54,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
               />
               <WeekArt
                 art={week.art}
-                className="relative h-auto w-full text-brand-navy dark:text-brand-accent"
+                className="relative h-auto w-full text-brand-slate dark:text-brand-teal"
               />
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-md border border-line bg-wash font-mono text-[11px] font-semibold text-heading"
+                    className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-md border border-line bg-wash text-[11px] font-semibold text-heading"
                   >
                     {pad(i + 1)}
                   </span>
@@ -115,9 +115,9 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
               {week.tracks.map((track) => (
                 <div
                   key={track.name}
-                  className="min-w-0 rounded-[10px] border border-line bg-wash p-4 sm:p-5"
+                  className="min-w-0 rounded-xl border border-line bg-wash p-4 sm:p-5"
                 >
-                  <p className="font-display text-lg font-bold leading-snug tracking-tight text-heading">
+                  <p className="font-display text-lg font-extrabold leading-snug tracking-tight text-heading">
                     {track.name}
                   </p>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{track.detail}</p>
@@ -132,16 +132,16 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
             {week.extras.map((extra) => (
               <div
                 key={extra.title}
-                className="min-w-0 rounded-[10px] border border-line bg-wash p-4 sm:p-5"
+                className="min-w-0 rounded-xl border border-line bg-wash p-4 sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Lightbulb
                     size={16}
                     strokeWidth={2.25}
-                    className="flex-none text-brand-accent"
+                    className="flex-none text-brand-teal"
                     aria-hidden="true"
                   />
-                  <h4 className="min-w-0 font-display text-lg font-bold tracking-tight text-heading">
+                  <h4 className="min-w-0 font-display text-lg font-extrabold tracking-tight text-heading">
                     {extra.title}
                   </h4>
                 </div>
@@ -157,7 +157,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
             <h4 className={subHeading}>Pick a mission</h4>
 
             {week.v1Rule ? (
-              <div className="mt-3 rounded-[10px] border border-line bg-wash p-4 sm:p-5">
+              <div className="mt-3 rounded-xl border border-line bg-wash p-4 sm:p-5">
                 <p className="text-[15px] leading-relaxed text-ink">
                   <span className="font-semibold text-heading">The V1 rule: </span>
                   {week.v1Rule}
@@ -169,21 +169,21 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
               {week.missionCards.map((card, i) => (
                 <article
                   key={card.id}
-                  className="flex min-w-0 flex-col rounded-[10px] border border-line bg-surface p-5 transition-transform duration-200 motion-reduce:transform-none lg:odd:rotate-[-0.5deg] lg:even:rotate-[0.5deg] lg:hover:rotate-0"
+                  className="flex min-w-0 flex-col rounded-xl border border-line bg-surface p-5 transition-transform duration-200 motion-reduce:transform-none lg:odd:rotate-[-0.5deg] lg:even:rotate-[0.5deg] lg:hover:rotate-0"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] font-semibold text-muted">
+                      <p className="text-[11px] font-semibold text-muted">
                         Mission {pad(i + 1)}
                       </p>
-                      <h5 className="mt-1.5 min-w-0 font-display text-xl font-bold leading-tight tracking-tight text-heading">
+                      <h5 className="mt-1.5 min-w-0 font-display text-xl font-extrabold leading-tight tracking-tight text-heading">
                         {card.name}
                       </h5>
                     </div>
                     <div className="w-16 flex-none sm:w-20">
                       <MissionArt
                         art={card.art}
-                        className="h-auto w-full text-brand-navy dark:text-brand-accent"
+                        className="h-auto w-full text-brand-slate dark:text-brand-teal"
                       />
                     </div>
                   </div>
@@ -200,15 +200,15 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
         {week.pitchFrame ? <PitchFrame /> : null}
 
         {week.watchOuts?.length ? (
-          <div className="mt-8 min-w-0 rounded-[10px] border border-line bg-wash p-5 sm:p-6">
+          <div className="mt-8 min-w-0 rounded-xl border border-line bg-wash p-5 sm:p-6">
             <div className="flex items-center gap-2.5">
               <Wrench
                 size={16}
                 strokeWidth={2.25}
-                className="flex-none text-brand-accent"
+                className="flex-none text-brand-teal"
                 aria-hidden="true"
               />
-              <h4 className="min-w-0 font-display text-lg font-bold tracking-tight text-heading">
+              <h4 className="min-w-0 font-display text-lg font-extrabold tracking-tight text-heading">
                 Instructor notes
               </h4>
             </div>
@@ -217,7 +217,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
                 <li key={i} className="flex min-w-0 gap-2.5 text-[15px] leading-relaxed text-ink">
                   <span
                     aria-hidden="true"
-                    className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-brand-accent"
+                    className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-brand-teal"
                   />
                   <span className="min-w-0">{note}</span>
                 </li>
@@ -238,7 +238,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
             >
               <ChevronLeft
                 size={16}
-                className="flex-none text-brand-accent transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
+                className="flex-none text-brand-teal transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none"
                 aria-hidden="true"
               />
               <span className={`${numeral} flex-none text-heading`} aria-hidden="true">
@@ -272,7 +272,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
               </span>
               <ChevronRight
                 size={16}
-                className="flex-none text-brand-accent transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                className="flex-none text-brand-teal transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
                 aria-hidden="true"
               />
             </button>

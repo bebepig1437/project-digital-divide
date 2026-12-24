@@ -38,7 +38,7 @@ export default function Numbers() {
       {/* ---- Header ---- */}
       <section>
         <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
-          <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
             Numbers
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">
@@ -60,7 +60,7 @@ export default function Numbers() {
       {/* ---- Inventory cards ---- */}
       <section className="border-t border-line py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             What we collected
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
@@ -72,7 +72,7 @@ export default function Numbers() {
             {inventoryCards.map((card) => (
               <li
                 key={card.id}
-                className="flex h-full flex-col rounded-[10px] border border-line bg-surface p-3"
+                className="flex h-full flex-col rounded-xl border border-line bg-surface p-3"
               >
                 <figure className="photo-frame">
                   {card.photo ? (
@@ -92,7 +92,7 @@ export default function Numbers() {
                   <p className="text-sm text-muted">
                     {card.district} · {card.count} units
                   </p>
-                  <h3 className="mt-1 text-xl font-bold leading-tight tracking-tight">
+                  <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-tight">
                     {card.name}
                   </h3>
 
@@ -115,7 +115,7 @@ export default function Numbers() {
                   </div>
 
                   <div className="mt-auto pt-7">
-                    <p className="font-display text-2xl font-extrabold leading-none tracking-tight tabular-nums text-heading">
+                    <p className="font-display text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading">
                       {usd(card.used.value)}{' '}
                       <span className="font-sans text-base font-semibold text-muted">
                         used value
@@ -144,10 +144,10 @@ export default function Numbers() {
       {/* ---- Bench progress / OS notes ---- */}
       <section className="border-y border-line bg-wash py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             OS notes from the bench
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
             What we install and check on the {bench.machine}.
           </p>
 
@@ -160,8 +160,8 @@ export default function Numbers() {
           </ul>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            <div className="rounded-[10px] border border-line bg-surface p-5 sm:p-6">
-              <h3 className="text-xl font-bold leading-tight tracking-tight">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+              <h3 className="text-xl font-extrabold leading-tight tracking-tight">
                 Operating systems in testing
               </h3>
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -177,15 +177,15 @@ export default function Numbers() {
               </ul>
             </div>
 
-            <div className="rounded-[10px] border border-line bg-surface p-5 sm:p-6">
-              <h3 className="text-xl font-bold leading-tight tracking-tight">What we check</h3>
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+              <h3 className="text-xl font-extrabold leading-tight tracking-tight">What we check</h3>
               <ul className="mt-4 grid gap-2.5">
                 {bench.checks.map((check) => (
                   <li key={check} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink">
                     <Check
                       size={16}
                       strokeWidth={2.5}
-                      className="mt-1 flex-none text-brand-accent"
+                      className="mt-1 flex-none text-brand-teal"
                       aria-hidden="true"
                     />
                     <span>{check}</span>
@@ -203,7 +203,7 @@ export default function Numbers() {
       {/* ---- Where it came from ---- */}
       <section className="py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Where it came from
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
@@ -215,7 +215,7 @@ export default function Numbers() {
               {batches.map((batch) => (
               <article
                 key={batch.district}
-                className="flex h-full flex-col rounded-[10px] border border-line bg-surface p-5 sm:p-6"
+                className="flex h-full flex-col rounded-xl border border-line bg-surface p-5 sm:p-6"
               >
                 <div className="flex h-10 items-center">
                   <img
@@ -227,7 +227,7 @@ export default function Numbers() {
                     className="logo-mark"
                   />
                 </div>
-                <h3 className="mt-4 text-xl font-bold leading-tight tracking-tight">
+                <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-tight">
                   {batch.district}
                 </h3>
                 <p className="mt-1 font-medium text-ink">{batch.model}</p>
@@ -240,7 +240,7 @@ export default function Numbers() {
                   >
                     {batch.status}
                   </span>
-                  <span className="font-mono text-xs text-muted">{batch.date}</span>
+                  <span className="text-xs text-muted">{batch.date}</span>
                 </div>
               </article>
               ))}
@@ -269,8 +269,8 @@ export default function Numbers() {
       {/* ---- Methodology accordion ---- */}
       <section className="border-t border-line pb-16 sm:pb-24">
         <div className="container-content pt-10 sm:pt-12">
-          <details className="group rounded-[10px] border border-line bg-surface p-5 sm:p-6">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-heading sm:text-xl [&::-webkit-details-marker]:hidden">
+          <details className="group rounded-xl border border-line bg-surface p-5 sm:p-6">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-extrabold text-heading sm:text-xl [&::-webkit-details-marker]:hidden">
               How we estimated these values
               <ChevronDown
                 size={18}
@@ -286,7 +286,7 @@ export default function Numbers() {
                 {valueTotals.map((row) => (
                   <div key={row.id} className="rounded-md border border-line bg-canvas p-4 sm:p-5">
                     <p className="text-xs font-medium text-muted">{row.basis}</p>
-                    <p className="mt-2 font-display text-3xl font-extrabold leading-none tracking-tight tabular-nums text-heading">
+                    <p className="mt-2 font-display text-3xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading">
                       {usd(row.value)}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{row.name}</p>
@@ -300,7 +300,7 @@ export default function Numbers() {
                     key={note.title}
                     className="grid gap-1.5 border-t border-line py-4 sm:grid-cols-[0.8fr_1.2fr] sm:gap-6"
                   >
-                    <h3 className="text-base font-bold leading-snug tracking-tight text-heading">
+                    <h3 className="text-base font-extrabold leading-snug tracking-tight text-heading">
                       {note.title}
                     </h3>
                     <p className="text-[15px] leading-relaxed text-muted">{note.body}</p>

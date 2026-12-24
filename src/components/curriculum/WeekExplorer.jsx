@@ -3,8 +3,8 @@ import WeekDot from './WeekDot'
 import WeekPanel from './WeekPanel'
 
 const tabBase =
-  'group flex w-auto shrink-0 snap-start items-center gap-3 rounded-[10px] border px-3.5 py-2.5 text-left transition duration-150 active:scale-[0.98] motion-reduce:transform-none lg:w-full lg:gap-3.5 lg:px-4 lg:py-3'
-const tabActive = 'border-brand-navy bg-surface dark:border-brand-accent'
+  'group flex w-auto shrink-0 snap-start items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition duration-150 active:scale-[0.98] motion-reduce:transform-none lg:w-full lg:gap-3.5 lg:px-4 lg:py-3'
+const tabActive = 'border-brand-slate bg-surface dark:border-brand-teal'
 const tabIdle =
   'border-line bg-wash hover:border-heading/25 hover:bg-surface dark:hover:border-heading/30'
 
@@ -90,27 +90,27 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
             >
               <span
                 className={`flex flex-none items-center gap-1.5 ${
-                  isActive ? 'text-heading' : 'text-muted/70 group-hover:text-heading'
+                  isActive ? 'text-heading' : 'text-ink group-hover:text-heading'
                 }`}
               >
-                <span className="font-display text-2xl font-extrabold leading-none tracking-tight tabular-nums">
+                <span className="font-display text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums">
                   {pad(week.number)}
                 </span>
                 <WeekDot
                   lit={isActive}
-                  className={isActive ? '' : 'group-hover:bg-brand-accent'}
+                  className={isActive ? '' : 'group-hover:bg-brand-teal'}
                 />
               </span>
               <span className="min-w-0">
                 <span
-                  className={`hidden font-mono text-[10.5px] font-semibold leading-none lg:block ${
-                    isActive ? 'text-heading' : 'text-muted'
+                  className={`hidden text-[10.5px] font-semibold leading-none lg:block ${
+                    isActive ? 'text-heading' : 'text-ink'
                   }`}
                 >
                   Week {week.number}
                 </span>
                 <span
-                  className={`block whitespace-nowrap font-display text-sm font-bold leading-tight tracking-tight lg:mt-1 lg:whitespace-normal ${
+                  className={`block whitespace-nowrap font-display text-sm font-extrabold leading-tight tracking-tight lg:mt-1 lg:whitespace-normal ${
                     isActive ? 'text-heading' : 'text-ink'
                   }`}
                 >
@@ -133,7 +133,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
               aria-labelledby={`week-tab-${week.number}`}
               hidden={!isActive}
               tabIndex={0}
-              className="week-panel min-w-0 scroll-mt-24 overflow-hidden rounded-[10px] border border-line bg-surface focus-visible:outline-offset-4"
+              className="week-panel min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-line bg-surface focus-visible:outline-offset-4"
             >
               <WeekPanel
                 week={week}

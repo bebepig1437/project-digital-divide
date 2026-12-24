@@ -36,9 +36,9 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-[10px] border border-line bg-surface p-8 sm:p-10">
-        <CheckCircle2 className="text-brand-accent" size={28} aria-hidden="true" />
-        <h3 className="mt-4 text-2xl font-bold leading-tight">Thanks for reaching out.</h3>
+      <div className="rounded-xl border border-line bg-surface p-8 sm:p-10">
+        <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
+        <h3 className="mt-4 text-2xl font-extrabold leading-[1.1]">Thanks for reaching out.</h3>
         <p className="mt-2 max-w-sm text-muted">We will get back to you at the email you gave us.</p>
         <button type="button" onClick={() => setStatus('idle')} className="btn-secondary mt-6">
           <RotateCcw size={15} aria-hidden="true" />
@@ -52,7 +52,7 @@ export default function ContactForm() {
     <>
       <form
         onSubmit={handleSubmit}
-        className="grid gap-5 rounded-[10px] border border-line bg-surface p-6 sm:p-8"
+        className="grid gap-5 rounded-xl border border-line bg-surface p-6 sm:p-8"
       >
         {/* Honeypot: hidden from people, catches bots */}
         <input
@@ -134,7 +134,7 @@ export default function ContactForm() {
         </div>
       </form>
 
-      <p className="mt-3 text-xs text-muted">
+      <p className="mt-3 text-xs text-ink">
         Prefer email? Write to{' '}
         <a
           href={`mailto:${site.email}`}

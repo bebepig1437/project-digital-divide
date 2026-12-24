@@ -1,6 +1,6 @@
 /* Breadboard-hole dot texture for the hero and spot-art cards. */
 .curriculum-dots {
-  background-image: radial-gradient(rgb(var(--c-line)) 1.25px, transparent 1.35px);
+  background-image: radial-gradient(var(--border) 1.25px, transparent 1.35px);
   background-size: 14px 14px;
   background-position: 0 0;
 }
@@ -9,8 +9,8 @@
 .curriculum-wire {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgb(var(--c-line)) 0,
-    rgb(var(--c-line)) 5px,
+    var(--border) 0,
+    var(--border) 5px,
     transparent 5px,
     transparent 10px
   );

@@ -13,7 +13,7 @@ function MarkdownImage({ src, alt, title }) {
   return (
     <figure>
       <img src={src} alt={alt || ''} title={title || undefined} loading="lazy" />
-      {(title || alt) && <figcaption>{title || alt}</figcaption>}
+      {title && <figcaption>{title}</figcaption>}
     </figure>
   )
 }
@@ -105,7 +105,6 @@ export default function NewsletterPost() {
         {post.image && !coverInBody && (
           <figure className="photo-frame mt-9">
             <img src={post.image} alt={post.imageAlt || post.title} className="aspect-[3/2]" />
-            <figcaption>{post.imageAlt || post.title}</figcaption>
           </figure>
         )}
 

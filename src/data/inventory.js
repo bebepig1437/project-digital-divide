@@ -59,7 +59,7 @@ export const inventoryCards = [
     retail: { value: 10000, each: '$100 each' },
     photo: '/news/klein-pickup-3.jpg',
     photoAlt: 'Stacks of Lenovo 500e Gen 3 Chromebooks and chargers in the car trunk',
-    photoCaption: 'Lenovo 500e Gen 3 Chromebooks from the Klein ISD pickup, December 2026.',
+    photoCaption: 'Picked up from Klein ISD in December 2026.',
   },
   {
     id: 'chargers',
@@ -72,7 +72,7 @@ export const inventoryCards = [
     retail: { value: 3000, each: '$15 each' },
     photo: null,
     photoAlt: 'Coiled Dell 65W and Lenovo 45W USB-C chargers',
-    photoCaption: 'Bench drawing: coiled Dell 65W and Lenovo 45W USB-C chargers. Photo coming soon.',
+    photoCaption: 'Drawing of the coiled Dell 65W and Lenovo 45W USB-C chargers. Photo coming soon.',
   },
 ]
 

@@ -6,7 +6,7 @@ export default function PhotoPlaceholder({ label = 'Photo', className = '', roun
     <div
       className={[
         'flex flex-col items-center justify-center gap-2 border border-dashed border-line',
-        'bg-wash text-muted',
+        'bg-wash text-ink',
         rounded,
         className,
       ].join(' ')}

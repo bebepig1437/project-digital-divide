@@ -99,9 +99,7 @@ export default function Home() {
                   height="533"
                   className="aspect-[4/3] object-cover"
                 />
-                <figcaption>
-                  The team with the loaded car after the Klein ISD pickup, December 2026.
-                </figcaption>
+                <figcaption>Klein ISD pickup, December 2026.</figcaption>
               </figure>
             </div>
           </div>
@@ -157,7 +155,6 @@ export default function Home() {
                           loading="lazy"
                           className="aspect-[3/2]"
                         />
-                        <figcaption>{post.imageAlt || post.title}</figcaption>
                       </figure>
                     ) : null}
                     <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-6">

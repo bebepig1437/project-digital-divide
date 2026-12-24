@@ -144,7 +144,6 @@ export default function TeamGrid() {
                 {member.name}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">{member.bio}</p>
-              <p className="mt-6 text-xs text-muted">Click outside or press Esc to close.</p>
             </div>
           </div>
         )}

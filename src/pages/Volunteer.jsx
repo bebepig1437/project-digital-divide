@@ -70,7 +70,6 @@ export default function Volunteer() {
               loading="lazy"
               className="aspect-[4/3]"
             />
-            <figcaption>A lighter moment during a build session.</figcaption>
           </figure>
 
           <h2 className="mt-10 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl sm:leading-[1.1]">

@@ -47,9 +47,8 @@ export default function About() {
             <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
               First meeting, 2026.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-              Thirty-two seconds from our first meeting, recorded in 2026. The rest of the story is in
-              the notes from the bench.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
+              Thirty-two seconds from our first meeting.
             </p>
             <Link
               to="/newsletter"
@@ -87,7 +86,6 @@ export default function About() {
                 </div>
               )}
             </div>
-            <figcaption>First meeting, 2026.</figcaption>
           </figure>
         </div>
       </section>

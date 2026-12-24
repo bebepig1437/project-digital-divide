@@ -51,7 +51,7 @@ export default function Donate() {
                 loading="lazy"
                 className="aspect-[4/3]"
               />
-              <figcaption>Boxed for the first pickup: Dell Latitude 3130s in the trunk.</figcaption>
+              <figcaption>Dell Latitude 3130s from the first Alvin ISD pickup.</figcaption>
             </figure>
             <h2 className="mt-5 text-2xl font-extrabold leading-[1.1] tracking-tight">Chip in for parts</h2>
             <p className="mt-2 text-base leading-relaxed text-muted">
@@ -158,7 +158,7 @@ export default function Donate() {
               </a>{' '}
               has the small supplies we go through fastest.
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink">
               We are a nonprofit project fiscally sponsored by{' '}
               <a
                 href="https://hackclub.com/hcb"

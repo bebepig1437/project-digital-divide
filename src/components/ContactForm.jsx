@@ -134,7 +134,7 @@ export default function ContactForm() {
         </div>
       </form>
 
-      <p className="mt-3 text-xs text-muted">
+      <p className="mt-3 text-xs text-ink">
         Prefer email? Write to{' '}
         <a
           href={`mailto:${site.email}`}

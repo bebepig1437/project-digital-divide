@@ -36,7 +36,7 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
             >
               <PitchLine text={line} />
               {i === lastIndex && pitchNote ? (
-                <span className="block pt-1 text-sm font-normal leading-relaxed text-muted sm:inline sm:pl-2 sm:pt-0">
+                <span className="block pt-1 text-sm font-normal leading-relaxed text-ink sm:inline sm:pl-2 sm:pt-0">
                   ({pitchNote})
                 </span>
               ) : null}
@@ -45,7 +45,7 @@ export default function PitchFrame({ tone = 'wash', level = 4 }) {
         </ol>
       </div>
 
-      <p className="mt-2.5 text-sm leading-relaxed text-muted">
+      <p className="mt-2.5 text-sm leading-relaxed text-ink">
         Write it on the board. Teams fill in the brackets.
       </p>
     </div>

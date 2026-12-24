@@ -147,7 +147,7 @@ export default function Numbers() {
           <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             OS notes from the bench
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
             What we install and check on the {bench.machine}.
           </p>
 

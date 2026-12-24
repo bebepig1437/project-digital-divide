@@ -26,7 +26,7 @@ export default function WhatWeDo() {
             <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
               How a laptop gets to a student
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
               We pick up retired laptops from school districts, clean them, check the screens,
               keyboards, and ports, and install light software that runs well on older machines. Then
               each one is placed through one of three routes.
@@ -42,7 +42,6 @@ export default function WhatWeDo() {
               loading="lazy"
               className="aspect-[4/3] object-[50%_40%]"
             />
-            <figcaption>Joshua working through one of the Dell Latitudes.</figcaption>
           </figure>
         </div>
 

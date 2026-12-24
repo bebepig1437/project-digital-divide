@@ -27,7 +27,7 @@ export const seo = {
   newsletter: {
     title: 'Newsletter | Project Digital Divide',
     description:
-      'Newsletter from Project Digital Divide in Pearland, Texas. Notes from the bench on pickups, repairs, and placing devices with Houston-area students.',
+      'Newsletter from Project Digital Divide in Pearland, Texas. Updates on laptop pickups, repairs, and placing devices with Houston-area students.',
     path: '/newsletter',
   },
   numbers: {

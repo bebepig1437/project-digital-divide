@@ -90,7 +90,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
             >
               <span
                 className={`flex flex-none items-center gap-1.5 ${
-                  isActive ? 'text-heading' : 'text-muted/70 group-hover:text-heading'
+                  isActive ? 'text-heading' : 'text-ink group-hover:text-heading'
                 }`}
               >
                 <span className="font-display text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums">
@@ -104,7 +104,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
               <span className="min-w-0">
                 <span
                   className={`hidden text-[10.5px] font-semibold leading-none lg:block ${
-                    isActive ? 'text-heading' : 'text-muted'
+                    isActive ? 'text-heading' : 'text-ink'
                   }`}
                 >
                   Week {week.number}

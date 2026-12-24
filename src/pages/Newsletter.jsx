@@ -28,7 +28,7 @@ export default function Newsletter() {
             Newsletter
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
-            What we picked up, what we fixed, and what we learned. Notes from the three of us in
+            Updates from our pickups, fixes, and build sessions. Written by the three of us in
             Pearland.
           </p>
         </div>
@@ -52,7 +52,6 @@ export default function Newsletter() {
                         alt={featured.imageAlt || featured.title}
                         className="aspect-[3/2]"
                       />
-                      <figcaption>{featured.imageAlt || featured.title}</figcaption>
                     </figure>
                   ) : null}
 

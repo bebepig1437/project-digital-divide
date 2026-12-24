@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { contributors, partners, sponsors } from '../data/contributors'
 
-const SPONSOR_TYPES = ['School', 'Business', 'Partner']
-
 const linkClass =
   'link-accent inline-flex items-center gap-1 text-sm font-semibold'
 
@@ -70,8 +68,8 @@ export default function WiderCircle() {
           <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Districts &amp; sponsors
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-            Two districts have handed over retired devices so far.
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
+            Two districts have donated retired devices.
           </p>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6">
@@ -138,7 +136,6 @@ export default function WiderCircle() {
                 <p className="mt-1 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
                   Cover parts or shipping, or fund a batch of laptops.
                 </p>
-                <p className="mt-2 text-sm text-muted">{SPONSOR_TYPES.join(' · ')}</p>
               </div>
               <Link to="/volunteer" className="btn-secondary w-fit px-4 py-2.5">
                 Get in touch <ArrowUpRight size={14} aria-hidden="true" />

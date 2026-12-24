@@ -5,15 +5,16 @@ const SEGMENT_TONES = [
   'bg-heading/25',
 ]
 
-export default function Agenda({ items }) {
+export default function Agenda({ items, tone = 'surface' }) {
   const total = items.reduce((sum, item) => sum + item.minutes, 0)
   const summary = `Agenda: ${items.map((item) => item.minutes).join(', ')} minutes.`
+  const subtle = tone === 'wash' ? 'text-ink' : 'text-muted'
 
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h4 className="font-display text-lg font-extrabold tracking-tight text-heading">Agenda</h4>
-        <span className="text-xs font-medium text-muted">{total} minutes</span>
+        <span className={`text-xs font-medium ${subtle}`}>{total} minutes</span>
       </div>
 
       <div
@@ -48,7 +49,7 @@ export default function Agenda({ items }) {
             <div className="min-w-0">
               <p className="text-[15px] font-semibold leading-snug text-heading">{item.title}</p>
               {item.detail ? (
-                <p className="mt-1 text-[15px] leading-relaxed text-muted">{item.detail}</p>
+                <p className={`mt-1 text-[15px] leading-relaxed ${subtle}`}>{item.detail}</p>
               ) : null}
             </div>
           </li>

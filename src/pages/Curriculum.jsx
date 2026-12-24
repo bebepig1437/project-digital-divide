@@ -34,7 +34,7 @@ const overviewGrid =
   'grid-cols-[3.25rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1.05fr)_minmax(0,1fr)]'
 const overviewWire =
   'curriculum-wire absolute bottom-0 left-[41px] top-0 z-10 w-0.5 lg:left-[25px]'
-const overviewLabel = 'mb-0.5 block text-[11px] font-semibold leading-none text-muted lg:hidden'
+const overviewLabel = 'mb-0.5 block text-[11px] font-semibold leading-none text-ink lg:hidden'
 
 function SignalNode({ lit = false, onWash = false }) {
   return (
@@ -114,7 +114,7 @@ export default function Curriculum() {
                   />
                   <HeroBenchArt className="relative mx-auto h-auto w-full max-w-[520px] text-brand-slate dark:text-brand-teal" />
                 </div>
-                <figcaption>One Arduino Uno per pair. USB power only.</figcaption>
+                <figcaption>One Arduino Uno per pair.</figcaption>
               </figure>
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function Curriculum() {
           <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
             Four rules before you plug in
           </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
             Read these out loud before the first wire goes in. The same four rules apply every week.
           </p>
 
@@ -227,7 +227,7 @@ export default function Curriculum() {
                             'font-display text-2xl font-extrabold leading-[1.08] tabular-nums transition-colors duration-150 sm:text-3xl sm:leading-[1.08]',
                             isActive
                               ? 'text-heading'
-                              : 'text-muted/70 group-hover:text-heading',
+                              : 'text-muted group-hover:text-heading',
                           ].join(' ')}
                         >
                           {String(week.number).padStart(2, '0')}
@@ -239,7 +239,7 @@ export default function Curriculum() {
                           {week.title}
                         </span>
                         <span className={`${overviewLabel} mt-2`}>Core concept</span>
-                        <span className="mt-1 block text-sm leading-relaxed text-muted">
+                        <span className="mt-1 block text-sm leading-relaxed text-ink">
                           {week.coreConcept}
                         </span>
                       </span>
@@ -276,7 +276,7 @@ export default function Curriculum() {
                       {capstone.title}
                     </span>
                     <span className={`${overviewLabel} mt-2`}>Core concept</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted">
+                    <span className="mt-1 block text-sm leading-relaxed text-ink">
                       {capstone.coreConcept}
                     </span>
                   </span>
@@ -347,12 +347,8 @@ export default function Curriculum() {
               </div>
 
               <div className="mt-7">
-                <Agenda items={capstone.agenda} />
+                <Agenda items={capstone.agenda} tone="wash" />
               </div>
-
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                The capstone showcase runs {capstone.minutes} minutes.
-              </p>
             </div>
 
             <div className="min-w-0">
@@ -367,10 +363,6 @@ export default function Curriculum() {
                     className="relative mx-auto h-auto w-full max-w-[340px] text-brand-slate dark:text-brand-teal"
                   />
                 </div>
-                <figcaption>
-                  Each team gets 60 seconds to pitch, then 30 seconds for one question and one Glow
-                  and Grow.
-                </figcaption>
               </figure>
 
               <PitchFrame tone="surface" level={3} />

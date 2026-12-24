@@ -2,7 +2,7 @@
 
 Real photos from Project Digital Divide pickups, build sessions, and the team. No stock photos and no AI-generated images.
 
-The 13 pickup and build photos in the first section come from the project's public LinkedIn page. They are the exact 800 px copies that LinkedIn serves. The website's captions and alt text live in [`src/data/photos.js`](../../src/data/photos.js).
+The 13 pickup and build photos in the first section come from the project's public LinkedIn page. They are the exact 800 px copies that LinkedIn serves. The website's alt text lives in [`src/data/photos.js`](../../src/data/photos.js). Photos show no visible captions on the site.
 
 ## How to reference a photo
 
@@ -18,7 +18,7 @@ The raw link and the live site link return the image file itself. A `github.com/
 
 Source post: [We picked up our second batch of retired school devices this week](https://www.linkedin.com/posts/project-digital-divide_we-picked-up-our-second-batch-of-retired-activity-7540411862224424961-9Dzi)
 
-| Photo | Caption and file |
+| Photo | Description and file |
 | --- | --- |
 | ![Four people holding laptops outside the Klein ISD warehouse](../news/klein-pickup-1.jpg) | Outside the Klein ISD warehouse after the pickup, December 2026.<br>`public/news/klein-pickup-1.jpg` |
 | ![The Project Digital Divide team with the loaded car after the Klein ISD pickup](../news/klein-pickup-2.jpg) | The team with the loaded car after the Klein ISD pickup, December 2026.<br>`public/news/klein-pickup-2.jpg` |
@@ -28,7 +28,7 @@ Source post: [We picked up our second batch of retired school devices this week]
 
 Source post: [At our second build session for Project Digital Divide](https://www.linkedin.com/posts/project-digital-divide_at-our-second-build-session-for-project-digital-activity-7527428411594682369-fTV0)
 
-| Photo | Caption and file |
+| Photo | Description and file |
 | --- | --- |
 | ![Michelle holding two cleaned Dell Latitude 3130 laptops, with more stacked on a table behind her](michelle-holding-laptops.jpg) | Michelle with two of the cleaned Dell Latitude 3130s.<br>`public/photos/michelle-holding-laptops.jpg` |
 | ![Joshua holding a mug during a break at the build table](joshua-coffee-break.jpg) | A coffee break at the build table.<br>`public/photos/joshua-coffee-break.jpg` |
@@ -40,19 +40,19 @@ Source post: [At our second build session for Project Digital Divide](https://ww
 
 Source post: [Project Digital Divide is a student-run project in Pearland, Texas](https://www.linkedin.com/posts/project-digital-divide_project-digital-divide-is-a-student-run-project-activity-7527420321407283200-D2qz)
 
-| Photo | Caption and file |
+| Photo | Description and file |
 | --- | --- |
 | ![Three team members loading a box of Dell Latitude 3130 laptops into the back of a car](alvin-pickup-loading.jpg) | Loading the first batch of Dell Latitude 3130s.<br>`public/photos/alvin-pickup-loading.jpg` |
 | ![A box of Dell Latitude 3130 laptops in the back of a car](alvin-pickup-trunk.jpg) | A box of Dell Latitude 3130s in the trunk.<br>`public/photos/alvin-pickup-trunk.jpg` |
 | ![Joseph kneeling beside stacks of Dell Latitude 3130 laptops](joseph-with-stacks.jpg) | Joseph with the first stacks of Dell Latitude 3130s.<br>`public/photos/joseph-with-stacks.jpg` |
 | ![Stacks of Dell Latitude 3130 laptops on the floor with one open and booting](laptop-stacks.jpg) | Stacks of Dell Latitude 3130s during a build session.<br>`public/photos/laptop-stacks.jpg` |
-| ![A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door](alvin-pickup-hand-truck.jpg) | Moving the first stacks of Dell Latitude 3130s through the front hall. Used in the Welcome post and the Numbers page.<br>`public/photos/alvin-pickup-hand-truck.jpg` |
+| ![A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door](alvin-pickup-hand-truck.jpg) | Moving the first stacks of Dell Latitude 3130s through the front hall. Used in the Introducing Project Digital Divide post and the Numbers page.<br>`public/photos/alvin-pickup-hand-truck.jpg` |
 
 ## Other project photos
 
 | Photo | Details |
 | --- | --- |
-| ![Joshua testing laptops at the bench](../bench-joshua.jpg) | Joshua testing laptops at the bench. Lead photo for the Welcome post and the Home bench section. 1600 x 1066.<br>`public/bench-joshua.jpg` |
+| ![Joshua testing laptops at the bench](../bench-joshua.jpg) | Joshua testing laptops at the bench. Lead photo for the Welcome post. 1600 x 1066.<br>`public/bench-joshua.jpg` |
 | ![Michelle smiling at the camera from the first-meeting video](../media/first-meeting-poster.jpg) | Poster frame for the first-meeting video, 2026. 1280 x 720. The 32-second video is `public/media/first-meeting.mp4`.<br>`public/media/first-meeting-poster.jpg` |
 
 ### Team photos

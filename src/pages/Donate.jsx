@@ -27,7 +27,7 @@ const handoverSteps = [
   },
   {
     title: 'Logged and handed off',
-    body: 'Every machine is logged by serial number, hardware status, and assignment, so we can track each device from intake to a student desk and show what parts and bench time a batch costs. Finished laptops are placed through Build It, Keep It workshops, counselor referrals, or community lending libraries.',
+    body: "Every machine is logged by serial number, hardware status, and assignment, so we can track each device from intake to a student's desk and show what parts and bench time a batch costs. Finished laptops are placed through Build It, Keep It workshops, counselor referrals, or community lending libraries.",
   },
 ]
 
@@ -165,7 +165,7 @@ export default function Donate() {
               What happens to donated laptops
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">
-              Donated laptops follow the same path from pickup to a student desk.
+              Donated laptops follow the same path from pickup to a student's desk.
             </p>
           </div>
           <ol className="border-t border-line">

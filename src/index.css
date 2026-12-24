@@ -27,18 +27,10 @@
   --btn-hover: var(--brand-slate-hover);
   --btn-text: #FFFFFF;
 
-  --pill-bg: var(--brand-cyan);
-  --pill-text: #10323B;
-
   --band-dark-bg: var(--brand-slate);
   --band-dark-text: #FFFFFF;
   --band-dark-muted: var(--brand-cyan);
 
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.65);
-
-  --radius-btn: 8px;
-  --radius-card: 12px;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
   --focus: var(--brand-slate);
@@ -59,15 +51,9 @@
   --btn-hover: var(--brand-cyan);
   --btn-text: #0E1A1F;
 
-  --pill-bg: rgba(77, 183, 169, 0.16);
-  --pill-text: var(--brand-cyan);
-
   --band-dark-bg: #1B3644;
   --band-dark-text: #F2F5F7;
   --band-dark-muted: var(--brand-cyan);
-
-  --glass-bg: rgba(23, 39, 46, 0.72);
-  --glass-border: rgba(163, 232, 222, 0.22);
 
   --focus: var(--brand-teal);
   color-scheme: dark;
@@ -132,10 +118,15 @@
       disabled:pointer-events-none disabled:opacity-60;
   }
 
-  /* Inline and standalone text links: heading text, teal underline. */
+  /* Inline text links: heading text, teal underline. */
   .link-accent {
     @apply font-medium text-heading underline decoration-brand-teal decoration-2 underline-offset-4
       transition-colors hover:decoration-brand-slate dark:hover:decoration-brand-cyan;
+  }
+
+  /* Standalone action link: no underline at rest, underline on hover. */
+  .link-more {
+    @apply inline-flex items-center gap-1.5 text-base font-semibold text-heading underline-offset-4 transition-colors hover:text-brand-slate hover:underline dark:hover:text-brand-teal;
   }
 
   .field-label {
@@ -149,23 +140,6 @@
       dark:focus:border-brand-teal dark:focus:ring-brand-teal/25;
   }
 
-  .status-tag {
-    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold leading-5;
-  }
-
-  .status-done {
-    background-color: var(--pill-bg);
-    color: var(--pill-text);
-  }
-
-  .status-open {
-    @apply border border-line text-ink;
-  }
-
-  .role-pill {
-    @apply inline-flex items-center rounded-md border border-line bg-wash px-2.5 py-1 text-xs font-semibold text-ink;
-  }
-
   /* Partner and batch logos keep their real colors; in dark mode the mark sits
      on a small white plate so dark-navy logos (Klein ISD) stay readable. */
   .logo-mark {
@@ -175,122 +149,6 @@
   .dark .logo-mark {
     @apply h-8 rounded-md bg-white p-1;
     box-sizing: content-box;
-  }
-
-  /* Photo frame: white mat, hairline border, soft shadow. No color tint. */
-  .photo-frame {
-    @apply rounded-xl border border-line bg-surface p-2 sm:p-2.5;
-    box-shadow:
-      0 1px 2px rgb(20 25 28 / 0.05),
-      0 10px 24px -16px rgb(20 25 28 / 0.28);
-  }
-
-  .dark .photo-frame {
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.35),
-      0 12px 26px -16px rgb(0 0 0 / 0.65);
-  }
-
-  .photo-frame img,
-  .photo-frame video {
-    @apply w-full rounded-[6px] object-cover;
-  }
-
-  /* About gallery: two candid photos lean 1 degree on wider screens and straighten on hover. */
-  .tilt-l,
-  .tilt-r {
-    transition: transform 200ms ease-out;
-  }
-
-  .tilt-l {
-    transform: rotate(-1deg);
-  }
-
-  .tilt-r {
-    transform: rotate(1deg);
-  }
-
-  .tilt-l:hover,
-  .tilt-r:hover {
-    transform: rotate(0deg);
-  }
-
-  @media (max-width: 639px) {
-    .tilt-l,
-    .tilt-r {
-      transform: none;
-    }
-  }
-
-  /* Liquid-glass drawer (native <dialog>), shared by the leader bio and the photo viewer. */
-  .leader-dialog {
-    border-radius: 20px;
-    transform-origin: var(--leader-origin-x, 50%) var(--leader-origin-y, 50%);
-    border: 1px solid var(--glass-border);
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    backdrop-filter: blur(18px) saturate(150%);
-    box-shadow:
-      0 30px 70px -24px rgb(14 26 31 / 0.45),
-      inset 0 1px 0 rgb(255 255 255 / 0.6);
-    color: var(--text-muted);
-  }
-
-  .leader-dialog[open] {
-    animation: leader-in 220ms cubic-bezier(0.2, 0, 0, 1);
-  }
-
-  @keyframes leader-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  .leader-dialog::backdrop {
-    background:
-      radial-gradient(30rem 20rem at 50% 50%, rgb(77 183 169 / 0.22), transparent 70%),
-      radial-gradient(24rem 18rem at 50% 50%, rgb(45 85 110 / 0.3), transparent 72%),
-      rgb(14 26 31 / 0.55);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-  }
-
-  .dark .leader-dialog {
-    box-shadow:
-      0 30px 70px -24px rgb(0 0 0 / 0.65),
-      inset 0 1px 0 rgb(255 255 255 / 0.12);
-  }
-
-  .dark .leader-dialog::backdrop {
-    background:
-      radial-gradient(30rem 20rem at 50% 50%, rgb(77 183 169 / 0.18), transparent 70%),
-      radial-gradient(24rem 18rem at 50% 50%, rgb(45 85 110 / 0.5), transparent 72%),
-      rgb(5 10 12 / 0.72);
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .leader-dialog {
-      background: var(--surface);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-
-    .leader-dialog::backdrop {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-  }
-
-  @media (prefers-contrast: more) {
-    .leader-dialog {
-      background: var(--surface);
-      border-color: var(--text);
-    }
   }
 
   /* Markdown styling for newsletter posts */
@@ -356,21 +214,12 @@
   }
 
   .prose-pdd figure {
-    @apply my-9 rounded-xl border border-line bg-surface p-2 sm:p-2.5;
-    box-shadow:
-      0 1px 2px rgb(20 25 28 / 0.05),
-      0 10px 24px -16px rgb(20 25 28 / 0.28);
-  }
-
-  .dark .prose-pdd figure {
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.35),
-      0 12px 26px -16px rgb(0 0 0 / 0.65);
+    @apply my-9;
   }
 
   .prose-pdd figure img,
   .prose-pdd img {
-    @apply w-full rounded-[6px] object-cover;
+    @apply w-full rounded-xl object-cover;
   }
 
   /* Story layout for newsletter posts: bigger, darker copy. */
@@ -378,81 +227,8 @@
     @apply text-lg leading-[1.65] text-heading sm:text-xl;
   }
 
-  /* Perched hero birds: sit on the headline perch points. */
-  .pdd-perched {
-    animation: pdd-breathe 4s ease-in-out infinite;
-    transform-origin: 50% 100%;
-  }
-
-  @keyframes pdd-breathe {
-    0%,
-    100% {
-      transform: scaleY(1);
-    }
-    50% {
-      transform: scaleY(0.98);
-    }
-  }
-
-  .pdd-perched.pdd-land-flare {
-    animation: pdd-land-flare 0.2s ease-out;
-  }
-
-  @keyframes pdd-land-flare {
-    0% {
-      transform: scaleY(1);
-    }
-    55% {
-      transform: scaleY(1.15);
-    }
-    100% {
-      transform: scaleY(1);
-    }
-  }
-
-  .pdd-perched.pdd-idle-tilt {
-    animation: pdd-idle-tilt 0.4s ease-in-out;
-  }
-
-  .pdd-perched.pdd-idle-flick {
-    animation: pdd-idle-flick 0.4s ease-in-out;
-  }
-
-  .pdd-perched.pdd-idle-ruffle {
-    animation: pdd-idle-ruffle 0.4s ease-in-out;
-  }
-
-  @keyframes pdd-idle-tilt {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    40% {
-      transform: rotate(-5deg);
-    }
-  }
-
-  @keyframes pdd-idle-flick {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    30% {
-      transform: rotate(3deg);
-    }
-    60% {
-      transform: rotate(-2deg);
-    }
-  }
-
-  @keyframes pdd-idle-ruffle {
-    0%,
-    100% {
-      transform: scaleY(1);
-    }
-    50% {
-      transform: scaleY(0.94);
-    }
+  .prose-pdd figcaption {
+    @apply mt-2 text-sm leading-snug text-ink;
   }
 
   /* Subtle fixed grain: breaks digital flatness without touching content. */
@@ -476,17 +252,5 @@
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
-  }
-  .pdd-perched,
-  .pdd-perched.pdd-land-flare,
-  .pdd-perched.pdd-idle-tilt,
-  .pdd-perched.pdd-idle-flick,
-  .pdd-perched.pdd-idle-ruffle {
-    animation: none;
-    transition: none;
-  }
-  .tilt-l,
-  .tilt-r {
-    transform: none !important;
   }
 }

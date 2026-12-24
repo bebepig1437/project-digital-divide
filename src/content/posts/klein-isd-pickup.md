@@ -21,7 +21,7 @@ Every machine gets logged in our management system by serial number, hardware st
 
 ## Three ways to reach students
 
-After the busy work of prepping the laptops for students and our upcoming lending library pilots, it will finally be time to get them out and distribute them. We are testing three placement models in parallel:
+After the busy work of prepping the laptops for students and our upcoming lending library pilots, it will finally be time to get them out and distribute them. We plan to place laptops through three routes in parallel:
 
 - **Build It, Keep It:** three-hour weekend workshops where students open the case, inspect the parts, and set up the software with our help.
 - **Counselor referrals:** School counselors match finished laptops with students who need one.

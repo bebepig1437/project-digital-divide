@@ -9,31 +9,31 @@ export const seo = {
   home: {
     title: 'Project Digital Divide | Student-Run Laptop Program in Pearland, TX',
     description:
-      'Project Digital Divide is a student-run laptop program in Pearland, Texas. We fix retired laptops and get them to Houston students at no cost to families.',
+      'Project Digital Divide is a student-run laptop program in Pearland, Texas. We pick up retired laptops from school districts and get them ready for Houston students at no cost to families.',
     path: '/',
   },
   about: {
     title: 'About | Project Digital Divide',
     description:
-      'Meet the three high schoolers behind Project Digital Divide in Pearland, Texas. We pick up retired laptops, fix them at our bench, and place them with students.',
+      'Meet the three high schoolers behind Project Digital Divide in Pearland, Texas. We pick up retired laptops from school districts, set them up, and get them ready for Houston students at no cost to families.',
     path: '/about',
   },
   curriculum: {
     title: 'Curriculum | Project Digital Divide',
     description:
-      'The eight-week Arduino workshop curriculum from Project Digital Divide in Pearland, Texas. Pairs of students share one Arduino Uno kit and build a blinking signal, lockout buzzer, tripwire alarm, servo vault, light theremin, and reflex game in 60-minute sessions.',
+      'The Arduino workshop curriculum from Project Digital Divide in Pearland, Texas: eight weekly 60-minute sessions for pairs sharing one Arduino Uno kit, ending with a 90-minute Demo Day showcase.',
     path: '/curriculum',
   },
   newsletter: {
     title: 'Newsletter | Project Digital Divide',
     description:
-      'Newsletter from Project Digital Divide in Pearland, Texas. Updates on laptop pickups, repairs, and placing devices with Houston-area students.',
+      'Newsletter from Project Digital Divide in Pearland, Texas. Updates on laptop pickups, repairs, and getting devices ready for Houston-area students.',
     path: '/newsletter',
   },
   numbers: {
     title: 'Numbers | Project Digital Divide',
     description:
-      'Numbers behind Project Digital Divide in Pearland, Texas: 400 items from Alvin ISD and Klein ISD, and what each model is worth. We also list the operating systems we test on the bench.',
+      'Numbers behind Project Digital Divide in Pearland, Texas: 200 laptops from Alvin ISD and Klein ISD, plus 200 chargers, and what each model is worth. We also list the operating systems we test on the bench.',
     path: '/numbers',
   },
   volunteer: {
@@ -45,7 +45,7 @@ export const seo = {
   donate: {
     title: 'Donate | Project Digital Divide',
     description:
-      'Chip in for parts, send supplies from our Amazon wishlist, or donate retired laptops to Project Digital Divide in Pearland, Texas. We fix devices up and place them with students at no cost.',
+      'Chip in for parts, send supplies from our Amazon wishlist, donate retired laptops, or request a laptop for a student from Project Digital Divide in Pearland, Texas.',
     path: '/donate',
   },
   notFound: {

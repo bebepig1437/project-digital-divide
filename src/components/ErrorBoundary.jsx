@@ -34,7 +34,7 @@ export default class ErrorBoundary extends React.Component {
             </p>
 
             {import.meta.env.DEV && this.state.error && (
-              <div className="mt-4 max-h-32 overflow-auto rounded-lg border border-line bg-wash p-3 text-left text-xs text-ink">
+              <div className="mt-4 max-h-32 overflow-auto rounded-lg border border-line bg-wash p-3 text-left text-sm text-ink">
                 {this.state.error.toString()}
               </div>
             )}

@@ -7,7 +7,7 @@ excerpt: We picked up 100 retired Dell Latitude 3130s from Alvin ISD, cleaned an
 image: /photos/alvin-pickup-loading.jpg
 imageAlt: Three team members loading a box of Dell Latitude 3130 laptops into the back of a car
 askTitle: We need chargers and SSDs.
-askBody: Chargers and SSDs are the parts we need most to finish this batch and keep repairs going. Your gift goes through our fiscal sponsor, Hack Club Bank.
+askBody: Chargers and SSDs are the parts we need most to finish this batch and keep repairs going. Your gift goes through our fiscal sponsor, HCB.
 askButton: Donate parts
 askHref: /donate
 ---
@@ -20,7 +20,7 @@ Alvin ISD's technology department donated 100 retired Dell Latitude 3130s to our
 
 ## Testing on 4 GB of RAM
 
-The Dell Latitude 3130 has 4 GB of single-channel RAM, so we installed five operating systems to see what runs well: Lubuntu, Linux Mint Xfce, Raspberry Pi Desktop, ChromeOS Flex, and a Windows 11 mini build for comparison. In our first session in October we started timing cold boots and logging idle memory, and at our second build session we finished the tests. All 100 laptops are now cleaned, de-stickered, and checked.
+The Dell Latitude 3130 has 4 GB of single-channel RAM, so we installed five operating systems to see what runs well: Lubuntu, Linux Mint Xfce, Raspberry Pi Desktop, ChromeOS Flex, and Windows 11 for comparison. In our first session in October we started timing cold boots and logging idle memory, and at our second build session we finished the tests. All 100 laptops are now cleaned, de-stickered, and checked.
 
 ![Michelle holding two cleaned Dell Latitude 3130 laptops, with more stacked on a table behind her](/photos/michelle-holding-laptops.jpg)
 

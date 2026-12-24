@@ -4,10 +4,7 @@ function PitchLine({ text }) {
   const parts = text.split(/(\[[^\]]+\])/g)
   return parts.map((part, i) =>
     part.startsWith('[') && part.endsWith(']') ? (
-      <span
-        key={i}
-        className="rounded-md border border-line bg-canvas px-1.5 py-0.5 text-[0.82em] font-medium text-heading"
-      >
+      <span key={i} className="font-semibold text-heading">
         {part}
       </span>
     ) : (
@@ -16,36 +13,30 @@ function PitchLine({ text }) {
   )
 }
 
-export default function PitchFrame({ tone = 'wash', level = 4 }) {
+export default function PitchFrame({ level = 4 }) {
   const Heading = level === 3 ? 'h3' : 'h4'
-  const toneClass = tone === 'surface' ? 'bg-surface' : 'bg-wash'
   const lastIndex = pitchFrame.length - 1
 
   return (
-    <div className="pitch-frame mt-8 min-w-0">
+    <div className="pitch-frame mt-8 min-w-0 border-t border-line pt-6">
       <Heading className="font-display text-lg font-extrabold tracking-tight text-heading">
         The 60-second pitch frame
       </Heading>
 
-      <div className={`mt-3 min-w-0 rounded-xl border border-line p-5 sm:p-6 ${toneClass}`}>
-        <ol className="grid list-none grid-cols-1 gap-3.5 p-0">
-          {pitchFrame.map((line, i) => (
-            <li
-              key={i}
-              className="min-w-0 text-[15px] font-medium leading-relaxed text-ink sm:text-base"
-            >
-              <PitchLine text={line} />
-              {i === lastIndex && pitchNote ? (
-                <span className="block pt-1 text-sm font-normal leading-relaxed text-ink sm:inline sm:pl-2 sm:pt-0">
-                  ({pitchNote})
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="mt-3 grid list-none grid-cols-1 gap-3 p-0">
+        {pitchFrame.map((line, i) => (
+          <li key={i} className="min-w-0 text-base font-medium leading-relaxed text-ink">
+            <PitchLine text={line} />
+            {i === lastIndex && pitchNote ? (
+              <span className="block pt-1 text-sm font-normal leading-relaxed text-ink sm:inline sm:pl-2 sm:pt-0">
+                ({pitchNote})
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
 
-      <p className="mt-2.5 text-sm leading-relaxed text-ink">
+      <p className="mt-3 text-sm leading-relaxed text-ink">
         Write it on the board. Teams fill in the brackets.
       </p>
     </div>

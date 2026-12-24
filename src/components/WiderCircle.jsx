@@ -2,9 +2,6 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { contributors, partners, sponsors } from '../data/contributors'
 
-const linkClass =
-  'link-accent inline-flex items-center gap-1 text-sm font-semibold'
-
 export default function WiderCircle() {
   return (
     <section
@@ -24,40 +21,33 @@ export default function WiderCircle() {
           </div>
 
           {contributors.length > 0 && (
-            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
               {contributors.map((person) => (
-                <article
-                  key={person.name || person.role}
-                  className="flex h-full flex-col rounded-xl border border-line bg-surface p-4"
-                >
-                  <div className="aspect-square w-full overflow-hidden rounded-[6px] border border-line bg-surface">
-                    {person.photo ? (
-                      <img
-                        src={person.photo}
-                        alt={person.name || person.role}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-sm text-muted">
-                        Photo coming soon
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col items-start px-1 pb-1 pt-4">
-                    <span className="role-pill">{person.role}</span>
-                    <h3 className="mt-3 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
-                      {person.name || person.role}
-                    </h3>
-                    <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-muted">
-                      {person.contribution}
-                    </p>
-                    {person.link && (
-                      <a href={person.link} className={`${linkClass} mt-auto pt-3`}>
-                        Learn more <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
+                <article key={person.name || person.role}>
+                  {person.photo ? (
+                    <img
+                      src={person.photo}
+                      alt={person.name || person.role}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full rounded-xl object-cover"
+                    />
+                  ) : (
+                    <div className="flex aspect-[4/5] w-full items-center justify-center rounded-xl bg-surface text-base text-ink">
+                      Photo coming soon
+                    </div>
+                  )}
+                  <p className="mt-4 text-sm font-medium text-ink">{person.role}</p>
+                  <h3 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight">
+                    {person.name || person.role}
+                  </h3>
+                  <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink">
+                    {person.contribution}
+                  </p>
+                  {person.link && (
+                    <a href={person.link} className="link-more mt-3">
+                      Learn more <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
@@ -72,13 +62,10 @@ export default function WiderCircle() {
             Two districts have donated retired devices.
           </p>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6">
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 sm:gap-8">
             {partners.map((partner) => (
-              <article
-                key={partner.name}
-                className="flex h-full flex-col rounded-xl border border-line bg-surface p-5"
-              >
-                <div className="flex items-start justify-between gap-4">
+              <article key={partner.name}>
+                <div className="flex items-center justify-between gap-4">
                   <div className="flex h-10 items-center">
                     {partner.logo ? (
                       <img
@@ -92,37 +79,36 @@ export default function WiderCircle() {
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-line font-display text-xs font-semibold tracking-tight text-heading"
+                        className="font-display text-base font-bold tracking-tight text-heading"
                       >
                         {partner.short || partner.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
                   </div>
                   {partner.status && (
-                    <span className="status-tag status-done">{partner.status}</span>
+                    <span className="text-sm font-medium text-ink">{partner.status}</span>
                   )}
                 </div>
-                <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-tight">{partner.name}</h3>
+                <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-tight">
+                  {partner.name}
+                </h3>
                 {partner.note && (
-                  <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
-                    {partner.note}
-                  </p>
+                  <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-ink">{partner.note}</p>
                 )}
               </article>
             ))}
           </div>
 
           {sponsors.length > 0 ? (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6">
+            <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-8">
               {sponsors.map((sponsor) => (
-                <article
-                  key={sponsor.name}
-                  className="flex h-full flex-col rounded-xl border border-line bg-surface p-5"
-                >
-                  <span className="status-tag status-open w-fit">{sponsor.tier}</span>
-                  <h3 className="mt-3 text-xl font-extrabold leading-tight tracking-tight">{sponsor.name}</h3>
+                <article key={sponsor.name}>
+                  <span className="text-sm font-medium text-ink">{sponsor.tier}</span>
+                  <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-tight">
+                    {sponsor.name}
+                  </h3>
                   {sponsor.note && (
-                    <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
+                    <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-ink">
                       {sponsor.note}
                     </p>
                   )}
@@ -130,10 +116,12 @@ export default function WiderCircle() {
               ))}
             </div>
           ) : (
-            <div className="mt-5 flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
               <div>
-                <h3 className="text-xl font-extrabold leading-tight tracking-tight">Be our first sponsor</h3>
-                <p className="mt-1 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
+                <h3 className="text-xl font-extrabold leading-tight tracking-tight">
+                  Be our first sponsor
+                </h3>
+                <p className="mt-1 max-w-[58ch] text-base leading-relaxed text-ink">
                   Cover parts or shipping, or fund a batch of laptops.
                 </p>
               </div>

@@ -23,6 +23,7 @@ export default function Testimonials({
               <figcaption className="mt-4 text-sm leading-relaxed text-muted">
                 <span className="font-semibold text-heading">{t.name}</span>
                 {t.role ? `, ${t.role}` : ''}
+                {t.about ? `, on ${t.about}` : ''}
               </figcaption>
             </figure>
           ))}

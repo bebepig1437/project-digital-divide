@@ -5,16 +5,15 @@ const SEGMENT_TONES = [
   'bg-heading/25',
 ]
 
-export default function Agenda({ items, tone = 'surface' }) {
+export default function Agenda({ items }) {
   const total = items.reduce((sum, item) => sum + item.minutes, 0)
   const summary = `Agenda: ${items.map((item) => item.minutes).join(', ')} minutes.`
-  const subtle = tone === 'wash' ? 'text-ink' : 'text-muted'
 
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h4 className="font-display text-lg font-extrabold tracking-tight text-heading">Agenda</h4>
-        <span className={`text-xs font-medium ${subtle}`}>{total} minutes</span>
+        <span className="text-sm font-medium text-ink">{total} minutes</span>
       </div>
 
       <div
@@ -42,15 +41,13 @@ export default function Agenda({ items, tone = 'surface' }) {
                 aria-hidden="true"
                 className={`mt-[5px] h-2 w-2 flex-none rounded-full ${SEGMENT_TONES[i % SEGMENT_TONES.length]}`}
               />
-              <span className="text-xs font-semibold leading-5 text-heading">
+              <span className="text-sm font-semibold leading-5 text-heading">
                 {item.minutes} min
               </span>
             </span>
             <div className="min-w-0">
-              <p className="text-[15px] font-semibold leading-snug text-heading">{item.title}</p>
-              {item.detail ? (
-                <p className={`mt-1 text-[15px] leading-relaxed ${subtle}`}>{item.detail}</p>
-              ) : null}
+              <p className="text-base font-semibold leading-snug text-heading">{item.title}</p>
+              {item.detail ? <p className="mt-1 text-base leading-relaxed text-ink">{item.detail}</p> : null}
             </div>
           </li>
         ))}

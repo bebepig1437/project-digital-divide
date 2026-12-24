@@ -6,11 +6,12 @@ import BrandMark from './BrandMark'
 const footerLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/numbers', label: 'Numbers' },
   { to: '/curriculum', label: 'Curriculum' },
   { to: '/newsletter', label: 'Newsletter' },
-  { to: '/numbers', label: 'Numbers' },
   { to: '/volunteer', label: 'Volunteer' },
   { to: '/donate', label: 'Donate' },
+  { to: '/donate#contact', label: 'Request a laptop' },
 ]
 
 const socialLink =
@@ -25,14 +26,14 @@ export default function Footer() {
             <BrandMark className="h-10 w-10" />
             <p className="font-display text-lg font-bold tracking-tight text-band-text">Project Digital Divide</p>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-band-muted">
-            Student-led in Pearland, Texas. Retired school laptops, fixed up and placed with students across
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-band-muted">
+            Student-led in Pearland, Texas. Retired school laptops, cleaned up for students across
             Greater Houston at no cost to families.
           </p>
-          <p className="mt-2 text-sm text-band-muted">Fiscally sponsored by HCB.</p>
+          <p className="mt-2 text-base text-band-muted">Fiscally sponsored by HCB.</p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-col gap-2.5 text-sm">
+        <nav aria-label="Footer" className="flex flex-col gap-2.5 text-base">
           {footerLinks.map((l) => (
             <Link
               key={l.to}
@@ -63,7 +64,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="container-content flex flex-col gap-2 py-5 text-xs text-band-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-content flex flex-col gap-2 py-5 text-sm text-band-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Project Digital Divide.</p>
           <p>Pearland, Texas · Houston area</p>
         </div>

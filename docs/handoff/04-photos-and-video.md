@@ -8,61 +8,66 @@ Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff o
 
 - **LinkedIn** (`https://www.linkedin.com/company/project-digital-divide/posts/`). The public company posts page loads without a login and holds 3 posts with 13 real photos at 800 px wide (800x533; klein-pickup-3 is 800x531). The larger LinkedIn variants (`feedshare-shrink_1280` and similar) return 403, so 800 px is the largest copy available there. The build session pulled 12 of the photos into the site (`.freebuff/photos/li_01.jpg` ... `li_12.jpg`, gitignored). On December 23, 2026 the missing 13th photo (the last photo in the November 14 intro post) was added to the repo as `public/photos/alvin-pickup-hand-truck.jpg`. All 13 photos are in `public/` and shown in the album at `public/photos/README.md`, which also lists the team photos, logos, and the file and raw-link paths for each image.
 - **Instagram** (`https://www.instagram.com/projectdigitaldivide/`). The profile page returns a login wall to logged-out requests and exposes no post photos, so photos cannot be pulled from it programmatically. If Instagram photos are wanted, export them by hand and add them through `src/data/photos.js`.
+- **Team photos and crops.** The repo's own team photos (`public/team/*`) supply the About portraits and contributor photos. Three new JPEG crops were made with `ffmpeg` in the design review pass from existing real photos; originals were kept untouched:
+  - `public/photos/chargers.jpg` (800x600, 4:3) - cropped from the charger box in `public/news/klein-pickup-3.jpg`: `-vf "crop=310:232:400:55,scale=800:600"`. This is the Numbers charger photo until the team shoots a dedicated photo.
+  - `public/team/evelyn-headshot.jpg` (800x1000, 4:5; 70,913 bytes) - tighter head-and-shoulders crop of `public/team/evelyn.jpg` (800x800): `-vf "crop=460:575:155:60,scale=800:1000:flags=lanczos"`, `-q:v 3`. The first design-review crop (`crop=560:700:130:30`) was still too wide compared with the other leads; the second polish pass tightened it.
+  - `public/team/rico-straight.jpg` (800x1000, 4:5) - straightened copy of `public/team/rico.webp` (504x504): scale to 1200x1200, rotate -4 degrees, crop 900x1125 centered, scale 800x1000, `-q:v 3`.
 
 Decision on record: **use LinkedIn** for photos from the project's posts; it is public, holds full photos, and the post text gives true context for the photos.
 
 ### 9.2 File list and where each photo is used
 
-| File | What it shows | Source | Used in (clean workshop pass) |
+| File | What it shows | Source | Used in (after the December 24 design review) |
 | --- | --- | --- | --- |
-| `/news/klein-pickup-1.jpg` | The team outside the Klein ISD warehouse with the new Chromebooks (four people holding laptops) | LinkedIn li_01 | Klein post cover (`image` frontmatter) + body photo; alt in frontmatter and body is "The team outside the Klein ISD warehouse with the new Chromebooks." |
-| `/news/klein-pickup-2.jpg` | The team with the loaded car / open trunk after the Klein ISD pickup | LinkedIn li_02 | Home hero (`aspect-[4/3]` photo frame) + Klein post body |
-| `/news/klein-pickup-3.jpg` | Trunk packed with Lenovo 500e Gen 3 Chromebooks and chargers | LinkedIn li_03 | Numbers inventory card for the Lenovo 500e Gen 3 + Klein post body |
-| `/photos/alvin-pickup-loading.jpg` | Three team members loading a box of Dell Latitude 3130s into a car | LinkedIn li_09 | Story lead photo (no frame) |
-| `/photos/alvin-pickup-trunk.jpg` | A box of Dell Latitude 3130s in the trunk | LinkedIn li_10 | Donate page, "Chip in for parts" card + story extras grid |
-| `/photos/alvin-pickup-hand-truck.jpg` | Hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Numbers "Where it came from" + story "The pickup" section |
-| `/photos/laptop-stacks.jpg` | Stacks of Dell Latitude 3130s on the floor, one open and booting | LinkedIn li_12 | Numbers inventory card for the Dell Latitude 3130 + story "Testing on 4 GB of RAM" section |
-| `/photos/michelle-holding-laptops.jpg` | Michelle holding two cleaned Dell Latitude 3130s | LinkedIn li_04 | About gallery strip (first, `.tilt-l`; opens in the `PhotoGallery` viewer) + story "Testing on 4 GB of RAM" section |
-| `/photos/michelle-laughing.jpg` | Michelle laughing beside an open laptop during a build session | LinkedIn li_07 | Volunteer page (photo frame beside "Where you can help") + story extras grid |
-| `/photos/joshua-working-laptop.jpg` | Joshua working on a Dell laptop at a table | LinkedIn li_08 | Home "How a laptop gets to a student" (WhatWeDo `aspect-[4/3]` bench photo) + story "What's next" section |
-| `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | About gallery strip (second; opens in the viewer) + story extras grid |
-| `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | About gallery strip (third, `.tilt-r`; opens in the viewer) + story extras grid |
-| `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Story extras grid |
+| `/news/klein-pickup-1.jpg` | The team outside the Klein ISD warehouse with the new Chromebooks (four people holding laptops) | LinkedIn li_01 | Klein post cover (`image` frontmatter) + body photo; newsletter featured cover and earlier-post thumbnail; alt in frontmatter and body is "The team outside the Klein ISD warehouse with the new Chromebooks." |
+| `/news/klein-pickup-2.jpg` | The team with the loaded car / open trunk after the Klein ISD pickup | LinkedIn li_02 | Klein post body only (no longer the Home hero) |
+| `/news/klein-pickup-3.jpg` | Trunk packed with Lenovo 500e Gen 3 Chromebooks and chargers | LinkedIn li_03 | Home hero (large, full content width, 3:2, plain `rounded-xl`, no caption) + Numbers Lenovo card + Klein post body; also the source of the `chargers.jpg` crop |
+| `/photos/alvin-pickup-loading.jpg` | Three team members loading a box of Dell Latitude 3130s into a car | LinkedIn li_09 | Story post lead photo (full-width, no frame; story posts do not use `coverInBody`) |
+| `/photos/alvin-pickup-trunk.jpg` | A box of Dell Latitude 3130s in the trunk | LinkedIn li_10 | Donate page (full-width 2:1 photo under the Money / Supplies / Laptops rows, no caption) + story extras grid |
+| `/photos/alvin-pickup-hand-truck.jpg` | Hand truck loaded with stacks of Dell Latitude 3130s in a home entryway while a team member carries one to the front door | LinkedIn li_13 | Numbers "Where it came from" (4:3, no caption) + story "The pickup" section |
+| `/photos/laptop-stacks.jpg` | Stacks of Dell Latitude 3130s on the floor, one open and booting | LinkedIn li_12 | Curriculum hero photo (4:3, no caption, print-hidden) + Numbers Dell card + story "Testing on 4 GB of RAM" section |
+| `/photos/michelle-holding-laptops.jpg` | Michelle holding two cleaned Dell Latitude 3130s | LinkedIn li_04 | Story "Testing on 4 GB of RAM" section (About no longer uses a gallery strip) |
+| `/photos/michelle-laughing.jpg` | Michelle laughing beside an open laptop during a build session | LinkedIn li_07 | Volunteer page (4:3 photo beside "Where you can help") + Curriculum capstone photo (4:3, no caption, print-hidden) + story extras grid |
+| `/photos/joshua-working-laptop.jpg` | Joshua working on a Dell laptop at a table | LinkedIn li_08 | Home "How a laptop gets to a student" (WhatWeDo 4:3 photo, no caption) + story "What's next" section |
+| `/photos/joshua-coffee-break.jpg` | Joshua holding a mug on a break at the build table | LinkedIn li_05 | Story extras grid only (not in `src/data/photos.js`; the file stays in `public/photos/` for the post) |
+| `/photos/joseph-with-stacks.jpg` | Joseph kneeling beside stacks of Dell Latitude 3130s | LinkedIn li_11 | Story extras grid only |
+| `/photos/asleep-on-laptops.jpg` | A team member resting their head on a stack of laptops at the table | LinkedIn li_06 | Story extras grid only |
+| `/photos/chargers.jpg` | Box of Lenovo 45W USB-C chargers and cables in the car trunk (crop) | Crop of `klein-pickup-3.jpg` | Numbers USB-C chargers card (800x600, 4:3) |
 | `/bench-joshua.jpg` | Joshua at the bench with three laptops running different systems | Repo asset | Not used on the site now (the Welcome post was removed) |
 
-Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles cropped by `BrandMark` with `scale-[1.38]` in Navbar and Footer so the bird itself reads about 30-33px), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch cards and About partner cards; both use the `.logo-mark` class, which adds a small white plate in dark mode so the dark-navy Klein ISD mark stays readable), `/team/*` headshots and baby photos, `/media/first-meeting-poster.jpg` (video poster).
+Team and contributor photos: `/team/michelle.jpg`, `/team/joseph.jpg`, `/team/josh.jpg` (About leads, 4:5 crops via `object-cover`), `/team/evelyn-headshot.jpg` and `/team/rico-straight.jpg` (About wider circle, 4:5), plus originals `/team/evelyn.jpg`, `/team/rico.webp`, and the unused baby photos `/team/babyjoseph.jpg`, `/team/babyjoshua.jpg`, `/team/babymichelle.jpg`. The old bio-dialog baby-photo toggle was removed in the design review pass; the baby photos stay in `public/team/` but are not referenced by code.
 
-Curriculum art: `/curriculum` uses no photos. Its hero bench scene, week spot art, Week 7 mission art, and safety icons are inline SVG illustrations in `src/components/curriculum/CurriculumArt.jsx` (`HeroBenchArt`, `WeekArt`, `MissionArt`, `SafetyIcon`), styled by `src/components/curriculum/curriculum-art.css` with the brand-system variables: token fills and strokes (`var(--surface)`, `var(--bg-alt)`, `var(--bg)`, `var(--border)`, `var(--text)`, `var(--text-subtle)`), slate-in-light / teal-in-dark detail classes (`.ca-fill-accent`, `.ca-stroke-accent` via `var(--focus)`), white gloss highlights, and small fixed LED/resistor colors, plus LED, beam, wave, and glow motion that stops under reduced motion. The art sits in `.photo-frame` figures (12px radius) on a `bg-wash` mat. The dot texture and signal wire are CSS in `curriculum.css`; the old tape strip was removed.
+Other assets: `/PDD2048light.jpg` and `/PDD2048dark.jpeg` (logo tiles cropped by `BrandMark` with `scale-[1.38]` in Navbar and Footer so the bird itself reads about 30-33px), `/logo.webp` (favicon and default OG image), `/partners/alvin-isd.png`, `/partners/klein-isd.png` (Numbers batch blocks and About partner blocks; both use the `.logo-mark` class, which adds a small white plate in dark mode so the dark-navy Klein ISD mark stays readable), `/media/first-meeting-poster.jpg` (video poster).
 
-Numbers bench drawing: the chargers card on `/numbers` uses `src/components/ChargerArt.jsx` when `photo` is `null`, in place of a photo. It is an inline SVG line drawing (viewBox `0 0 400 300`, 4:3) of two USB-C charger bricks with prongs labeled `65W` and `45W`, a coiled cable, a USB-C plug, and a bench line. Root classes `block w-full rounded-[6px] border border-line bg-wash text-brand-slate dark:text-brand-teal`: the stroke and labels use `currentColor` (slate light / teal dark), brick faces use `fill-surface`, the labels are Inter semibold (no `font-mono`), and there are no hex values and no animation. It has `role="img"` and `aria-label="Line drawing of a coiled Dell 65W USB-C charger and Lenovo 45W USB-C charger"`. There is no visible caption. Setting `photo` on the `chargers` card renders the photo and removes the drawing.
+Curriculum art: `/curriculum` now uses two real photos (`/photos/laptop-stacks.jpg` in the hero, `/photos/michelle-laughing.jpg` in the capstone) instead of the old hero and week illustrations. The only remaining inline SVG art is `SafetyIcon` (four safety-rule icons) and `MissionArt` (Week 7 mission icons) in `src/components/curriculum/CurriculumArt.jsx`, styled by `src/components/curriculum/curriculum-art.css` with token classes (`.ca-fill-accent` / `.ca-stroke-accent` via `var(--focus)`, soft `--border` lines, white gloss, and small fixed LED/resistor colors). `HeroBenchArt` and `WeekArt` were removed from `CurriculumArt.jsx`; the unused `.ca-*` motion rules were left in `curriculum-art.css`. The signal-path dot and wire are CSS in `curriculum.css` (`.curriculum-wire`).
 
-Album: `public/photos/README.md` shows every photo in `public/` (the 13 LinkedIn photos, bench photo, video poster, team photos, and logos) with descriptions, file paths, and direct link patterns. GitHub renders it when you open `public/photos/`. Vite copies it into `dist/photos/README.md` with the rest of `public/`.
+Album: `public/photos/README.md` shows every photo in `public/` (the 13 LinkedIn photos, bench photo, video poster, team photos, and logos) with descriptions, file paths, and direct link patterns. The story pass updated it to say photos show no visible captions, that the photos from the two November 14 LinkedIn posts are combined in the story post, and that `alvin-pickup-loading.jpg` is the story lead photo and `bench-joshua.jpg` is not used now. GitHub renders it when you open `public/photos/`. Vite copies it into `dist/photos/README.md` with the rest of `public/`.
 
 Data in `src/data/photos.js`:
 
-- `photos`: record map with `src` and `alt` for the 13 photos above (keys: kleinWarehouse, kleinCar, kleinTrunk, alvinLoading, alvinTrunk, alvinHandTruck, laptopStacks, michelleLaptops, michelleLaughing, joshuaWorking, joshuaCoffee, josephStacks, asleepOnLaptops). There is no `caption` field. `kleinWarehouse.alt` is "The team outside the Klein ISD warehouse with the new Chromebooks."
-- `aboutGallery` (3): `michelleLaptops`, `joshuaCoffee`, `josephStacks`.
-- `homeGallery` and `hardwareGallery` were removed with the Home photo roll and the Hardware photo log. Numbers uses per-card photos from `inventoryCards` in `inventory.js`, plus `photos.alvinHandTruck` in "Where it came from" (`Numbers.jsx` imports the `photos` map).
-- Post photos: Klein post has 3 (pickup-1, pickup-2, pickup-3) and its cover is pickup-1; the story post has 5 main photos (lead alvin-pickup-loading, then alvin-pickup-hand-truck, michelle-holding-laptops, laptop-stacks, joshua-working-laptop) and 5 extras in the small grid (alvin-pickup-trunk, joseph-with-stacks, joshua-coffee-break, michelle-laughing, asleep-on-laptops). Story photos have no `.photo-frame`.
+- `photos`: record map with `src` and `alt` only for 12 entries (keys: kleinWarehouse, kleinCar, kleinTrunk, alvinLoading, alvinTrunk, alvinHandTruck, laptopStacks, michelleLaptops, michelleLaughing, joshuaWorking, josephStacks, asleepOnLaptops). There is no `caption` field. `kleinWarehouse.alt` is "The team outside the Klein ISD warehouse with the new Chromebooks."
+- `aboutGallery` and `joshuaCoffee` were removed in the design review pass (About has no gallery strip; the coffee-break file is only used by the Alvin ISD story post extras grid).
+- `homeGallery` and `hardwareGallery` were removed earlier with the Home photo roll and the Hardware photo log. Numbers uses per-card photos from `inventoryCards` in `inventory.js`, plus `photos.alvinHandTruck` in "Where it came from" (`Numbers.jsx` imports the `photos` map). Home imports `photos.kleinTrunk`; Curriculum imports `photos.laptopStacks` and `photos.michelleLaughing`; WhatWeDo, Donate, and Volunteer use direct root-relative paths.
+- Post photos: Klein post has 3 (pickup-1, pickup-2, pickup-3) and its cover is pickup-1; the story post has 5 main photos (lead alvin-pickup-loading, then alvin-pickup-hand-truck, michelle-holding-laptops, laptop-stacks, joshua-working-laptop) and 5 extras in the small grid (alvin-pickup-trunk, joseph-with-stacks, joshua-coffee-break, michelle-laughing, asleep-on-laptops). Story photos are plain `rounded-lg` images with no frame.
 
 ### 9.3 Photo rules
 
-- Real photos only. No visible photo captions anywhere on the site or in posts. Alt text describes the frame for someone who cannot see it and stays on every image. Alt text lives in `src/data/photos.js` (gallery photos), in `inventoryCards` (`photoAlt` for Numbers photos), in component `alt` props, or in the Markdown image line (post figures); frontmatter `imageAlt` is alt text for the cover. Never use alt text as a visible caption and do not add `figcaption` to photo frames. The only `<figcaption>` elements left are quote attribution in `Testimonials.jsx` and the code header in `CodeBlock.jsx`.
-- Treatment: the **`.photo-frame`** system for every page photo: `rounded-xl` (12px) `border border-line bg-surface p-2 sm:p-2.5` (1px hairline: `#E4E4DF` light, `#263B44` dark) with a soft neutral shadow (`0 1px 2px rgb(20 25 28 / 0.05), 0 10px 24px -16px rgb(20 25 28 / 0.28)`; dark black-based `0 1px 2px rgb(0 0 0 / 0.35), 0 12px 26px -16px rgb(0 0 0 / 0.65)`), image `rounded-[6px]`, and no caption inside the frame. No colored frame border or offset shadow. Markdown figures get the same frame through `.prose-pdd figure`. Story-post photos (`layout: story`) are plain `rounded-lg` images with no `.photo-frame`. Crops: hero `aspect-[4/3]` (image attributes stay `width="800" height="533"`; the frame crops it); newsletter cards `aspect-[3/2]`; WhatWeDo and Donate/Volunteer `aspect-[4/3]`; About gallery, team cards, and dialog photo `aspect-[4/5]`; contributor photos square (`aspect-square`); Numbers cards `aspect-[4/3]`.
-- Below-the-fold images use `loading="lazy"`. The Home hero image keeps `width="800" height="533"`. Keep dimensions in sync if the aspect ratio changes.
-- About gallery tilts: first and third photos use `.tilt-l` / `.tilt-r` (1 degree), straighten on hover, none under 640px or reduced motion.
-- About gallery viewer: each gallery figure wraps its photo in a `PhotoGallery` button that opens the shared glass `<dialog>`: the photo shows `object-contain` inside the dialog with `max-h-[58dvh]` (portrait crops stay whole), `Previous` / `1 / 3` / `Next`, and close. There is no caption; the dialog's `aria-label` is the current photo's alt text. The `.photo-frame` grid and tilts are unchanged.
-- Distinct shots: Hero = `klein-pickup-2.jpg`; Klein newsletter card = `klein-pickup-1.jpg`; story card = `alvin-pickup-loading.jpg`; About = `aboutGallery` + video poster. Keep those distinct when swapping photos.
+- Real photos only. No visible photo captions anywhere on the site or in posts. Alt text describes the frame for someone who cannot see it and stays on every image. Alt text lives in `src/data/photos.js` (`alt`), in `inventoryCards` (`photoAlt` for Numbers photos), in component `alt` props, or in the Markdown image line (post figures); frontmatter `imageAlt` is alt text for the cover. Never use alt text as a visible caption and do not add `figcaption` to photos. The only `<figcaption>` elements in the app are quote attribution in `Testimonials.jsx` and the code header in `CodeBlock.jsx`.
+- Treatment: plain photos, no frames. Every photo is an `<img class="... w-full rounded-xl object-cover">` (12px radius) with no mat, no border, no shadow, and no wrapper panel. This replaced the old `.photo-frame` system (12px border, surface padding, hairline, soft shadow) and the tilted gallery photos (`.tilt-l`/`.tilt-r`) in the design review pass. Article figures use `.prose-pdd img` (`w-full rounded-xl object-cover`) with no frame. Story-post photos use plain `rounded-lg` images with no frame. No colored border, no offset shadow, no tilt.
+- Crops and aspect ratios: Home hero trunk photo `aspect-[3/2]`; newsletter cards `aspect-[3/2]`; WhatWeDo, Numbers cards, Curriculum photos, Volunteer, and About video `aspect-[4/3]`; Donate trunk photo `aspect-[2/1]`; About team and contributor portraits `aspect-[4/5]`; earlier-post thumbnails `h-24 w-36` (shown from `sm` up).
+- Below-the-fold images use `loading="lazy"`. The Home hero photo keeps `width="800" height="531"`; other photos omit intrinsic dimensions or carry none where not needed. Keep dimensions in sync if the aspect ratio changes.
+- About portraits: all six (three leads, two contributors, video poster style) are 4:5 crops. Evelyn's crop is now a tighter head-and-shoulders shot; Rico's photo is straightened. Originals remain untouched under `public/team/`.
+- Distinct shots: Home hero = `klein-pickup-3.jpg`; Klein newsletter card = `klein-pickup-1.jpg`; story card = `alvin-pickup-loading.jpg`; About = team portraits + video poster; Curriculum = `laptop-stacks.jpg` + `michelle-laughing.jpg`; Volunteer = `michelle-laughing.jpg`; Donate = `alvin-pickup-trunk.jpg`; Numbers = `laptop-stacks.jpg`, `klein-pickup-3.jpg`, `chargers.jpg`, `alvin-pickup-hand-truck.jpg`. Keep those distinct when swapping photos.
 - 800 px wide is fine for two-column grids and thumbnails but soft on wide 1440 px tiles. When the team supplies camera originals, replace files at the same paths (or add new paths and update `photos.js`) at about 1600 px wide, JPEG quality around 80, and keep the total photo payload reasonable (the 13 LinkedIn files total about 1 MB together).
 - Do not add stock photos, AI-generated images, or composites of the team.
 
-**Photos still needed for the Numbers page.** The clean workshop review asks for three new bright-light phone photos on a clean desk:
+**Photos still worth replacing.** All three Numbers cards now carry real photos, but two are stand-ins:
 
-1. an open Dell Latitude 3130 - replace `/photos/laptop-stacks.jpg` on the `dell-3130` card (or add a new path);
-2. a stack of Lenovo 500e Gen 3 Chromebooks - replace `/news/klein-pickup-3.jpg` on the `lenovo-500e` card;
-3. a clean flat-lay of coiled Dell 65W + Lenovo 45W USB-C chargers - set it as the `photo` on the `chargers` card; the `ChargerArt` bench drawing then goes away automatically, because `Numbers.jsx` renders the `<img>` when `card.photo` is set.
+1. The charger photo (`/photos/chargers.jpg`) is a 4:3 crop of the charger box in the Klein trunk photo, not a dedicated phone photo. A bright-light flat-lay of coiled Dell 65W + Lenovo 45W USB-C chargers on a clean desk can replace it at the same path (or a new path plus `photo`/`photoAlt` in `inventoryCards`).
+2. The Dell card uses `/photos/laptop-stacks.jpg` and the Lenovo card uses `/news/klein-pickup-3.jpg`; dedicated clean-desk shots (open Dell Latitude 3130, stack of Lenovo 500e Gen 3s) can replace them the same way.
+3. Evelyn's headshot is a crop of her existing sunlit beach photo (`public/team/evelyn.jpg`), not a studio portrait like the other leads. A camera portrait can replace `/team/evelyn-headshot.jpg` at the same 4:5 aspect.
 
-Keep the new files under `public/photos/` (for example `/photos/numbers-dell-3130.jpg`, `/photos/numbers-lenovo-500e.jpg`, `/photos/numbers-chargers.jpg`) and update `photo` and `photoAlt` in `inventoryCards`.
+Keep new files under `public/photos/` or `public/team/` and update `photo`/`photoAlt` or the path in `src/data/contributors.js`; never add a visible caption.
 
 ### 9.4 First-meeting video
 
@@ -82,41 +87,39 @@ Added December 23, 2026 (commit `7b51fc1`). The team supplied `9V0A8854.mov` thr
   ```
 
 - Poster: `/media/first-meeting-poster.jpg` (`public/media/first-meeting-poster.jpg`, 46 KB, 1280x720, same 16:9 aspect). Frame at 3.6 s, where Michelle is smiling at the camera; the 2 s frame is softer. Command: `ffmpeg -ss 00:00:03.6 -i public/media/first-meeting.mp4 -frames:v 1 -q:v 3 public/media/first-meeting-poster.jpg`. This poster is the custom thumbnail; no separate poster image was made.
-- Embed (clean workshop pass; brand-system colors since the December 23 official brand pass): `src/pages/About.jsx`, in a wash band between the About gallery strip and `TeamGrid`. Two columns on `lg`: left is the copy (h2 "First meeting, 2026.", the line "Thirty-two seconds from our first meeting.", "Read the newsletter" link using `.link-accent`; no accent bar); right is a `.photo-frame` holding the video and a centered play button overlay (`bg-brand-slate` with white text, hover `bg-brand-slate-hover`; dark `bg-brand-teal` with `#0E1A1F` text and `brand-cyan` hover, over a `bg-[#0E1A1F]/25` scrim):
+- Embed (design review state): `src/pages/About.jsx`, in a wash band directly after the header intro and before `TeamGrid`. Two columns on `lg`: left is the copy (h2 "First meeting, 2026.", the line "Thirty-two seconds from our first meeting.", and a `.link-more` "Read the newsletter" -> `/newsletter`; no accent bar); right is a plain `figure.relative` holding the video at `aspect-video w-full rounded-xl` (no `.photo-frame`) and a centered play button overlay (`bg-brand-slate` with white text, hover `bg-brand-slate-hover`; dark `bg-brand-teal` with `#0E1A1F` text and `brand-cyan` hover, over a `bg-[#0E1A1F]/25` scrim, `shadow-lg`):
 
   ```jsx
-  <figure className="photo-frame">
-    <div className="relative">
-      <video
-        ref={videoRef}
-        controls
-        playsInline
-        preload="metadata"
-        poster="/media/first-meeting-poster.jpg"
-        className="aspect-video"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-      >
-        <source src="/media/first-meeting.mp4" type="video/mp4" />
-      </video>
-      {!playing && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-[#0E1A1F]/25">
-          <button
-            type="button"
-            onClick={() => videoRef.current?.play()}
-            aria-label="Play the first meeting video"
-            className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-slate text-white ... hover:bg-brand-slate-hover dark:bg-brand-teal dark:text-[#0E1A1F] dark:hover:bg-brand-cyan"
-          >
-            <Play size={26} className="ml-1" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-    </div>
+  <figure className="relative">
+    <video
+      ref={videoRef}
+      controls
+      playsInline
+      preload="metadata"
+      poster="/media/first-meeting-poster.jpg"
+      className="aspect-video w-full rounded-xl"
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      onEnded={() => setPlaying(false)}
+    >
+      <source src="/media/first-meeting.mp4" type="video/mp4" />
+    </video>
+    {!playing && (
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[#0E1A1F]/25">
+        <button
+          type="button"
+          onClick={() => videoRef.current?.play()}
+          aria-label="Play the first meeting video"
+          className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-slate text-white shadow-lg ... hover:bg-brand-slate-hover dark:bg-brand-teal dark:text-[#0E1A1F] dark:hover:bg-brand-cyan"
+        >
+          <Play size={26} className="ml-1" aria-hidden="true" />
+        </button>
+      </div>
+    )}
   </figure>
   ```
 
-  The overlay wrapper is `pointer-events-none` so the native video controls stay usable while it shows; only the play button itself takes pointer events. `playing` comes from `useState(false)` and flips on `onPlay`/`onPause`/`onEnded`, so the button hides while the video plays and returns when paused or ended. No autoplay, no loop, no muted autoplaying background video. The frame has no figcaption: the section heading "First meeting, 2026." and the line "Thirty-two seconds from our first meeting." label the video (`ac21077`).
+  The overlay wrapper is `pointer-events-none` so the native video controls stay usable while it shows; only the play button itself takes pointer events. `playing` comes from `useState(false)` and flips on `onPlay`/`onPause`/`onEnded`, so the button hides while the video plays and returns when paused or ended. No autoplay, no loop, no muted autoplaying background video. No figcaption: the section heading "First meeting, 2026." and the line "Thirty-two seconds from our first meeting." label the video (`ac21077`).
 - Captions: none. The audio track is continuous music with a steady beat (no speech-like gaps in the spectrogram), so no one speaks on camera. Nobody in the build workspace listened to the audio; add a transcript or WebVTT captions if someone does speak.
-- Checks: ffmpeg decode exits 0; `moov` comes before `mdat`; earlier check on `/about` at 1440 and 390 px in light and dark mode showed the poster, `readyState` 4, `videoWidth` 1280, and no horizontal overflow. Clean workshop sweep confirmed on `/about`: `controls` and `preload="metadata"` present, poster `/media/first-meeting-poster.jpg`, figcaption "First meeting, 2026." (removed in `ac21077`; the section heading carries the label), play button `aria-label`, and no console errors; actual playback with sound was not exercised.
-- Live deploy check (December 23, 2026, on the live deploy `eb43dda`, curl over HTTP): `/media/first-meeting.mp4` on `https://www.projectdigitaldivide.org` returns 200 with `content-type: video/mp4` and 9,174,510 bytes; `/media/first-meeting-poster.jpg` returns 200 with `content-type: image/jpeg` and 46,496 bytes. The same check found `/photos/alvin-pickup-hand-truck.jpg` returns 200 with `content-type: image/jpeg` and 64,808 bytes, and the other page photos serve with image content types. Playback in a browser was not re-run on the live domain.
+- Checks: ffmpeg decode exits 0; `moov` comes before `mdat`; earlier check on `/about` at 1440 and 390 px in light and dark mode showed the poster, `readyState` 4, `videoWidth` 1280, and no horizontal overflow. The design review browser sweep confirmed the About video keeps `controls`, `playsInline`, `preload="metadata"`, poster `/media/first-meeting-poster.jpg`, the play-overlay button with `aria-label`, and no console errors; actual playback with sound was not exercised in this pass.
+- Live deploy check (December 23, 2026, on the live deploy `eb43dda`, curl over HTTP): `/media/first-meeting.mp4` on `https://www.projectdigitaldivide.org` returns 200 with `content-type: video/mp4` and 9,174,510 bytes; `/media/first-meeting-poster.jpg` returns 200 with `content-type: image/jpeg` and 46,496 bytes. The same check found `/photos/alvin-pickup-hand-truck.jpg` returns 200 with `content-type: image/jpeg` and 64,808 bytes, and the other page photos serve with image content types. The December 24 design review deploy (`8825789588`) is checked by curl for assets and route HTML only; playback in a browser was not re-run on the live domain.

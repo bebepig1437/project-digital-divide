@@ -82,7 +82,6 @@ project-digital-divide/
 │   ├── index.css          # Tailwind base styles
 │   ├── data/
 │   │   ├── team.js        # team bios (Michelle, Joseph, Joshua active; Sahil, Kaleb inactive)
-│   │   ├── metrics.js     # impact metrics
 │   │   └── testimonials.js
 │   ├── content/posts/     # newsletter posts (one Markdown file per event)
 │   ├── components/
@@ -124,7 +123,6 @@ npm run preview  # preview the production build
 ## Editing content (no React needed)
 
 - **Add a newsletter post:** copy a file in `src/content/posts/`, edit its frontmatter (`title`, `date`, `excerpt`, `image`) and body.
-- **Update impact numbers:** edit `src/data/metrics.js`.
 - **Edit team members:** edit `src/data/team.js`.
 - **Add testimonials:** add entries to `src/data/testimonials.js`.
 

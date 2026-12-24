@@ -67,7 +67,7 @@ Rules:
 - `src/config.js`:
   - `site = { name, shortName, email: 'projectdigitaldivide.org@gmail.com', socials: { instagram } }`
   - `SUBMIT_ENDPOINT = '/api/submit'`
-  - `donate = { hcbUrl: null, wishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/2BSB1I7207W2K?ref_=wl_share' }`. `hcbUrl` has a TODO comment; set it to the project's HCB giving-page URL. While it is `null`, the "Chip in for parts" button on `/donate` is a mailto to `site.email` with subject "Chip in for parts"; once set, it becomes "Chip in through HCB" and opens the URL in a new tab (`target="_blank" rel="noopener noreferrer"`).
+  - `donate = { hcbUrl: 'https://hcb.hackclub.com/donations/start/project-digital-divide', wishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/2BSB1I7207W2K?ref_=wl_share' }`. `hcbUrl` is the project's HCB giving page (title `Give to Project Digital Divide – HCB`); the "Chip in for parts" button on `/donate` reads "Chip in through HCB" and opens the URL in a new tab (`target="_blank" rel="noopener noreferrer"`). If it is set back to `null`, the button falls back to a mailto to `site.email` with subject "Chip in for parts".
 
 ### 7.4 Curriculum data (`src/data/curriculum.js`)
 

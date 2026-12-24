@@ -20,7 +20,7 @@ export default function Agenda({ items, tone = 'surface' }) {
       <div
         role="img"
         aria-label={summary}
-        className="mt-3 flex h-3.5 w-full items-stretch gap-[3px] overflow-hidden rounded-full bg-canvas p-[3px]"
+        className="agenda-bar mt-3 flex h-3.5 w-full items-stretch gap-[3px] overflow-hidden rounded-full bg-canvas p-[3px]"
       >
         {items.map((item, i) => (
           <span

@@ -20,8 +20,17 @@ function ScrollToTop() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
+
   return (
-    <div className="flex min-h-screen flex-col">
+    <div
+      className={[
+        'flex min-h-screen flex-col',
+        pathname === '/curriculum' ? 'curriculum-page' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <ScrollToTop />
       <a
         href="#main"

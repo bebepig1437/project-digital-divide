@@ -12,6 +12,25 @@ const parts = [
 const wishlistItems = ['Chargers', 'Batteries', 'SSDs', 'Cleaning supplies']
 const dropItems = ['Model', 'Count', 'Pickup location']
 
+const handoverSteps = [
+  {
+    title: 'Pickup and paperwork',
+    body: 'We meet your staff, sign the transfer paperwork, and load the devices.',
+  },
+  {
+    title: 'Bench check',
+    body: 'We clean each laptop, peel off old stickers, and check the screen, keyboard, and ports. About one in five machines needs a minor part swapped; the rest need software.',
+  },
+  {
+    title: 'Clean install and testing',
+    body: 'Working machines get a clean install and basic tools. We test Lubuntu, Linux Mint Xfce, ChromeOS, Raspberry Pi, and mini Windows 11, checking cold boot time, memory with eight open tabs, Wi-Fi, trackpad, and audio.',
+  },
+  {
+    title: 'Logged and handed off',
+    body: "Every machine is logged by serial number, hardware status, and assignment, so we can track each device from intake to a student's desk and show what parts and bench time a batch costs. Finished laptops are placed through Build It, Keep It workshops, counselor referrals, or community lending libraries.",
+  },
+]
+
 const chipClass =
   'rounded-md border border-line bg-wash px-3 py-1 text-sm font-semibold text-heading'
 
@@ -135,6 +154,42 @@ export default function Donate() {
               </a>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section id="handover" className="border-t border-line py-16 sm:py-20">
+        <div className="container-content grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+              What happens to donated laptops
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">
+              Donated laptops follow the same path from pickup to a student's desk.
+            </p>
+          </div>
+          <ol className="border-t border-line">
+            {handoverSteps.map((step, index) => (
+              <li
+                key={step.title}
+                className="grid grid-cols-[1.5rem_1fr] gap-3 border-b border-line py-5 sm:grid-cols-[2rem_1fr] sm:gap-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pt-0.5 text-sm font-extrabold tabular-nums text-brand-slate dark:text-brand-teal"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-muted">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

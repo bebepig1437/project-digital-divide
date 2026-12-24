@@ -46,3 +46,337 @@
     animation: none;
   }
 }
+
+/* Print: a paper handout. Every week prints (not just the selected tab),
+   each one starts a new page, and screen-only controls stay off the page. */
+@page {
+  margin: 0.55in 0.6in 0.6in;
+}
+
+@media print {
+  html:has(.curriculum-page),
+  html:has(.curriculum-page) body {
+    background: #ffffff !important;
+  }
+
+  .curriculum-page {
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+    --surface: #ffffff;
+    --border: #b8bbb7;
+    --text: #14191c;
+    --text-muted: #2a3237;
+    --text-subtle: #354045;
+    --brand-slate: #2d556e;
+    --brand-teal: #2d556e;
+    --brand-mid: #2d556e;
+    --brand-cyan: #2d556e;
+    --focus: #2d556e;
+    --btn-bg: #2d556e;
+    --btn-text: #ffffff;
+    --pill-bg: #ffffff;
+    --pill-text: #14191c;
+    color-scheme: light;
+    color: var(--text-muted);
+    background: #ffffff;
+  }
+
+  .curriculum-page > header,
+  .curriculum-page > footer,
+  .curriculum-page > .grain,
+  .curriculum-page > a.sr-only {
+    display: none !important;
+  }
+
+  .curriculum-page main {
+    display: block;
+    zoom: 0.86;
+  }
+
+  .curriculum-page .container-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .curriculum-page section {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .curriculum-page section + section {
+    margin-top: 18pt;
+  }
+
+  .curriculum-page .curriculum-dots,
+  .curriculum-page .photo-frame {
+    display: none !important;
+  }
+
+  .curriculum-page h1,
+  .curriculum-page h2,
+  .curriculum-page h3,
+  .curriculum-page h4,
+  .curriculum-page h5 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .curriculum-page h1 {
+    font-size: 25pt;
+    line-height: 1.08;
+  }
+
+  .curriculum-page h2 {
+    font-size: 19pt;
+    line-height: 1.1;
+  }
+
+  .curriculum-page h3 {
+    font-size: 16pt;
+    line-height: 1.15;
+  }
+
+  .curriculum-page h4 {
+    font-size: 12.5pt;
+  }
+
+  .curriculum-page p,
+  .curriculum-page li,
+  .curriculum-page dt,
+  .curriculum-page dd {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Hero facts */
+  .curriculum-page dl > div {
+    padding: 7pt 9pt !important;
+  }
+
+  .curriculum-page dl dd {
+    font-size: 16pt !important;
+  }
+
+  /* Safety cards: text only, one card per row on narrow paper */
+  .curriculum-page #safety ul > li {
+    padding: 8pt 10pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .curriculum-page #safety ul > li > span[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* Week overview rows: number, idea, takeaway in three columns. */
+  .curriculum-page #overview ol > li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .curriculum-page #overview ol > li > button,
+  .curriculum-page #overview ol > li > a {
+    grid-template-columns: 2rem minmax(0, 1.12fr) minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 3pt 10pt !important;
+    padding: 5pt 6pt !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .curriculum-page #overview ol > li > button > span:nth-child(2),
+  .curriculum-page #overview ol > li > a > span:nth-child(2),
+  .curriculum-page #overview ol > li > button > span:nth-child(3),
+  .curriculum-page #overview ol > li > a > span:nth-child(3),
+  .curriculum-page #overview ol > li > button > span:nth-child(4),
+  .curriculum-page #overview ol > li > a > span:nth-child(4) {
+    grid-row: 1 !important;
+  }
+
+  .curriculum-page #overview ol > li > button > span:nth-child(2),
+  .curriculum-page #overview ol > li > a > span:nth-child(2) {
+    grid-column: 1 !important;
+    align-items: center !important;
+  }
+
+  .curriculum-page #overview ol > li > button > span:nth-child(3),
+  .curriculum-page #overview ol > li > a > span:nth-child(3) {
+    grid-column: 2 !important;
+  }
+
+  .curriculum-page #overview ol > li > button > span:nth-child(4),
+  .curriculum-page #overview ol > li > a > span:nth-child(4) {
+    grid-column: 3 !important;
+  }
+
+  .curriculum-page #overview > div > p:last-child {
+    margin-top: 7pt !important;
+  }
+
+  /* Week explorer: drop the tabs and print all eight panels. */
+  .curriculum-page .week-explorer {
+    display: block !important;
+  }
+
+  .curriculum-page .week-explorer > div {
+    margin-top: 0 !important;
+  }
+
+  .curriculum-page .week-panel {
+    display: block !important;
+    margin: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+
+  .curriculum-page .week-panel[hidden] {
+    display: block !important;
+  }
+
+  .curriculum-page .week-panel + .week-panel {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .curriculum-page .week-panel > header {
+    background: transparent !important;
+    border-bottom: 1pt solid var(--border);
+    padding: 0 0 6pt !important;
+    margin-bottom: 8pt;
+  }
+
+  .curriculum-page .week-panel > header h3 {
+    margin-top: 4pt;
+  }
+
+  .curriculum-page .week-panel > div {
+    padding: 0 !important;
+  }
+
+  .curriculum-page #overview,
+  .curriculum-page #weeks,
+  .curriculum-page #capstone {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+  }
+
+  /* Tighter vertical rhythm in the week panels and the capstone. */
+  .curriculum-page .week-panel [class~="mt-8"],
+  .curriculum-page #capstone [class~="mt-8"] {
+    margin-top: 10pt !important;
+  }
+
+  .curriculum-page .week-panel [class~="mt-6"],
+  .curriculum-page #capstone [class~="mt-6"] {
+    margin-top: 7pt !important;
+  }
+
+  .curriculum-page .week-panel [class~="mt-4"],
+  .curriculum-page .week-panel [class~="mt-3"],
+  .curriculum-page #capstone [class~="mt-7"],
+  .curriculum-page #capstone [class~="mt-4"],
+  .curriculum-page #capstone [class~="mt-3"] {
+    margin-top: 6pt !important;
+  }
+
+  .curriculum-page .week-panel [class~="gap-5"],
+  .curriculum-page .week-panel [class~="gap-4"],
+  .curriculum-page #capstone [class~="gap-4"] {
+    gap: 8pt !important;
+  }
+
+  .curriculum-page .week-panel [class~="gap-3.5"],
+  .curriculum-page .week-panel [class~="gap-3"],
+  .curriculum-page .week-panel [class~="gap-2.5"],
+  .curriculum-page #capstone [class~="gap-3.5"] {
+    gap: 6pt !important;
+  }
+
+  .curriculum-page .week-panel [class~="gap-6"] {
+    gap: 7pt !important;
+  }
+
+  /* Week content blocks stay whole where they can. */
+  .curriculum-page .week-panel ol > li,
+  .curriculum-page .week-panel article,
+  .curriculum-page .week-panel .pitch-frame,
+  .curriculum-page .week-panel [class*="rounded-xl"],
+  .curriculum-page #capstone [class*="rounded-xl"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .curriculum-page .week-panel [class*="rounded-xl"][class*="bg-wash"],
+  .curriculum-page #capstone [class*="rounded-xl"][class*="bg-wash"] {
+    background: #ffffff !important;
+    padding: 8pt 10pt !important;
+  }
+
+  .curriculum-page .week-panel article {
+    padding: 8pt 10pt !important;
+  }
+
+  .curriculum-page .agenda-bar {
+    height: 8pt;
+  }
+
+  /* Capstone stacks into one column; the pitch frame stays. */
+  .curriculum-page #capstone > div > div {
+    display: block !important;
+  }
+
+  .curriculum-page #capstone > div > div > div + div {
+    margin-top: 12pt;
+  }
+
+  .curriculum-page #capstone .pitch-frame {
+    margin-top: 12pt;
+  }
+
+  /* Code blocks: dark text on paper, wrap long lines, keep each block whole. */
+  .curriculum-page .code-block {
+    background: #ffffff !important;
+    color: #14191c !important;
+    border: 0.75pt solid var(--border) !important;
+    border-radius: 6pt !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .curriculum-page .code-block figcaption {
+    border-bottom: 0.5pt solid var(--border) !important;
+    padding: 0 9pt;
+  }
+
+  .curriculum-page .code-block figcaption span {
+    color: #2a3237 !important;
+    padding: 5pt 0;
+  }
+
+  .curriculum-page .code-block > div {
+    overflow: visible !important;
+  }
+
+  .curriculum-page .code-block pre {
+    padding: 8pt 9pt !important;
+  }
+
+  .curriculum-page .code-block code {
+    color: #14191c !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !important;
+    font-size: 10pt !important;
+    line-height: 1.25 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+  }
+}

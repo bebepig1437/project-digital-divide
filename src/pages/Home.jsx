@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import WhatWeDo from '../components/WhatWeDo'
 import HomeHero from '../components/HomeHero'
 import { posts, formatDate } from '../lib/posts'
-import { inventoryTotals } from '../data/inventory'
 
 export default function Home() {
   const latestPosts = posts.slice(0, 2)
@@ -17,19 +16,10 @@ export default function Home() {
       {/* ---- 1. Hero ---- */}
       <HomeHero />
 
-      {/* ---- 2. One-sentence laptop count ---- */}
-      <section className="pb-12 sm:pb-16" aria-label="Laptops collected so far">
-        <div className="container-content">
-          <p className="text-2xl font-extrabold leading-tight tracking-tight text-heading sm:text-3xl sm:leading-tight">
-            {inventoryTotals.laptops} laptops from Alvin and Klein ISD so far.
-          </p>
-        </div>
-      </section>
-
-      {/* ---- 3. What we do + three routes ---- */}
+      {/* ---- 2. What we do + three routes ---- */}
       <WhatWeDo />
 
-      {/* ---- 4. Latest 2 updates ---- */}
+      {/* ---- 3. Latest 2 updates ---- */}
       <section className="border-t border-line py-16 sm:py-24">
         <div className="container-content">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -97,33 +87,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- 5. Compact action footer ---- */}
+      {/* ---- 4. Compact action footer ---- */}
       <section className="border-t border-line bg-wash py-16 sm:py-20">
-        <div className="container-content grid gap-10 md:grid-cols-2 md:gap-12">
-          <div className="flex flex-col items-start gap-4 py-1">
-            <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-heading sm:text-3xl sm:leading-[1.1]">
-              Join the bench.
-            </h2>
-            <p className="max-w-md text-base leading-relaxed text-ink">
-              Test laptops, mentor at a workshop, or reach out to a school district. We will reply by
-              email.
-            </p>
-            <Link to="/volunteer" className="btn-primary mt-auto">
-              Volunteer
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="flex flex-col items-start gap-4 py-1">
+        <div className="container-content">
+          <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-heading sm:text-3xl sm:leading-[1.1]">
               Request a laptop or donate parts.
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-ink">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-ink">
               Have spare chargers, parts, or retired laptops? Tell us what you have, or ask for a
               laptop for a student.
             </p>
-            <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-              <Link to="/donate#contact" className="btn-primary">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link to="/request" className="btn-primary">
                 Request a laptop
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>

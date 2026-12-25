@@ -9,7 +9,7 @@ const reasons = [
   'General inquiry',
 ]
 
-export default function ContactForm() {
+export default function ContactForm({ defaultReason = '' }) {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
 
   async function handleSubmit(e) {
@@ -87,7 +87,7 @@ export default function ContactForm() {
         <label className="field-label" htmlFor="c-reason">
           Reason for contact
         </label>
-        <select id="c-reason" name="reason" required defaultValue="" className="field-input">
+        <select id="c-reason" name="reason" required defaultValue={defaultReason} className="field-input">
           <option value="" disabled>
             Select a reason
           </option>

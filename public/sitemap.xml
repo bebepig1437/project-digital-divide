@@ -36,6 +36,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.projectdigitaldivide.org/request</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.projectdigitaldivide.org/newsletter/klein-isd-pickup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

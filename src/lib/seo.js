@@ -48,6 +48,12 @@ export const seo = {
       'Chip in for parts, send supplies from our Amazon wishlist, donate retired laptops, or request a laptop for a student from Project Digital Divide in Pearland, Texas.',
     path: '/donate',
   },
+  request: {
+    title: 'Request a laptop | Project Digital Divide',
+    description:
+      'Request a laptop for a Houston-area student from Project Digital Divide in Pearland, Texas. We have not placed any laptops yet; here is what happens after you ask.',
+    path: '/request',
+  },
   notFound: {
     title: 'Page not found | Project Digital Divide',
     description:

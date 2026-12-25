@@ -14,6 +14,7 @@ const staticRoutes = [
   { loc: '/numbers', changefreq: 'monthly', priority: '0.8' },
   { loc: '/volunteer', changefreq: 'monthly', priority: '0.8' },
   { loc: '/donate', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/request', changefreq: 'monthly', priority: '0.9' },
 ]
 
 // Minimal YAML-ish frontmatter parser (matches src/lib/posts.js).

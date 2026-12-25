@@ -9,6 +9,7 @@ import NewsletterPost from './pages/NewsletterPost'
 import Numbers from './pages/Numbers'
 import Volunteer from './pages/Volunteer'
 import Donate from './pages/Donate'
+import RequestLaptop from './pages/RequestLaptop'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/numbers" element={<Numbers />} />
           <Route path="/volunteer" element={<Volunteer />} />
           <Route path="/donate" element={<Donate />} />
+          <Route path="/request" element={<RequestLaptop />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

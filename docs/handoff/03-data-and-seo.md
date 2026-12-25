@@ -51,7 +51,7 @@ Rules:
 
 - `inventoryCards` `used.value` must add up to `inventoryTotals.usedValue` (now 4,000 + 4,500 + 1,000 = 9,500) and `retail.value` must add up to `inventoryTotals.retailValue` (14,000 + 10,000 + 3,000 = 27,000). There is a comment at the top of `inventory.js` with these sums. When the team gives new numbers, change card rows and totals together and check the Numbers page and the Home laptop count.
 - The published totals ($9,500 used, $27,000 retail) are pending team confirmation against the separate valuation chat (see the open items in `HANDOFF.md` and chapter 5). Do not change the data until the team says which sheet to stand behind. The `$12` unit cost is no longer in the data; it was removed with the pilot status fields.
-- Do not claim placements: `pilotStatus.devicesDeployed` stays `0` until laptops are actually with students, and the copy keeps saying the routes are planned.
+- Do not claim placements: `pilotStatus.devicesDeployed` stays `0` until laptops are actually with students. Home states placement status once in WhatWeDo ("Next: getting these to students. We're planning three ways."), the three route rows carry no status label, and `/request` says no laptops have been placed yet and none of the three routes has started.
 - `batches` in `inventory.js` and `partners` in `src/data/contributors.js` both describe the districts (Numbers uses `batches`; About's WiderCircle uses `partners`). Keep both in sync.
 - Do not mark a batch "Collected" until the pickup actually happened.
 - Only list OSes and bench checks the team has actually written about. "ChromeOS Flex" and "Raspberry Pi Desktop" are verified by the team's October bench notes (mirrored in the Alvin ISD story post); the story also lists "Windows 11 for comparison" as the fifth test system, while `bench.operatingSystems` keeps the four verified names. "mini Windows 11" stays off the site (licensing risk). Do not add a new OS to `bench.operatingSystems` without a real bench note or photo to back it.
@@ -70,6 +70,7 @@ Rules:
   - `site = { name, shortName, email: 'projectdigitaldivide.org@gmail.com', socials: { instagram } }`
   - `SUBMIT_ENDPOINT = '/api/submit'`
   - `donate = { hcbUrl: 'https://hcb.hackclub.com/donations/start/project-digital-divide', wishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/2BSB1I7207W2K?ref_=wl_share' }`. `hcbUrl` is the project's HCB giving page (title `Give to Project Digital Divide – HCB`); the Money row on `/donate` has a "Chip in through HCB" primary button that opens the URL in a new tab (`target="_blank" rel="noopener noreferrer"`). If it is set back to `null`, the button falls back to a mailto to `site.email` with subject "Chip in for parts".
+- Contact form default reason: `ContactForm` accepts an optional `defaultReason = ''` prop and sets the reason `<select>` to `defaultValue={defaultReason}`. `/request` passes `"Request a laptop for a student"`; `/donate` passes nothing, so it still starts on "Select a reason". Fields, names, validation, fetch, payload, and success/reset behavior are unchanged; after a successful submit and "Send another message" the form remounts with the same default reason.
 
 ### 7.4 Curriculum data (`src/data/curriculum.js`)
 
@@ -86,7 +87,7 @@ All facts and copy for `/curriculum` live here. Inline SVG icons live in `src/co
 
 ### 8.1 One source for page metadata
 
-- `src/lib/seo.js` exports `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage` (`${siteUrl}/logo.webp`) and `seo` with `home`, `about`, `curriculum`, `newsletter`, `numbers`, `volunteer`, `donate`, `notFound` entries (`title`, `description`, `path`). The old `hardware` entry was removed.
+- `src/lib/seo.js` exports `siteUrl` (`https://www.projectdigitaldivide.org`), `siteName`, `defaultImage` (`${siteUrl}/logo.webp`) and `seo` with `home`, `about`, `curriculum`, `newsletter`, `numbers`, `volunteer`, `donate`, `request`, `notFound` entries (`title`, `description`, `path`). The old `hardware` entry was removed.
 - `src/components/Seo.jsx` is the shared `<Helmet>` block every page renders first. Props: `title`, `description`, `path` (null on 404), `type` (`website` default, `article` for posts), `image`, `imageAlt`, `publishedTime`, `card` (`summary` default, `summary_large_image` for posts), `noindex`.
 - Output order: `<title>`, `meta description`, `meta robots` (always emitted: `index, follow` or `noindex`), `link canonical` (when `path`), `og:site_name`, `og:type`, `og:title`, `og:description`, `og:url` (when `path`), `og:image`, `og:image:alt`, optional `article:published_time`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`.
 - Posts (`NewsletterPost.jsx`) pass `title={`${post.title} | Project Digital Divide`}`, `description={post.excerpt}`, `path={`/newsletter/${slug}`}`, `type="article"`, `image={`${siteUrl}${post.image}`}`, `imageAlt`, `publishedTime={post.date}`, `card="summary_large_image"`.
@@ -96,9 +97,9 @@ All facts and copy for `/curriculum` live here. Inline SVG icons live in `src/co
 
 - One separator style everywhere: a pipe with spaces. Never use `&` in titles or descriptions.
 - Home: `Project Digital Divide | Student-Run Laptop Program in Pearland, TX`.
-- Other pages: `<Page> | Project Digital Divide`, where `<Page>` matches the nav label (About, Curriculum, Newsletter, Numbers, Volunteer, Donate). 404: `Page not found | Project Digital Divide`.
+- Other pages: `<Page> | Project Digital Divide`, where `<Page>` matches the nav label or page name (About, Curriculum, Newsletter, Numbers, Volunteer, Donate, Request a laptop). 404: `Page not found | Project Digital Divide`.
 - Posts: `<Post title> | Project Digital Divide`.
-- Descriptions are two plain sentences, page-specific, and name "Project Digital Divide in Pearland, Texas". Posts use their frontmatter `excerpt`. Do not claim laptops are already placed: Home and About say "get them ready for Houston students"; Newsletter says "getting devices ready for Houston-area students."
+- Descriptions are two plain sentences, page-specific, and name "Project Digital Divide in Pearland, Texas". Posts use their frontmatter `excerpt`. Do not claim laptops are already placed: Home and About say "get them ready for Houston students"; Newsletter says "getting devices ready for Houston-area students"; `/request` says "We have not placed any laptops yet; here is what happens after you ask." Home's hero says "Free laptops for Houston students, fixed up by three high schoolers" and WhatWeDo says "Next: getting these to students. We're planning three ways."
 - The design review pass updated the Home and About descriptions in `src/lib/seo.js` and all four Home-description occurrences in `index.html` (meta description, `og:description`, `twitter:description`, JSON-LD `description`), plus the Newsletter description and the Welcome and Introducing post excerpts. The story pass later replaced those posts with `alvin-isd-100-laptops.md`.
 
 | Route | Title | Meta description |
@@ -112,6 +113,7 @@ All facts and copy for `/curriculum` live here. Inline SVG icons live in `src/co
 | `/numbers` | Numbers \| Project Digital Divide | Numbers behind Project Digital Divide in Pearland, Texas: 200 laptops from Alvin ISD and Klein ISD, plus 200 chargers, and what each model is worth. We also list the operating systems we test on the bench. |
 | `/volunteer` | Volunteer \| Project Digital Divide | Volunteer with Project Digital Divide in Pearland, Texas. Help test and set up retired laptops, mentor at workshops, or reach out to school districts. |
 | `/donate` | Donate \| Project Digital Divide | Chip in for parts, send supplies from our Amazon wishlist, donate retired laptops, or request a laptop for a student from Project Digital Divide in Pearland, Texas. |
+| `/request` | Request a laptop \| Project Digital Divide | Request a laptop for a Houston-area student from Project Digital Divide in Pearland, Texas. We have not placed any laptops yet; here is what happens after you ask. |
 | 404 | Page not found \| Project Digital Divide | The page you are looking for is not here. Visit Project Digital Divide for our numbers, newsletter, and ways to help. |
 
 - `/hardware` has no route and no SEO entry of its own: it falls through to the 404 page (`noindex`). It is not in the sitemap. Use `/numbers` as the canonical page.
@@ -122,12 +124,13 @@ All facts and copy for `/curriculum` live here. Inline SVG icons live in `src/co
 - Every managed static tag has `data-rh="true"`. `react-helmet-async` looks for that attribute when it updates head tags. Without it, Helmet adds a second set of tags next to the static ones. That was the real cause of mixed Google descriptions: every inner page had two descriptions and two canonicals, with the Home values first.
 - Do not remove `data-rh="true"` from those tags, and do not add new static SEO tags without it. Non-Helmet tags that should stay untouched (geo tags, keywords, favicon, fonts, JSON-LD, theme-color) do not carry the attribute.
 - `theme-color` is `#FAFAF8` (light) and `#0E1A1F` (dark); the inline pre-paint script swaps it with the theme. `index.html` loads only Inter (400-800) from Google Fonts.
+- A second inline script in `index.html` (before the static description meta, no `data-rh`) adds `<link rel="preload" as="image" href="/news/klein-pickup-3.jpg" fetchpriority="high">` only when `location.pathname` is `/` or `/index.html`. It starts the Home hero photo at the same time as the app script; other routes skip it. Keep it outside Helmet and keep the path check.
 - When `Seo` renders, the static defaults are replaced by the page's own tags.
 
 ### 8.4 sitemap.xml, robots.txt, JSON-LD, Search Console
 
-- `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: **9 URLs** - `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/newsletter/klein-isd-pickup`, `/newsletter/alvin-isd-100-laptops`. Add new static routes there (and keep `/hardware` out; it has no route).
+- `scripts/generate-sitemap.mjs` runs first in `npm run build` and writes `public/sitemap.xml` from `staticRoutes` plus every post that has a `date`, newest first. Current output: **10 URLs** - `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/request` (monthly, priority 0.9), `/newsletter/klein-isd-pickup`, `/newsletter/alvin-isd-100-laptops`. Add new static routes there (and keep `/hardware` out; it has no route).
 - `public/robots.txt` allows all crawlers and points to `https://www.projectdigitaldivide.org/sitemap.xml`.
 - JSON-LD in `index.html`: NGO schema with name, URL, logo, email, address (Pearland, TX), areaServed, and `sameAs`; its description matches the Home description. `sameAs` lists only `https://github.com/projectdigitaldivide/website` (`7c00f88`). `nonprofitStatus` is not present (`a9c7065`): the project is fiscally sponsored by HCB, not a 501(c)(3) itself.
 - `google-site-verification` in `index.html` carries the real Search Console token `ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`, the same value as the apex DNS TXT record (`google-site-verification=ZDrUqx8Kipn9681MdjJ3uJdtLb3b0_D0gQ2nisOha9o`). If the token changes in Search Console, update the meta tag and the DNS record together. Requesting indexing happens in Search Console (URL Inspection -> Request indexing) and needs a signed-in account.
-- After deploying, use Search Console "Request indexing" for `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, and the two posts so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.
+- After deploying, use Search Console "Request indexing" for `/`, `/about`, `/curriculum`, `/newsletter`, `/numbers`, `/volunteer`, `/donate`, `/request`, and the two posts so Google re-reads the new titles and descriptions. The meta keywords tag is legacy and ignored by Google; it is harmless.

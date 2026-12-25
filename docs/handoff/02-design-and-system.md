@@ -11,6 +11,8 @@ Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff o
 > - **More photos, same brand:** photo trio in WhatWeDo, `/bench-joshua.jpg` in the Home help block, About header photo (`klein-pickup-1.jpg`, eager), Numbers batch columns with photos, Get involved photo duet (replaces the 2:1 photo), Volunteer photo, Workshop hero and capstone photos (3:2, `print:hidden`), mobile-visible Newsletter thumbnails, larger story grids. Request and 404 stay photo-free; Workshop gets no new photos until real Arduino photos exist.
 >
 > The text below still describes the earlier state; this note supersedes it where they differ. Build, browser, print, and screenshot checks are recorded in the December 25 notes in `HANDOFF.md` and chapter 5 (item 43).
+>
+> Hack Club research (recorded December 25, 2026): chapter 6 (`docs/handoff/06-hack-club-research.md`) holds the background research. Only the serif-heading idea was used (Newsreader, not Hack Club's Zarathustra or Phantom Sans); none of Hack Club's palette, stickers, polaroids, tilts, pills, or games were used.
 
 ## 5. Design direction: open pages, plain photos, real facts
 

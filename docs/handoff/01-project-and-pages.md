@@ -19,6 +19,8 @@ Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff o
 > Header: logo (Home), About, Numbers, Workshop, Newsletter, Get involved, theme toggle, and "Request a laptop" (`/request`). Footer: Home, About, Numbers, Workshop, Newsletter, Get involved, and "Request a laptop" (7 links). Sitemap: 10 URLs (`/`, `/about`, `/workshop`, `/newsletter`, `/numbers`, `/get-involved`, `/volunteer`, `/request`, `/newsletter/klein-isd-pickup`, `/newsletter/alvin-isd-100-laptops`). The old `/curriculum` and `/donate` route details later in this chapter are superseded by this block until the chapter is rewritten.
 >
 > Photo-led style refresh (same commit): spec `docs/superpowers/specs/2026-12-25-photo-led-style-refresh.md`, plan `docs/superpowers/plans/2026-12-25-photo-led-style-refresh.md`. It changes no route; the rules and checks are in chapter 2, chapter 4, `HANDOFF.md`, and chapter 5 item 43.
+>
+> Hack Club research (recorded December 25, 2026): chapter 6, `docs/handoff/06-hack-club-research.md`, holds the full notes on Hack Club's site, design system, styling, and interactivity. It is reference only.
 
 ## 2. What the project is (facts only)
 

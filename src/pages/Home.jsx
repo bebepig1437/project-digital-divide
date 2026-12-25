@@ -4,10 +4,21 @@ import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import WhatWeDo from '../components/WhatWeDo'
 import HomeHero from '../components/HomeHero'
+import StatGrid from '../components/StatGrid'
+import Photo from '../components/Photo'
+import { photos } from '../data/photos'
 import { posts, formatDate } from '../lib/posts'
+import { inventoryTotals, pilotStatus } from '../data/inventory'
+
+const num = (n) => n.toLocaleString('en-US')
 
 export default function Home() {
-  const latestPosts = posts.slice(0, 2)
+  const latestPost = posts[0]
+  const proof = [
+    { value: num(inventoryTotals.laptops), label: 'laptops collected' },
+    { value: num(inventoryTotals.districts), label: 'school districts' },
+    { value: num(pilotStatus.devicesDeployed), label: 'laptops placed with students yet' },
+  ]
 
   return (
     <>
@@ -16,95 +27,115 @@ export default function Home() {
       {/* ---- 1. Hero ---- */}
       <HomeHero />
 
-      {/* ---- 2. What we do + three routes ---- */}
+      {/* ---- 2. Proof ---- */}
+      <section className="border-t border-line py-12 sm:py-16" aria-labelledby="home-proof-title">
+        <div className="container-content">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2
+              id="home-proof-title"
+              className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]"
+            >
+              Where things stand
+            </h2>
+            <Link to="/numbers" className="link-more w-fit">
+              See all the numbers
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <StatGrid className="mt-8" items={proof} />
+
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink sm:text-[17px]">
+            Both batches came to us retired from Alvin ISD and Klein ISD. We have not placed any
+            laptops with students yet. That is the next step.
+          </p>
+        </div>
+      </section>
+
+      {/* ---- 3. What we do + three planned routes ---- */}
       <WhatWeDo />
 
-      {/* ---- 3. Latest 2 updates ---- */}
+      {/* ---- 4. Latest update ---- */}
       <section className="border-t border-line py-16 sm:py-24">
         <div className="container-content">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
-              Latest from the newsletter
+            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+              Latest update
             </h2>
             <Link to="/newsletter" className="link-more w-fit">
               All posts
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink sm:text-[17px]">
-            Updates from our pickups, fixes, and build sessions.
-          </p>
 
-          {latestPosts.length === 0 ? (
+          {!latestPost ? (
             <p className="mt-8 text-base text-ink">No posts yet. Check back soon.</p>
           ) : (
-            <ul className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-8">
-              {latestPosts.map((post) => (
-                <li key={post.slug} className="h-full">
-                  <Link
-                    to={`/newsletter/${post.slug}`}
-                    className="group flex h-full flex-col text-ink"
-                  >
-                    {post.image ? (
-                      <figure>
-                        <img
-                          src={post.image}
-                          alt={post.imageAlt || post.title}
-                          loading="lazy"
-                          className="aspect-[3/2] w-full rounded-xl object-cover"
-                        />
-                      </figure>
-                    ) : null}
-                    <div className="flex flex-1 flex-col pt-5">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <time className="text-sm text-muted" dateTime={post.date}>
-                          {formatDate(post.date)}
-                        </time>
-                        {post.status ? (
-                          <span className="text-sm font-medium text-ink">{post.status}</span>
-                        ) : null}
-                      </div>
-                      <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight text-heading transition-colors group-hover:text-brand-slate dark:group-hover:text-brand-teal">
-                        {post.title}
-                      </h3>
-                      <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink">
-                        {post.excerpt}
-                      </p>
-                      <span className="link-more mt-auto pt-4">
-                        Read the article
-                        <ArrowRight
-                          size={16}
-                          className="transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transform-none"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Link
+              to={`/newsletter/${latestPost.slug}`}
+              className="group mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14"
+            >
+              {latestPost.image ? (
+                <figure className="overflow-hidden rounded-xl">
+                  <Photo
+                    src={latestPost.image}
+                    alt={latestPost.imageAlt || latestPost.title}
+                    ratio="3/2"
+                    zoom
+                  />
+                </figure>
+              ) : null}
+
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <time className="text-sm text-muted" dateTime={latestPost.date}>
+                    {formatDate(latestPost.date)}
+                  </time>
+                  {latestPost.status ? (
+                    <span className="text-sm font-medium text-ink">{latestPost.status}</span>
+                  ) : null}
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading transition-colors group-hover:text-brand-slate sm:text-4xl sm:leading-[1.08] dark:group-hover:text-brand-teal">
+                  {latestPost.title}
+                </h3>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-lg">
+                  {latestPost.excerpt}
+                </p>
+                <span className="link-more mt-5">
+                  Read the update
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transform-none"
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
+            </Link>
           )}
         </div>
       </section>
 
-      {/* ---- 4. Compact action footer ---- */}
+      {/* ---- 5. Help block ---- */}
       <section className="border-t border-line bg-wash py-16 sm:py-20">
-        <div className="container-content">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-heading sm:text-3xl sm:leading-[1.1]">
-              Request a laptop or donate parts.
+        <div className="container-content grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <figure className="overflow-hidden rounded-xl">
+            <Photo src={photos.benchJoshua.src} alt={photos.benchJoshua.alt} ratio="3/2" />
+          </figure>
+          <div>
+            <h2 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              Keep the next batch moving.
             </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-ink">
-              Have spare chargers, parts, or retired laptops? Tell us what you have, or ask for a
-              laptop for a student.
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink">
+              Have spare laptops, chargers, or parts? Want to help on the bench? Or need a laptop
+              for a student? Tell us what you have or need.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link to="/request" className="btn-primary">
-                Request a laptop
+              <Link to="/get-involved" className="btn-primary">
+                Get involved
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
-              <Link to="/donate" className="btn-secondary">
-                Donate or contact us
+              <Link to="/request" className="btn-secondary">
+                Request a laptop
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>

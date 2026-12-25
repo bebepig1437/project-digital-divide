@@ -52,4 +52,8 @@ export const photos = {
     src: '/photos/asleep-on-laptops.jpg',
     alt: 'A team member resting their head on a stack of laptops at the table',
   },
+  benchJoshua: {
+    src: '/bench-joshua.jpg',
+    alt: 'Joshua testing laptops at the bench.',
+  },
 }

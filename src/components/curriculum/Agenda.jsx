@@ -12,7 +12,7 @@ export default function Agenda({ items }) {
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h4 className="font-display text-lg font-extrabold tracking-tight text-heading">Agenda</h4>
+        <h4 className="font-display text-lg font-semibold tracking-tight text-heading">Agenda</h4>
         <span className="text-sm font-medium text-ink">{total} minutes</span>
       </div>
 

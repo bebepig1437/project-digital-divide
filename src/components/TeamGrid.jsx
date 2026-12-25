@@ -1,3 +1,4 @@
+import Photo from './Photo'
 import { team } from '../data/team'
 
 // The About roster shows active leads only; inactive members stay out.
@@ -10,7 +11,7 @@ export default function TeamGrid() {
       <div className="container-content">
         <h2
           id="team-heading"
-          className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]"
+          className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]"
         >
           The three of us.
         </h2>
@@ -19,14 +20,9 @@ export default function TeamGrid() {
           {roster.map((m) => (
             <article key={m.name}>
               {m.photo ? (
-                <img
-                  src={m.photo}
-                  alt={m.name}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full rounded-xl object-cover"
-                />
+                <Photo src={m.photo} alt={m.name} ratio="4/5" />
               ) : null}
-              <h3 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight">{m.name}</h3>
+              <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-tight">{m.name}</h3>
               <p className="mt-1 text-sm font-medium text-ink">{m.focus}</p>
               <p className="mt-3 text-base leading-relaxed text-ink">{m.bio}</p>
             </article>

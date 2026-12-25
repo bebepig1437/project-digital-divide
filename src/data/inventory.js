@@ -110,6 +110,9 @@ export const batches = [
     detail: '100 laptops (4 GB RAM) and 100 Dell 65W USB-C chargers',
     status: 'Collected',
     date: '2026',
+    photo: '/photos/alvin-pickup-hand-truck.jpg',
+    photoAlt:
+      'A hand truck loaded with stacks of Dell Latitude 3130 laptops in a home entryway while a team member carries one laptop to the open front door',
   },
   {
     district: 'Klein ISD',
@@ -120,6 +123,8 @@ export const batches = [
     detail: '100 Chromebooks and 100 Lenovo 45W USB-C chargers',
     status: 'Collected',
     date: 'December 2026',
+    photo: '/news/klein-pickup-2.jpg',
+    photoAlt: 'The Project Digital Divide team with the loaded car after the Klein ISD pickup',
   },
 ]
 

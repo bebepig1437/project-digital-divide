@@ -11,7 +11,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.projectdigitaldivide.org/curriculum</loc>
+    <loc>https://www.projectdigitaldivide.org/workshop</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -26,12 +26,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.projectdigitaldivide.org/volunteer</loc>
+    <loc>https://www.projectdigitaldivide.org/get-involved</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.projectdigitaldivide.org/donate</loc>
+    <loc>https://www.projectdigitaldivide.org/volunteer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

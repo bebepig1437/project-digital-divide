@@ -7,9 +7,10 @@ import ThemeToggle from './ThemeToggle'
 
 const links = [
   { to: '/about', label: 'About' },
-  { to: '/curriculum', label: 'Curriculum' },
+  { to: '/numbers', label: 'Numbers' },
+  { to: '/workshop', label: 'Workshop' },
   { to: '/newsletter', label: 'Newsletter' },
-  { to: '/donate', label: 'Donate' },
+  { to: '/get-involved', label: 'Get involved' },
 ]
 
 const navActive =
@@ -21,7 +22,7 @@ export default function Navbar() {
   const [theme, toggleTheme] = useTheme()
   const location = useLocation()
 
-  useEffect(() => setOpen(false), [location.pathname])
+  useEffect(() => setOpen(false), [location.key])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -40,7 +41,7 @@ export default function Navbar() {
       <nav className="container-content flex h-16 items-center justify-between md:h-[72px]" aria-label="Main">
         <Link to="/" className="flex min-w-0 items-center gap-1.5 transition-opacity hover:opacity-80 sm:gap-2.5">
           <BrandMark className="h-8 w-9 sm:h-9 sm:w-10" />
-          <span className="whitespace-nowrap font-display text-base font-bold leading-none tracking-tight text-brand-slate max-[359px]:text-sm dark:text-heading sm:text-[17px]">
+          <span className="whitespace-nowrap font-sans text-base font-bold leading-none tracking-tight text-brand-slate max-[359px]:text-sm dark:text-heading sm:text-[17px]">
             Project Digital Divide
           </span>
         </Link>

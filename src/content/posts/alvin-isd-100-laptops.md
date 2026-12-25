@@ -9,7 +9,7 @@ imageAlt: Three team members loading a box of Dell Latitude 3130 laptops into th
 askTitle: We need chargers and SSDs.
 askBody: Chargers and SSDs are the parts we need most to finish this batch and keep repairs going. Your gift goes through our fiscal sponsor, HCB.
 askButton: Donate parts
-askHref: /donate
+askHref: /get-involved#give
 ---
 
 ## The pickup

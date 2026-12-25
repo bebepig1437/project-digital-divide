@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import Photo from './Photo'
 
 const headingPattern = /^##\s+(.+)$/
 const photoPattern = /^!\[([^\]]*)\]\((\S+)\)$/
@@ -39,14 +40,7 @@ function parseStory(markdown) {
 function StoryPhoto({ src, alt, eager = false }) {
   return (
     <figure>
-      <img
-        src={src}
-        alt={alt || ''}
-        width="800"
-        height="533"
-        loading={eager ? 'eager' : 'lazy'}
-        className="aspect-[3/2] w-full rounded-lg object-cover"
-      />
+      <Photo src={src} alt={alt || ''} ratio="3/2" loading={eager ? 'eager' : 'lazy'} />
     </figure>
   )
 }
@@ -54,7 +48,7 @@ function StoryPhoto({ src, alt, eager = false }) {
 function StoryHeading({ children, compact = false }) {
   return (
     <h2
-      className={`font-extrabold leading-[1.1] tracking-tight text-heading ${
+      className={`font-display font-semibold leading-[1.08] tracking-[-0.015em] text-heading ${
         compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
       }`}
     >
@@ -85,7 +79,7 @@ export default function NewsletterStory({ post }) {
           return (
             <section key={key} className="mt-14">
               {section.heading && <StoryHeading compact>{section.heading}</StoryHeading>}
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 <PhotoList photos={section.photos} />
               </div>
             </section>
@@ -108,7 +102,11 @@ export default function NewsletterStory({ post }) {
               </div>
 
               {section.photos.length > 0 && (
-                <div className={`grid gap-4 ${reverse ? 'lg:order-1' : ''}`}>
+                <div
+                  className={`grid gap-4 ${section.photos.length > 1 ? 'sm:grid-cols-2' : ''} ${
+                    reverse ? 'lg:order-1' : ''
+                  }`}
+                >
                   <PhotoList photos={section.photos} />
                 </div>
               )}

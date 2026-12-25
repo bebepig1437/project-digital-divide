@@ -32,6 +32,7 @@
   --band-dark-muted: var(--brand-cyan);
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
 
   --focus: var(--brand-slate);
   color-scheme: light;
@@ -161,17 +162,31 @@
     box-sizing: content-box;
   }
 
+  .photo-zoom {
+    transition: transform 300ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .group:hover .photo-zoom {
+      transform: scale(1.02);
+    }
+  }
+
+  .group:focus-visible .photo-zoom {
+    transform: scale(1.02);
+  }
+
   /* Markdown styling for newsletter posts */
   .prose-pdd {
     @apply text-[1.0625rem] leading-[1.75] text-ink sm:text-lg;
   }
 
   .prose-pdd h2 {
-    @apply mt-12 mb-3 font-display text-2xl font-extrabold leading-[1.1] tracking-tight text-heading sm:text-3xl;
+    @apply mt-12 mb-3 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08];
   }
 
   .prose-pdd h3 {
-    @apply mt-9 mb-2 font-display text-xl font-extrabold leading-snug tracking-tight text-heading sm:text-2xl;
+    @apply mt-9 mb-2 font-display text-xl font-semibold leading-snug tracking-tight text-heading sm:text-2xl;
   }
 
   .prose-pdd p {
@@ -252,6 +267,9 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .photo-zoom {
+    transform: none !important;
   }
   *,
   *::before,

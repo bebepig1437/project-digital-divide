@@ -29,7 +29,7 @@ export default {
         muted: 'rgb(from var(--text-subtle) r g b / <alpha-value>)',
       },
       fontFamily: {
-        display: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
         sans: ['var(--font-sans)'],
         mono: ['var(--font-sans)'],
       },

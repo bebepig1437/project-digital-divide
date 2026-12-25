@@ -8,8 +8,8 @@ import WeekDot from './WeekDot'
 const navButton =
   'group inline-flex min-w-0 items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-wash active:scale-[0.99] motion-reduce:transform-none sm:max-w-[48%]'
 
-const subHeading = 'font-display text-lg font-extrabold tracking-tight text-heading'
-const numeral = 'font-display text-xl font-extrabold leading-[1.08] tracking-tight tabular-nums'
+const subHeading = 'font-display text-lg font-semibold tracking-tight text-heading'
+const numeral = 'font-sans text-xl font-extrabold leading-[1.08] tracking-tight tabular-nums'
 const pad = (number) => String(number).padStart(2, '0')
 
 function materialsHeading(week) {
@@ -31,7 +31,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
             <p className="text-sm font-medium text-ink">{week.minutes} minutes</p>
           </div>
 
-          <h3 className="font-display text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl sm:leading-[1.1]">
+          <h3 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] sm:text-3xl sm:leading-[1.08]">
             {week.title}
           </h3>
 
@@ -87,7 +87,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
             <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {week.tracks.map((track) => (
                 <div key={track.name} className="min-w-0">
-                  <p className="font-display text-lg font-extrabold leading-snug tracking-tight text-heading">
+                  <p className="font-display text-lg font-semibold leading-snug tracking-tight text-heading">
                     {track.name}
                   </p>
                   <p className="mt-1.5 text-base leading-relaxed text-ink">{track.detail}</p>
@@ -108,7 +108,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
                     className="flex-none text-brand-teal"
                     aria-hidden="true"
                   />
-                  <h4 className="min-w-0 font-display text-lg font-extrabold tracking-tight text-heading">
+                  <h4 className="min-w-0 font-display text-lg font-semibold tracking-tight text-heading">
                     {extra.title}
                   </h4>
                 </div>
@@ -136,7 +136,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-ink">Mission {pad(i + 1)}</p>
-                      <h5 className="mt-1 min-w-0 font-display text-xl font-extrabold leading-tight tracking-tight text-heading">
+                      <h5 className="mt-1 min-w-0 font-display text-xl font-semibold leading-tight tracking-tight text-heading">
                         {card.name}
                       </h5>
                     </div>
@@ -168,7 +168,7 @@ export default function WeekPanel({ week, prev, next, onSelect }) {
                 className="flex-none text-brand-teal"
                 aria-hidden="true"
               />
-              <h4 className="min-w-0 font-display text-lg font-extrabold tracking-tight text-heading">
+              <h4 className="min-w-0 font-display text-lg font-semibold tracking-tight text-heading">
                 Instructor notes
               </h4>
             </div>

@@ -1,4 +1,5 @@
-import { inventoryTotals } from '../data/inventory'
+import Photo from './Photo'
+import { photos } from '../data/photos'
 
 const routes = [
   {
@@ -18,43 +19,35 @@ const routes = [
 
 export default function WhatWeDo() {
   return (
-    <section className="bg-wash py-12 sm:py-16">
+    <section className="border-t border-line bg-wash py-16 sm:py-20">
       <div className="container-content">
-        <p className="text-base font-semibold leading-relaxed text-heading sm:text-lg">
-          {inventoryTotals.laptops} laptops from Alvin and Klein ISD so far.
-        </p>
-
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-14">
-          <div>
-            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
-              How a laptop gets to a student
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
-              We pick up retired laptops from school districts, clean them, check the screens,
-              keyboards, and ports, and install light software that runs well on older machines.
-              Next: getting these to students. We're planning three ways.
-            </p>
-          </div>
-
-          <figure>
-            <img
-              src="/photos/joshua-working-laptop.jpg"
-              alt="Joshua working on a Dell laptop at a table during a build session"
-              width="800"
-              height="533"
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_40%]"
-            />
-          </figure>
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-14">
+          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+            How a laptop gets to a student
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
+            We pick up retired laptops from school districts, clean them, check the screens,
+            keyboards, and ports, and install light software that runs well on older machines.
+            Next, we will get them to students. None of the routes below has started yet.
+          </p>
         </div>
 
-        <ul className="mt-10 border-t border-line">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <Photo src={photos.kleinCar.src} alt={photos.kleinCar.alt} ratio="3/2" />
+          <Photo src={photos.joshuaWorking.src} alt={photos.joshuaWorking.alt} ratio="3/2" />
+          <Photo src={photos.laptopStacks.src} alt={photos.laptopStacks.alt} ratio="3/2" />
+        </div>
+
+        <h3 className="mt-12 text-xl font-semibold leading-snug tracking-tight text-heading sm:text-2xl">
+          Three planned routes
+        </h3>
+        <ul className="mt-4 border-t border-line">
           {routes.map((route) => (
             <li
               key={route.label}
               className="border-b border-line py-5 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-6"
             >
-              <p className="font-display text-lg font-extrabold leading-snug tracking-tight text-heading">
+              <p className="font-display text-lg font-semibold leading-snug tracking-tight text-heading">
                 {route.label}
               </p>
               <p className="text-base leading-relaxed text-ink">{route.detail}</p>

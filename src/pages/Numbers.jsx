@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ChevronDown } from 'lucide-react'
 import Seo from '../components/Seo'
 import StatGrid from '../components/StatGrid'
+import Photo from '../components/Photo'
 import { seo } from '../lib/seo'
-import { photos } from '../data/photos'
 import {
   inventoryUpdated,
   inventoryTotals,
@@ -34,7 +34,7 @@ export default function Numbers() {
       {/* ---- Header ---- */}
       <section>
         <div className="container-content pb-10 pt-12 sm:pb-14 sm:pt-16">
-          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Numbers
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">
@@ -56,7 +56,7 @@ export default function Numbers() {
       {/* ---- What we collected ---- */}
       <section className="border-t border-line py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             What we collected
           </h2>
 
@@ -65,19 +65,14 @@ export default function Numbers() {
               <li key={card.id} className="flex h-full flex-col">
                 {card.photo ? (
                   <figure>
-                    <img
-                      src={card.photo}
-                      alt={card.photoAlt}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full rounded-xl object-cover"
-                    />
+                    <Photo src={card.photo} alt={card.photoAlt} ratio="4/3" />
                   </figure>
                 ) : null}
 
                 <p className="mt-5 text-sm text-muted">
                   {card.district} · {card.count} units
                 </p>
-                <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-tight">
+                <h3 className="mt-1 text-xl font-semibold leading-tight tracking-tight">
                   {card.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink">{card.specs.join(' · ')}</p>
@@ -104,7 +99,7 @@ export default function Numbers() {
       {/* ---- Bench progress / OS notes ---- */}
       <section className="border-y border-line bg-wash py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             OS notes from the bench
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -116,7 +111,7 @@ export default function Numbers() {
 
           <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <h3 className="text-xl font-extrabold leading-tight tracking-tight">
+              <h3 className="text-xl font-semibold leading-tight tracking-tight">
                 Operating systems in testing
               </h3>
               <ul className="mt-4 border-t border-line">
@@ -129,7 +124,7 @@ export default function Numbers() {
             </div>
 
             <div>
-              <h3 className="text-xl font-extrabold leading-tight tracking-tight">What we check</h3>
+              <h3 className="text-xl font-semibold leading-tight tracking-tight">What we check</h3>
               <ul className="mt-4 grid gap-3">
                 {bench.checks.map((check) => (
                   <li
@@ -157,48 +152,40 @@ export default function Numbers() {
       {/* ---- Where it came from ---- */}
       <section className="py-16 sm:py-20">
         <div className="container-content">
-          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
             Where it came from
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
             Two districts, two batches, both collected.
           </p>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14">
-            <div className="grid gap-8">
-              {batches.map((batch) => (
-                <article key={batch.district}>
-                  <div className="flex h-10 items-center">
-                    <img
-                      src={batch.logo}
-                      alt={`${batch.district} logo`}
-                      width={batch.logoWidth}
-                      height={batch.logoHeight}
-                      loading="lazy"
-                      className="logo-mark"
-                    />
-                  </div>
-                  <h3 className="mt-4 text-xl font-extrabold leading-tight tracking-tight">
-                    {batch.district}
-                  </h3>
-                  <p className="mt-1 text-base font-medium text-ink">{batch.model}</p>
-                  <p className="mt-1 text-base leading-relaxed text-ink">{batch.detail}</p>
-                  <p className="mt-3 text-sm font-medium text-ink">
-                    {batch.status} in {batch.date}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <figure>
-              <img
-                src={photos.alvinHandTruck.src}
-                alt={photos.alvinHandTruck.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full rounded-xl object-cover"
-              />
-            </figure>
-          </div>
+          <ul className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-8">
+            {batches.map((batch) => (
+              <li key={batch.district}>
+                <figure className="overflow-hidden rounded-xl">
+                  <Photo src={batch.photo} alt={batch.photoAlt} ratio="3/2" />
+                </figure>
+                <div className="mt-5 flex h-10 items-center">
+                  <img
+                    src={batch.logo}
+                    alt={`${batch.district} logo`}
+                    width={batch.logoWidth}
+                    height={batch.logoHeight}
+                    loading="lazy"
+                    className="logo-mark"
+                  />
+                </div>
+                <h3 className="mt-4 text-xl font-semibold leading-tight tracking-tight">
+                  {batch.district}
+                </h3>
+                <p className="mt-1 text-base font-medium text-ink">{batch.model}</p>
+                <p className="mt-1 text-base leading-relaxed text-ink">{batch.detail}</p>
+                <p className="mt-3 text-sm font-medium text-ink">
+                  {batch.status} in {batch.date}
+                </p>
+              </li>
+            ))}
+          </ul>
 
           <Link to="/newsletter/klein-isd-pickup" className="link-more mt-8">
             Read the Klein ISD pickup story
@@ -211,7 +198,7 @@ export default function Numbers() {
       <section className="border-t border-line py-12 sm:py-16">
         <div className="container-content">
           <details className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-extrabold tracking-tight text-heading sm:text-2xl [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold tracking-tight text-heading sm:text-2xl [&::-webkit-details-marker]:hidden">
               How we estimated these values
               <ChevronDown
                 size={20}
@@ -227,7 +214,7 @@ export default function Numbers() {
                 {valueTotals.map((row) => (
                   <div key={row.id}>
                     <p className="text-sm font-medium text-ink">{row.basis}</p>
-                    <p className="mt-2 font-display text-3xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading">
+                    <p className="mt-2 font-sans text-3xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading">
                       {usd(row.value)}
                     </p>
                     <p className="mt-2 text-base leading-relaxed text-ink">{row.name}</p>
@@ -241,7 +228,7 @@ export default function Numbers() {
                     key={note.title}
                     className="grid gap-1.5 border-t border-line py-5 sm:grid-cols-[0.8fr_1.2fr] sm:gap-6"
                   >
-                    <h3 className="text-base font-extrabold leading-snug tracking-tight text-heading">
+                    <h3 className="text-base font-semibold leading-snug tracking-tight text-heading">
                       {note.title}
                     </h3>
                     <p className="text-base leading-relaxed text-ink">{note.body}</p>
@@ -255,6 +242,53 @@ export default function Numbers() {
               </p>
             </div>
           </details>
+        </div>
+      </section>
+
+      {/* ---- Links ---- */}
+      <section className="border-t border-line py-12 sm:py-16">
+        <div className="container-content">
+          <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
+            Where to go next
+          </h2>
+          <ul className="mt-8 grid gap-8 border-t border-line pt-8 sm:grid-cols-3 sm:gap-10">
+            <li>
+              <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+                Read the pickup stories
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-ink">
+                Photos and notes from both districts.
+              </p>
+              <Link to="/newsletter" className="link-more mt-3">
+                Newsletter
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+            <li>
+              <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+                Meet the team
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-ink">
+                The three students behind the bench.
+              </p>
+              <Link to="/about" className="link-more mt-3">
+                About
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+            <li>
+              <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+                Help the next step
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-ink">
+                Give parts, volunteer, or ask for a laptop.
+              </p>
+              <Link to="/get-involved" className="link-more mt-3">
+                Get involved
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
     </>

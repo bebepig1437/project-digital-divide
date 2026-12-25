@@ -9,11 +9,11 @@ const OUT = join(process.cwd(), 'public/sitemap.xml')
 const staticRoutes = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/about', changefreq: 'monthly', priority: '0.8' },
-  { loc: '/curriculum', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/workshop', changefreq: 'monthly', priority: '0.8' },
   { loc: '/newsletter', changefreq: 'weekly', priority: '0.8' },
   { loc: '/numbers', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/get-involved', changefreq: 'monthly', priority: '0.8' },
   { loc: '/volunteer', changefreq: 'monthly', priority: '0.8' },
-  { loc: '/donate', changefreq: 'monthly', priority: '0.8' },
   { loc: '/request', changefreq: 'monthly', priority: '0.9' },
 ]
 

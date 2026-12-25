@@ -25,14 +25,14 @@ export default function RequestLaptop() {
       <section className="container-content py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
           <div>
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
+            <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
               Request a laptop
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
               We have not placed any laptops with students yet. We are planning three ways to get
               them there, so we cannot promise a laptop or a date.
             </p>
-            <h2 className="mt-10 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl">
+            <h2 className="mt-10 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl">
               What happens after you ask
             </h2>
             <ol className="mt-5 border-t border-line">
@@ -48,7 +48,7 @@ export default function RequestLaptop() {
                     {index + 1}
                   </span>
                   <div>
-                    <h3 className="text-lg font-extrabold leading-snug tracking-tight text-heading">
+                    <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
                       {step.title}
                     </h3>
                     <p className="mt-1.5 max-w-xl text-base leading-relaxed text-ink">
@@ -61,7 +61,7 @@ export default function RequestLaptop() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl">
+            <h2 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl">
               Send a request
             </h2>
             <div className="mt-6">

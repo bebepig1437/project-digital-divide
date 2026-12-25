@@ -18,11 +18,11 @@ export const seo = {
       'Meet the three high schoolers behind Project Digital Divide in Pearland, Texas. We pick up retired laptops from school districts, set them up, and get them ready for Houston students at no cost to families.',
     path: '/about',
   },
-  curriculum: {
-    title: 'Curriculum | Project Digital Divide',
+  workshop: {
+    title: 'Workshop | Project Digital Divide',
     description:
-      'The Arduino workshop curriculum from Project Digital Divide in Pearland, Texas: eight weekly 60-minute sessions for pairs sharing one Arduino Uno kit, ending with a 90-minute Demo Day showcase.',
-    path: '/curriculum',
+      'The Arduino workshop from Project Digital Divide in Pearland, Texas: eight weekly 60-minute sessions for pairs sharing one Arduino Uno kit, ending with a 90-minute Demo Day showcase.',
+    path: '/workshop',
   },
   newsletter: {
     title: 'Newsletter | Project Digital Divide',
@@ -36,17 +36,17 @@ export const seo = {
       'Numbers behind Project Digital Divide in Pearland, Texas: 200 laptops from Alvin ISD and Klein ISD, plus 200 chargers, and what each model is worth. We also list the operating systems we test on the bench.',
     path: '/numbers',
   },
+  getInvolved: {
+    title: 'Get involved | Project Digital Divide',
+    description:
+      'Get involved with Project Digital Divide in Pearland, Texas. Give money through HCB, send supplies, donate laptops, or contact the team.',
+    path: '/get-involved',
+  },
   volunteer: {
     title: 'Volunteer | Project Digital Divide',
     description:
-      'Volunteer with Project Digital Divide in Pearland, Texas. Help test and set up retired laptops, mentor at workshops, or reach out to school districts.',
+      'Volunteer with Project Digital Divide in Pearland, Texas. Help test laptops on the bench, mentor at workshops, talk to school districts, or work on the website.',
     path: '/volunteer',
-  },
-  donate: {
-    title: 'Donate | Project Digital Divide',
-    description:
-      'Chip in for parts, send supplies from our Amazon wishlist, donate retired laptops, or request a laptop for a student from Project Digital Divide in Pearland, Texas.',
-    path: '/donate',
   },
   request: {
     title: 'Request a laptop | Project Digital Divide',

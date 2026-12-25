@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ArrowLeft } from 'lucide-react'
 import Seo from '../components/Seo'
+import Photo from '../components/Photo'
 import NewsletterStory from '../components/NewsletterStory'
 import { seo, siteUrl } from '../lib/seo'
 import { posts, getPost, formatDate } from '../lib/posts'
@@ -12,7 +13,7 @@ const backLink = 'link-more'
 function MarkdownImage({ src, alt }) {
   return (
     <figure>
-      <img src={src} alt={alt || ''} loading="lazy" />
+      <Photo src={src} alt={alt || ''} ratio="3/2" />
     </figure>
   )
 }
@@ -42,7 +43,7 @@ export default function NewsletterPost() {
       <>
         <Seo {...seo.notFound} noindex />
         <section className="mx-auto w-full max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
-          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             Post not found
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-ink sm:text-lg">
@@ -94,7 +95,7 @@ export default function NewsletterPost() {
             </time>
             {post.status ? <span className="text-sm font-medium text-ink">{post.status}</span> : null}
           </div>
-          <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{post.excerpt}</p>
@@ -106,11 +107,7 @@ export default function NewsletterPost() {
           <>
             {post.image && !coverInBody && (
               <figure className="mt-9">
-                <img
-                  src={post.image}
-                  alt={post.imageAlt || post.title}
-                  className="aspect-[3/2] w-full rounded-xl object-cover"
-                />
+                <Photo src={post.image} alt={post.imageAlt || post.title} ratio="3/2" loading="eager" />
               </figure>
             )}
 
@@ -129,7 +126,7 @@ export default function NewsletterPost() {
           {nextPost && (
             <Link to={`/newsletter/${nextPost.slug}`} className="group max-w-xs text-left sm:text-right">
               <span className="block text-sm text-muted">Read next</span>
-              <span className="mt-1 block font-display text-base font-extrabold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal">
+              <span className="mt-1 block font-display text-base font-semibold leading-snug tracking-tight text-heading transition-colors duration-150 group-hover:text-brand-slate dark:group-hover:text-brand-teal">
                 {nextPost.title}
               </span>
             </Link>

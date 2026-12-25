@@ -7,10 +7,9 @@ const footerLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/numbers', label: 'Numbers' },
-  { to: '/curriculum', label: 'Curriculum' },
+  { to: '/workshop', label: 'Workshop' },
   { to: '/newsletter', label: 'Newsletter' },
-  { to: '/volunteer', label: 'Volunteer' },
-  { to: '/donate', label: 'Donate' },
+  { to: '/get-involved', label: 'Get involved' },
   { to: '/request', label: 'Request a laptop' },
 ]
 
@@ -24,7 +23,7 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-3">
             <BrandMark className="h-10 w-10" />
-            <p className="font-display text-lg font-bold tracking-tight text-band-text">Project Digital Divide</p>
+            <p className="font-sans text-lg font-bold tracking-tight text-band-text">Project Digital Divide</p>
           </div>
           <p className="mt-4 max-w-sm text-base leading-relaxed text-band-muted">
             Student-led in Pearland, Texas. Retired school laptops, cleaned up for students across

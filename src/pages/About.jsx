@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react'
-import { Play } from 'lucide-react'
+import { ArrowRight, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import TeamGrid from '../components/TeamGrid'
 import WiderCircle from '../components/WiderCircle'
 import Testimonials from '../components/Testimonials'
+import Photo from '../components/Photo'
+import { photos } from '../data/photos'
 import { aboutTestimonials } from '../data/testimonials'
+import { inventoryTotals, pilotStatus } from '../data/inventory'
 
 export default function About() {
   const videoRef = useRef(null)
@@ -17,25 +20,32 @@ export default function About() {
       <Seo {...seo.about} />
 
       <section className="container-content pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-heading sm:text-6xl sm:leading-[1.08]">
+        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
           Three students, two districts.
         </h1>
-        <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-          <p className="max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">
-            We&apos;re three high schoolers in Pearland, Texas. We got tired of seeing good laptops sit in
-            closets, so we clean them up and get them ready for kids who need one.
-          </p>
-          <p className="max-w-md text-base leading-relaxed text-ink lg:justify-self-end">
-            Alvin ISD and Klein ISD retired the hardware. We handle the pickup and the bench work,
-            and we are getting the laptops ready for students.
-          </p>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+          <div className="space-y-5">
+            <p className="max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">
+              We&apos;re three high schoolers in Pearland, Texas. We got tired of seeing good laptops sit in
+              closets, so we clean them up and get them ready for kids who need one.
+            </p>
+            <p className="max-w-xl text-base leading-relaxed text-ink">
+              Alvin ISD and Klein ISD retired the hardware. We handle the pickup and the bench work,
+              and we are getting the laptops ready for students.
+            </p>
+          </div>
+          <figure className="overflow-hidden rounded-xl">
+            <Photo src={photos.kleinWarehouse.src} alt={photos.kleinWarehouse.alt} ratio="3/2" loading="eager" />
+          </figure>
         </div>
       </section>
+
+      <TeamGrid />
 
       <section className="border-y border-line bg-wash py-16 sm:py-20" aria-label="First-meeting video">
         <div className="container-content grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
           <div>
-            <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[1.1]">
+            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-4xl sm:leading-[1.08]">
               First meeting, 2026.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink sm:text-[17px]">
@@ -76,11 +86,30 @@ export default function About() {
         </div>
       </section>
 
-      <TeamGrid />
-
       <WiderCircle />
 
-      <Testimonials items={aboutTestimonials} title="What school staff say" />
+      <Testimonials items={aboutTestimonials} title="What school staff say" className="py-16 sm:py-24" />
+
+      <section className="border-t border-line py-12 sm:py-16">
+        <div className="container-content flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              See the numbers behind the work.
+            </h2>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-ink">
+              {inventoryTotals.laptops} laptops, {inventoryTotals.chargers} chargers, and{' '}
+              {pilotStatus.devicesDeployed === 0
+                ? 'none placed with students yet'
+                : `${pilotStatus.devicesDeployed} placed with students so far`}
+              . We list every figure and how we estimated values.
+            </p>
+          </div>
+          <Link to="/numbers" className="btn-secondary w-fit">
+            See the numbers
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </>
   )
 }

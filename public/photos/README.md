@@ -52,7 +52,7 @@ Source post: [Project Digital Divide is a student-run project in Pearland, Texas
 
 | Photo | Details |
 | --- | --- |
-| ![Joshua testing laptops at the bench](../bench-joshua.jpg) | Joshua testing laptops at the bench. Not used on the site now. 1600 x 1066.<br>`public/bench-joshua.jpg` |
+| ![Joshua testing laptops at the bench](../bench-joshua.jpg) | Joshua testing laptops at the bench. Used in the Home help block. 1600 x 1066.<br>`public/bench-joshua.jpg` |
 | ![Michelle smiling at the camera from the first-meeting video](../media/first-meeting-poster.jpg) | Poster frame for the first-meeting video, 2026. 1280 x 720. The 32-second video is `public/media/first-meeting.mp4`.<br>`public/media/first-meeting-poster.jpg` |
 
 ### Team photos

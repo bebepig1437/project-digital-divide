@@ -31,10 +31,10 @@ export default function StatGrid({ items, className = '' }) {
           <p
             className={
               item.compact
-                ? 'min-h-[2.25rem] font-display text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading sm:min-h-[2.375rem] sm:text-3xl sm:leading-[1.08]'
+                ? 'min-h-[2.25rem] font-sans text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading sm:min-h-[2.375rem] sm:text-3xl sm:leading-[1.08]'
                 : three
-                  ? 'font-display text-3xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading sm:text-4xl sm:leading-[1.08]'
-                  : 'min-h-[2.25rem] font-display text-4xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading sm:min-h-[2.375rem]'
+                  ? 'font-sans text-3xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading sm:text-4xl sm:leading-[1.08]'
+                  : 'min-h-[2.25rem] font-sans text-4xl font-extrabold leading-[1.08] tracking-tight tabular-nums text-heading sm:min-h-[2.375rem]'
             }
           >
             {item.value}

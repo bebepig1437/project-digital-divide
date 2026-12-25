@@ -92,7 +92,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
                   isActive ? 'text-heading' : 'text-ink group-hover:text-heading'
                 }`}
               >
-                <span className="font-display text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums">
+                <span className="font-sans text-2xl font-extrabold leading-[1.08] tracking-tight tabular-nums">
                   {pad(week.number)}
                 </span>
                 <WeekDot
@@ -102,7 +102,7 @@ export default function WeekExplorer({ weeks, activeWeek, onSelect }) {
               </span>
               <span className="min-w-0">
                 <span
-                  className={`block whitespace-nowrap text-base font-extrabold leading-tight tracking-tight lg:whitespace-normal ${
+                  className={`block whitespace-nowrap text-base font-semibold leading-tight tracking-tight lg:whitespace-normal ${
                     isActive ? 'text-heading' : 'text-ink group-hover:text-heading'
                   }`}
                 >

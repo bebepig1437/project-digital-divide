@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { SUBMIT_ENDPOINT } from '../config'
 
 const reasons = [
@@ -38,7 +37,7 @@ export default function ContactForm({ defaultReason = '' }) {
     return (
       <div>
         <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
-        <h3 className="mt-4 text-2xl font-extrabold leading-[1.1]">Thanks for reaching out.</h3>
+        <h3 className="mt-4 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em]">Thanks for reaching out.</h3>
         <p className="mt-2 max-w-sm text-base leading-relaxed text-ink">
           We will get back to you at the email you gave us.
         </p>
@@ -119,17 +118,9 @@ export default function ContactForm({ defaultReason = '' }) {
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <button type="submit" disabled={status === 'sending'} className="btn-primary">
-          {status === 'sending' ? 'Sending…' : 'Send message'}
-        </button>
-        <Link
-          to="/volunteer"
-          className="link-accent inline-flex items-center gap-1 text-base"
-        >
-          Want to help on the bench? Volunteer
-        </Link>
-      </div>
+      <button type="submit" disabled={status === 'sending'} className="btn-primary">
+        {status === 'sending' ? 'Sending…' : 'Send message'}
+      </button>
     </form>
   )
 }

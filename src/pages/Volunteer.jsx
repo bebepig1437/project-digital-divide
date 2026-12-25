@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
+import Photo from '../components/Photo'
 import { seo } from '../lib/seo'
-import { SUBMIT_ENDPOINT, site } from '../config'
+import { photos } from '../data/photos'
+import { SUBMIT_ENDPOINT } from '../config'
 
 const roles = [
   { label: 'Hardware Bench', hint: 'Test laptops, swap parts, install software.' },
@@ -12,16 +14,11 @@ const roles = [
   { label: 'Website', hint: 'Help with tracking tools and this site.' },
 ]
 
-const linkClass =
-  'link-accent [overflow-wrap:anywhere]'
-
 const optionBase =
-  'inline-flex items-center rounded-lg border px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.97] motion-reduce:transform-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand-slate peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface dark:peer-focus-visible:ring-brand-teal'
+  'inline-flex cursor-pointer items-center rounded-lg border border-line bg-canvas px-4 py-2 text-sm font-semibold text-ink transition duration-150 hover:border-heading/30 hover:text-heading active:scale-[0.97] motion-reduce:transform-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand-slate peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas peer-checked:border-brand-slate peer-checked:bg-brand-slate peer-checked:text-white dark:peer-focus-visible:ring-brand-teal dark:hover:border-heading/40 dark:peer-checked:border-brand-teal dark:peer-checked:bg-brand-teal dark:peer-checked:text-[#0E1A1F]'
 
 export default function Volunteer() {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
-  const [interest, setInterest] = useState('')
-  const selectedRole = roles.find((r) => r.label === interest)
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -36,7 +33,6 @@ export default function Volunteer() {
       })
       if (res.ok) {
         setStatus('success')
-        setInterest('')
         e.target.reset()
       } else {
         setStatus('error')
@@ -52,236 +48,212 @@ export default function Volunteer() {
 
       <section className="border-b border-line">
         <div className="container-content py-12 sm:py-16">
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-6xl sm:leading-[1.08]">
-            Join the team
+          <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-heading sm:text-6xl sm:leading-[1.05]">
+            Volunteer
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
-            Tell us what you can do and when you're free. We'll reply by email.
+            Tell us what you can do and when you&apos;re free. We&apos;ll reply by email.
           </p>
         </div>
       </section>
 
-      <section className="container-content grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <div>
-          <figure>
-            <img
-              src="/photos/michelle-laughing.jpg"
-              alt="Michelle laughing beside an open laptop during a build session"
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-xl object-cover"
-            />
-          </figure>
+      <section className="container-content py-12 sm:py-16">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <figure className="overflow-hidden rounded-xl">
+              <Photo src={photos.michelleLaughing.src} alt={photos.michelleLaughing.alt} ratio="3/2" />
+            </figure>
 
-          <h2 className="mt-10 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl sm:leading-[1.1]">
-            Where you can help
-          </h2>
-          <p className="mt-4 text-base font-medium leading-relaxed text-ink">
-            {roles.map((r) => r.label).join(' · ')}
-          </p>
+            <h2 className="mt-10 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+              Where you can help
+            </h2>
+            <ul className="mt-5 border-t border-line">
+              {roles.map((role) => (
+                <li key={role.label} className="border-b border-line py-4">
+                  <h3 className="text-lg font-semibold leading-snug tracking-tight text-heading">
+                    {role.label}
+                  </h3>
+                  <p className="mt-1 text-base leading-relaxed text-ink">{role.hint}</p>
+                </li>
+              ))}
+            </ul>
 
-          <p className="mt-5 max-w-md text-base leading-relaxed text-ink">
-            Most help happens on the bench or at a workshop: testing laptops, setting them up, and
-            showing students how to do the same. Outreach and website help keep each batch moving from
-            pickup to a student's desk.
-          </p>
-
-          <div className="mt-8 border-t border-line pt-6">
-            <h3 className="text-base font-extrabold tracking-tight text-heading">Other ways to help</h3>
-            <p className="mt-2 max-w-md text-base leading-relaxed text-ink">
-              Just want to donate a device? Use the{' '}
-              <Link to="/donate#contact" className={linkClass}>
-                contact form
-              </Link>{' '}
-              or email{' '}
-              <a href={`mailto:${site.email}`} className={linkClass}>
-                {site.email}
-              </a>
-              . Need a laptop for a student?{' '}
-              <Link to="/request" className={linkClass}>
-                Send a request
+            <p className="mt-6 max-w-md text-base leading-relaxed text-ink">
+              Just want to give a laptop or parts?{' '}
+              <Link to="/get-involved#give" className="link-accent">
+                See Get involved
               </Link>
               .
             </p>
           </div>
-        </div>
 
-        <div className="min-w-0">
-          {status === 'success' ? (
-            <div>
-              <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
-              <h2 className="mt-4 text-2xl font-extrabold leading-[1.1] sm:text-3xl sm:leading-[1.1]">
-                Thanks — we got it.
-              </h2>
-              <p className="mt-3 max-w-sm text-base leading-relaxed text-ink">
-                One of us will email you back soon.
-              </p>
-              <button type="button" onClick={() => setStatus('idle')} className="btn-secondary mt-6">
-                <RotateCcw size={15} aria-hidden="true" />
-                Send another
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="grid gap-5">
-              {/* Honeypot: hidden from people, catches bots */}
-              <input
-                type="text"
-                name="_gotcha"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="hidden"
-              />
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="field-label" htmlFor="v-name">
-                    Name
-                  </label>
-                  <input
-                    id="v-name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    className="field-input"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label className="field-label" htmlFor="v-email">
-                    Email
-                  </label>
-                  <input
-                    id="v-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    className="field-input"
-                    placeholder="you@email.com"
-                  />
-                </div>
+          <div className="min-w-0">
+            {status === 'success' ? (
+              <div>
+                <CheckCircle2 className="text-brand-teal" size={28} aria-hidden="true" />
+                <h2 className="mt-4 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.015em] text-heading sm:text-3xl sm:leading-[1.08]">
+                  Thanks — we got it.
+                </h2>
+                <p className="mt-3 max-w-sm text-base leading-relaxed text-ink">
+                  One of us will email you back soon.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus('idle')}
+                  className="btn-secondary mt-6"
+                >
+                  <RotateCcw size={15} aria-hidden="true" />
+                  Send another
+                </button>
               </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="grid gap-5">
+                {/* Honeypot: hidden from people, catches bots */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="field-label" htmlFor="v-grade">
-                    Grade (if you're a student)
-                  </label>
-                  <input
-                    id="v-grade"
-                    name="grade_or_age"
-                    className="field-input"
-                    placeholder="e.g. 11th grade"
-                  />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="field-label" htmlFor="v-name">
+                      Name
+                    </label>
+                    <input
+                      id="v-name"
+                      name="name"
+                      required
+                      autoComplete="name"
+                      className="field-input"
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label" htmlFor="v-email">
+                      Email
+                    </label>
+                    <input
+                      id="v-email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      className="field-input"
+                      placeholder="you@email.com"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="field-label" htmlFor="v-school">
-                    School (if you're a student)
-                  </label>
-                  <input
-                    id="v-school"
-                    name="school"
-                    className="field-input"
-                    placeholder="e.g. Shadow Creek High School"
-                  />
-                </div>
-              </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="field-label" htmlFor="v-parent-email">
-                    Parent or guardian email (optional)
-                  </label>
-                  <input
-                    id="v-parent-email"
-                    name="parent_email"
-                    type="email"
-                    className="field-input"
-                    placeholder="parent@email.com"
-                  />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="field-label" htmlFor="v-grade">
+                      Grade (if you&apos;re a student)
+                    </label>
+                    <input
+                      id="v-grade"
+                      name="grade_or_age"
+                      className="field-input"
+                      placeholder="e.g. 11th grade"
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label" htmlFor="v-school">
+                      School (if you&apos;re a student)
+                    </label>
+                    <input
+                      id="v-school"
+                      name="school"
+                      className="field-input"
+                      placeholder="e.g. Shadow Creek High School"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="field-label" htmlFor="v-availability">
-                    Availability
-                  </label>
-                  <input
-                    id="v-availability"
-                    name="availability"
-                    className="field-input"
-                    placeholder="e.g. weekday afternoons"
-                  />
-                </div>
-              </div>
 
-              <fieldset>
-                <legend className="field-label">Where would you like to help?</legend>
-                <div className="mt-1 flex flex-wrap gap-2.5">
-                  {roles.map((r) => {
-                    const active = interest === r.label
-                    return (
-                      <label key={r.label} className="cursor-pointer">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="field-label" htmlFor="v-parent-email">
+                      Parent or guardian email (optional)
+                    </label>
+                    <input
+                      id="v-parent-email"
+                      name="parent_email"
+                      type="email"
+                      className="field-input"
+                      placeholder="parent@email.com"
+                    />
+                  </div>
+                  <div>
+                    <label className="field-label" htmlFor="v-availability">
+                      Availability
+                    </label>
+                    <input
+                      id="v-availability"
+                      name="availability"
+                      className="field-input"
+                      placeholder="e.g. weekday afternoons"
+                    />
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend className="field-label">Where would you like to help?</legend>
+                  <div className="mt-1 flex flex-wrap gap-2.5">
+                    {roles.map((role) => (
+                      <label key={role.label} className="cursor-pointer">
                         <input
                           type="radio"
                           name="interest_area"
-                          value={r.label}
-                          checked={active}
-                          onChange={() => setInterest(r.label)}
+                          value={role.label}
                           required
                           className="peer sr-only"
                         />
-                        <span
-                          className={[
-                            optionBase,
-                            active
-                              ? 'border-brand-slate bg-brand-slate text-white dark:border-brand-teal dark:bg-brand-teal dark:text-[#0E1A1F]'
-                              : 'border-line bg-canvas text-ink hover:border-heading/30 hover:text-heading dark:hover:border-heading/40',
-                          ].join(' ')}
-                        >
-                          {r.label}
-                        </span>
+                        <span className={optionBase}>{role.label}</span>
                       </label>
-                    )
-                  })}
+                    ))}
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink">
+                    Pick the one that fits best. You can change your mind later.
+                  </p>
+                </fieldset>
+
+                <div>
+                  <label className="field-label" htmlFor="v-skills">
+                    Relevant skills &amp; experience
+                  </label>
+                  <textarea
+                    id="v-skills"
+                    name="skills_experience"
+                    rows={3}
+                    className="field-input resize-y"
+                    placeholder="e.g. laptop hardware, software setup, student mentoring, community outreach"
+                  />
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink" aria-live="polite">
-                  {selectedRole
-                    ? selectedRole.hint
-                    : 'Pick the one that fits best. You can change your mind later.'}
+
+                {status === 'error' && (
+                  <p aria-live="polite" className="text-sm text-red-700 dark:text-red-400">
+                    Something went wrong. Please try again.
+                  </p>
+                )}
+
+                <p className="text-sm leading-relaxed text-ink">
+                  Under 18? We&apos;ll email your parent or guardian a waiver before your first
+                  shift.
                 </p>
-              </fieldset>
 
-              <div>
-                <label className="field-label" htmlFor="v-skills">
-                  Relevant skills &amp; experience
-                </label>
-                <textarea
-                  id="v-skills"
-                  name="skills_experience"
-                  rows={3}
-                  className="field-input resize-y"
-                  placeholder="e.g. laptop hardware, software setup, student mentoring, community outreach"
-                />
-              </div>
-
-              {status === 'error' && (
-                <p aria-live="polite" className="text-sm text-red-700 dark:text-red-400">
-                  Something went wrong. Please try again.
-                </p>
-              )}
-
-              <p className="text-sm leading-relaxed text-ink">
-                Under 18? We'll email your parent or guardian a waiver before your first shift.
-              </p>
-
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="btn-primary w-full sm:w-auto sm:justify-self-start"
-              >
-                {status === 'sending' ? 'Sending…' : 'Count me in'}
-              </button>
-            </form>
-          )}
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="btn-primary w-full sm:w-auto sm:justify-self-start"
+                >
+                  {status === 'sending' ? 'Sending…' : 'Count me in'}
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </section>
     </>

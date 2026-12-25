@@ -19,7 +19,7 @@ export default function PitchFrame({ level = 4 }) {
 
   return (
     <div className="pitch-frame mt-8 min-w-0 border-t border-line pt-6">
-      <Heading className="font-display text-lg font-extrabold tracking-tight text-heading">
+      <Heading className="font-display text-lg font-semibold tracking-tight text-heading">
         The 60-second pitch frame
       </Heading>
 

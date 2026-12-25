@@ -237,10 +237,6 @@
     @apply text-lg leading-[1.65] text-heading sm:text-xl;
   }
 
-  .prose-pdd figcaption {
-    @apply mt-2 text-sm leading-snug text-ink;
-  }
-
   /* Subtle fixed grain: breaks digital flatness without touching content. */
   .grain {
     position: fixed;

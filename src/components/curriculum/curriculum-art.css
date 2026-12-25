@@ -88,27 +88,9 @@
   }
 }
 
-/* Theremin glow */
-.ca-glow {
-  animation: ca-glow 3.4s ease-in-out infinite;
-}
-@keyframes ca-glow {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ca-target,
-  .ca-wave,
-  .ca-glow {
+  .ca-wave {
     animation: none;
-  }
-  .ca-glow {
-    opacity: 1;
   }
 }

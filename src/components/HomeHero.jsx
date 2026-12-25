@@ -31,13 +31,13 @@ export default function HomeHero() {
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-7">
             <Link
               to="/request"
-              className="btn-primary lg:bg-white lg:text-[#14191C] lg:hover:bg-brand-cyan lg:focus-visible:ring-white lg:focus-visible:ring-offset-[#0E1A1F]"
+              className="btn-primary lg:bg-white lg:text-[#14191C] lg:hover:bg-brand-cyan lg:focus-visible:ring-white dark:lg:focus-visible:ring-white lg:focus-visible:ring-offset-[#0E1A1F]"
             >
               Request a laptop
             </Link>
             <Link
               to="/volunteer"
-              className="text-base font-semibold text-heading underline decoration-brand-teal decoration-2 underline-offset-4 transition-colors hover:decoration-brand-slate focus-visible:outline-brand-slate lg:text-white lg:decoration-white/55 lg:hover:decoration-white lg:focus-visible:outline-white"
+              className="text-base font-semibold text-heading underline decoration-brand-teal decoration-2 underline-offset-4 transition-colors hover:decoration-brand-slate focus-visible:outline-brand-slate dark:focus-visible:outline-brand-teal lg:text-white lg:decoration-white/55 lg:hover:decoration-white lg:focus-visible:outline-white dark:lg:focus-visible:outline-white"
             >
               Volunteer
             </Link>

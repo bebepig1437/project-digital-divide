@@ -7,10 +7,8 @@ import ThemeToggle from './ThemeToggle'
 
 const links = [
   { to: '/about', label: 'About' },
-  { to: '/numbers', label: 'Numbers' },
   { to: '/curriculum', label: 'Curriculum' },
   { to: '/newsletter', label: 'Newsletter' },
-  { to: '/volunteer', label: 'Volunteer' },
   { to: '/donate', label: 'Donate' },
 ]
 
@@ -64,7 +62,7 @@ export default function Navbar() {
           ))}
           <span className="ml-2 flex items-center gap-1.5">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <Link to="/donate#contact" className="btn-primary px-4 py-2">
+            <Link to="/request" className="btn-primary px-4 py-2">
               Request a laptop
             </Link>
           </span>
@@ -104,7 +102,7 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <Link to="/donate#contact" className="btn-primary mt-3 w-full">
+            <Link to="/request" className="btn-primary mt-3 w-full">
               Request a laptop
             </Link>
           </div>

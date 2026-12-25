@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import ContactForm from '../components/ContactForm'
@@ -95,18 +96,17 @@ export default function Donate() {
             <div className="max-w-2xl">
               <p className={bodyClass}>
                 <strong className="font-semibold text-heading">Need a laptop for a student?</strong>{' '}
-                Use the contact form and choose &ldquo;Request a laptop for a student&rdquo;. Tell us
-                the student&rsquo;s school and what they need a computer for. Leave student names
-                out for now.
+                We have not placed any laptops with students yet. Read what happens after you ask, then
+                send a request.
               </p>
               <p className={`mt-4 ${bodyClass}`}>
                 <strong className="font-semibold text-heading">Donating laptops?</strong> Tell us
                 the model, the count, and roughly where you are.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href="#contact" className="btn-primary">
+                <Link to="/request" className="btn-primary">
                   Request a laptop
-                </a>
+                </Link>
                 <a href="#contact" className="btn-secondary">
                   Donate laptops
                 </a>

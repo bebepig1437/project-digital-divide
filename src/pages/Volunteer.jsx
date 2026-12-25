@@ -88,7 +88,7 @@ export default function Volunteer() {
           <div className="mt-8 border-t border-line pt-6">
             <h3 className="text-base font-extrabold tracking-tight text-heading">Other ways to help</h3>
             <p className="mt-2 max-w-md text-base leading-relaxed text-ink">
-              Just want to donate a device or request one for a student? Use the{' '}
+              Just want to donate a device? Use the{' '}
               <Link to="/donate#contact" className={linkClass}>
                 contact form
               </Link>{' '}
@@ -96,6 +96,10 @@ export default function Volunteer() {
               <a href={`mailto:${site.email}`} className={linkClass}>
                 {site.email}
               </a>
+              . Need a laptop for a student?{' '}
+              <Link to="/request" className={linkClass}>
+                Send a request
+              </Link>
               .
             </p>
           </div>

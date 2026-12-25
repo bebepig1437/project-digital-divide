@@ -11,7 +11,7 @@ const footerLinks = [
   { to: '/newsletter', label: 'Newsletter' },
   { to: '/volunteer', label: 'Volunteer' },
   { to: '/donate', label: 'Donate' },
-  { to: '/donate#contact', label: 'Request a laptop' },
+  { to: '/request', label: 'Request a laptop' },
 ]
 
 const socialLink =

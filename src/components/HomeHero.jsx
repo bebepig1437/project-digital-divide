@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom'
 import { photos } from '../data/photos'
 
+// 48 px blurred copy of the trunk photo. It paints as the image background at
+// once, so the hero shows the photo while the full file downloads.
+const heroPlaceholder =
+  'data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAGQAY5AAD//gAPTGF2YzYxLjMuMTAwAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAHEAAQEBAQEBAQAAAAAAAAAAAAUHBgQCAQMBAQEBAAAAAAAAAAAAAAAAAAIDARAAAQMCBAUFAQEBAAAAAAAAAQIABAMREjFBBlGRIgUhgeFxYROxMlIRAAICAwEBAQAAAAAAAAAAAAABAhEhEgNBIjH/wAARCAAgADADASIAAhEAAxEA/9oADAMBAAIRAxEAPwDj3bOKSiKFXI6l/LwEJaqNVNXCo2N8mhKxTZlRa1eb6tOkFG4te3h10vHhl0rvIuNyJHSUHg8lVWgrV12x+bedfLVRTpnF0i9zoxpdMqqDCMkjT6co8Y838r9E+jmsn60YhllSUEEpSTaxyHo9rtpZhy1xKlrLDL2+n85aceIA9OXEavnl1VUO8LINsJtyDo07CqoPmRqsaZVBSf8AR0adFZCBm71I7fElnEumlR4sw9ghHJJHw6KSA0SCnUCU5P1+l0ZDLg6sduQz/wB8/Z/Rt2InVfP2a3QNWShEhdLqSPI+mSpMjuM4VMFiq2Xw7iOwwxmCfVoUO3xIpxIpgHjn/WXJMaVH/9k='
+
 export default function HomeHero() {
   return (
     <section
@@ -12,9 +17,9 @@ export default function HomeHero() {
         alt={photos.kleinTrunk.alt}
         width="800"
         height="531"
-        fetchpriority="high"
-        decoding="async"
-        className="block aspect-[3/2] w-full object-cover object-center lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-bottom"
+        fetchPriority="high"
+        style={{ backgroundImage: `url("${heroPlaceholder}")` }}
+        className="block aspect-[3/2] w-full bg-cover bg-center bg-no-repeat object-cover object-center lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:bg-bottom lg:object-bottom"
       />
       <div
         aria-hidden="true"

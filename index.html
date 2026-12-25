@@ -22,6 +22,22 @@
         } catch (e) {}
       })();
     </script>
+
+    <!-- Start the Home hero photo at the same time as the app script, so it is
+         ready when the hero first paints. Other routes skip it. -->
+    <script>
+      ;(function () {
+        var path = location.pathname;
+        if (path === '/' || path === '/index.html') {
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = '/news/klein-pickup-3.jpg';
+          link.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(link);
+        }
+      })();
+    </script>
     <meta
       data-rh="true"
       name="description"

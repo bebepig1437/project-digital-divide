@@ -2,6 +2,12 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff outline.
 
+> **December 25, 2026 - route hierarchy redo and photo-led style refresh committed and pushed (commit `8c029c0`, on top of `bb3f28a`; docs update in the next commit).** This chapter's body records the state after the Home hero and request flow pass. The pushed tree has these data and metadata changes:
+>
+> - **SEO:** the `seo` entries are `home`, `about`, `workshop`, `newsletter`, `numbers`, `getInvolved`, `volunteer`, `request`, and `notFound` (no `curriculum` or `donate`); titles use About, Numbers, Workshop, Newsletter, Get involved, Volunteer, and Request a laptop. The sitemap has 10 URLs (`/`, `/about`, `/workshop`, `/newsletter`, `/numbers`, `/get-involved`, `/volunteer`, `/request`, and the two posts). Volunteer description: "Help test laptops on the bench, mentor at workshops, talk to school districts, or work on the website."
+> - **Routes and forms:** the contact form lives at `/get-involved#contact`; the request form lives at `/request` with the reason "Request a laptop for a student"; the Alvin ISD story ask link is `/get-involved#give`; `/curriculum` redirects to `/workshop`; `/donate` redirects to `/get-involved` (`#give` default, an existing hash is kept).
+> - **Photos data:** `photos.benchJoshua` is added (13 entries); both `batches` entries carry `photo` and `photoAlt` (`/photos/alvin-pickup-hand-truck.jpg`, `/news/klein-pickup-2.jpg`); all page photos use the shared `Photo` component with fixed ratios. Story posts: cover and section photos use `Photo` (3:2, `rounded-xl`); multi-photo sections use `sm:grid-cols-2`; the extras grid is 2 columns on mobile and 3 from `sm` (was up to 5); `askHref` in `alvin-isd-100-laptops.md` is `/get-involved#give`. No totals or facts in this chapter change.
+
 ## 7. Editing content and data
 
 ### 7.1 Newsletter posts

@@ -2,6 +2,24 @@
 
 Part of [HANDOFF.md](../../HANDOFF.md). Section numbers match the full handoff outline.
 
+> **December 25, 2026 - route hierarchy redo and photo-led style refresh committed and pushed (commit `8c029c0`, on top of `bb3f28a`; docs update in the next commit).** This chapter's body records the state after the Home hero and request flow pass. The pushed commit changes routes and pages as follows; read this block first:
+>
+> | Route | Page file | Notes |
+> | --- | --- | --- |
+> | `/` | `src/pages/Home.jsx`, `HomeHero.jsx`, `WhatWeDo.jsx` | Five sections: hero overlay on `/photos/alvin-pickup-loading.jpg` (h1 "Free laptops for Houston students, fixed up by three high schoolers"; Request a laptop -> `/request`, Get involved -> `/get-involved`), "Where things stand" proof stats, WhatWeDo (intro, three-photo row, "Three planned routes"), latest update, help block. |
+> | `/about` | `src/pages/About.jsx` | Header (two intro paragraphs plus `klein-pickup-1.jpg`, eager), TeamGrid, first-meeting video, WiderCircle, Testimonials, closing numbers link. |
+> | `/numbers` | `src/pages/Numbers.jsx` | Inventory cards and totals, OS notes, where it came from (two batch columns with photos), value accordion, next-step links. |
+> | `/workshop` | `src/pages/Workshop.jsx` (was `Curriculum.jsx`) | The eight-week Arduino workshop plus Demo Day. Header, footer, and sitemap use `/workshop`; `/curriculum` redirects here. The `curriculum-page` print wrapper applies here. |
+> | `/newsletter`, `/newsletter/:slug` | `Newsletter.jsx`, `NewsletterPost.jsx` | Two posts today; post content unchanged. |
+> | `/get-involved` | `src/pages/GetInvolved.jsx` (was `Donate.jsx`) | Replaces `/donate`: Give rows (`#give`), handover (`#handover`), volunteer callout, and contact form (`#contact`). `/donate` redirects to `/get-involved` (`#give` default; an existing hash is kept, so `/donate#contact` lands on the contact form). |
+> | `/volunteer` | `src/pages/Volunteer.jsx` | Volunteer form page; same route. |
+> | `/request` | `src/pages/RequestLaptop.jsx` | "Request a laptop" page with the request steps and the contact form (`defaultReason="Request a laptop for a student"`). |
+> | `*` | `src/pages/NotFound.jsx` | Links Home, Numbers, and Get involved. |
+>
+> Header: logo (Home), About, Numbers, Workshop, Newsletter, Get involved, theme toggle, and "Request a laptop" (`/request`). Footer: Home, About, Numbers, Workshop, Newsletter, Get involved, and "Request a laptop" (7 links). Sitemap: 10 URLs (`/`, `/about`, `/workshop`, `/newsletter`, `/numbers`, `/get-involved`, `/volunteer`, `/request`, `/newsletter/klein-isd-pickup`, `/newsletter/alvin-isd-100-laptops`). The old `/curriculum` and `/donate` route details later in this chapter are superseded by this block until the chapter is rewritten.
+>
+> Photo-led style refresh (same commit): spec `docs/superpowers/specs/2026-12-25-photo-led-style-refresh.md`, plan `docs/superpowers/plans/2026-12-25-photo-led-style-refresh.md`. It changes no route; the rules and checks are in chapter 2, chapter 4, `HANDOFF.md`, and chapter 5 item 43.
+
 ## 2. What the project is (facts only)
 
 Use only real facts on the site. Never invent numbers, quotes, specs, or events.

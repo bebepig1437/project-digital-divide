@@ -3,9 +3,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import { seo } from '../lib/seo'
 import WhatWeDo from '../components/WhatWeDo'
+import HomeHero from '../components/HomeHero'
 import { posts, formatDate } from '../lib/posts'
 import { inventoryTotals } from '../data/inventory'
-import { photos } from '../data/photos'
 
 export default function Home() {
   const latestPosts = posts.slice(0, 2)
@@ -15,42 +15,7 @@ export default function Home() {
       <Seo {...seo.home} />
 
       {/* ---- 1. Hero ---- */}
-      <section>
-        <div className="container-content pb-12 pt-12 sm:pb-14 sm:pt-16 lg:pt-20">
-          <div className="max-w-4xl">
-            <h1 className="font-display text-[clamp(2.5rem,5.2vw,4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-heading [text-wrap:wrap]">
-              Getting old school laptops to Houston students.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
-              Three high schoolers in Pearland take laptops retired by school districts, set them up
-              with light software, and get them ready for students across Greater Houston who need
-              one. Free to families.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link to="/donate#contact" className="btn-primary">
-                Request a laptop
-              </Link>
-              <Link to="/volunteer" className="btn-secondary">
-                Volunteer
-              </Link>
-              <Link to="/numbers" className="link-more">
-                See the numbers
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <figure className="mt-10 sm:mt-12">
-            <img
-              src={photos.kleinTrunk.src}
-              alt={photos.kleinTrunk.alt}
-              width="800"
-              height="531"
-              className="aspect-[3/2] w-full rounded-xl object-cover"
-            />
-          </figure>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* ---- 2. One-sentence laptop count ---- */}
       <section className="pb-12 sm:pb-16" aria-label="Laptops collected so far">

@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom'
+import { photos } from '../data/photos'
+
+export default function HomeHero() {
+  return (
+    <section
+      className="relative isolate overflow-hidden bg-[#0E1A1F] lg:h-[85svh] lg:min-h-[34rem]"
+      aria-labelledby="home-hero-title"
+    >
+      <img
+        src={photos.kleinTrunk.src}
+        alt={photos.kleinTrunk.alt}
+        width="800"
+        height="531"
+        fetchpriority="high"
+        decoding="async"
+        className="block aspect-[3/2] w-full object-cover object-center lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-bottom"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-scrim pointer-events-none absolute inset-0 hidden lg:block"
+      />
+      <div className="bg-canvas text-heading lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:bg-transparent lg:text-white">
+        <div className="container-content py-7 sm:py-9 lg:pb-12 lg:pt-0">
+          <h1
+            id="home-hero-title"
+            className="text-[clamp(2.125rem,4.5vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-heading [text-wrap:balance] lg:leading-[1.02] lg:text-white"
+          >
+            Free laptops for Houston students, fixed up by three high schoolers
+          </h1>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-7">
+            <Link
+              to="/request"
+              className="btn-primary lg:bg-white lg:text-[#14191C] lg:hover:bg-brand-cyan lg:focus-visible:ring-white lg:focus-visible:ring-offset-[#0E1A1F]"
+            >
+              Request a laptop
+            </Link>
+            <Link
+              to="/volunteer"
+              className="text-base font-semibold text-heading underline decoration-brand-teal decoration-2 underline-offset-4 transition-colors hover:decoration-brand-slate focus-visible:outline-brand-slate lg:text-white lg:decoration-white/55 lg:hover:decoration-white lg:focus-visible:outline-white"
+            >
+              Volunteer
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
